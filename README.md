@@ -1,0 +1,32 @@
+# Syntheris
+
+Syntheris is an artificial intelligence engineering and research project.
+
+## Goals
+
+1. Build and train original language models from first principles.
+2. Develop a persistent, customizable personal AI assistant.
+3. Research experimental neural-network architectures.
+4. Explore high-performance native inference and numerical computing.
+
+## Technology Stack
+
+- Python + PyTorch: Model development and training
+- Rust: Tokenization and inference
+- D: Dataset utilities and numerical research
+- Java + Nycteris: API and orchestration
+- SvelteKit + TypeScript: Frontend
+- PostgreSQL: Persistent storage
+
+## Project Modules
+
+- `core/ml` - Neural-network implementation
+- `native/tokenizer` - Rust tokenizer
+- `native/inference` - Rust inference engine
+- `native/data-tools` - D data utilities
+- `apps/api` - Java orchestration API
+- `apps/web` - SvelteKit frontend
+- `infrastructure` - Database infrastructure
+- `research` - Experimental architectures and benchmarks
+- `datasets` - Local training datasets
+- `checkpoints` - Saved model weights

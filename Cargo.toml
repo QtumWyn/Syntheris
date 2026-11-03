@@ -1,0 +1,6 @@
+[workspace]
+members = [
+    "native/tokenizer",
+    "native/inference"
+]
+resolver = "3"

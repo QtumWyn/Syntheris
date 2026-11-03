@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Rust / D
+target/
+.dub/
+dub.selections.json
+
+# Java
+.gradle/
+**/build/
+*.class
+
+# Svelte / Node
+node_modules/
+.svelte-kit/
+dist/
+
+# Local configuration
+.env
+.env.*
+!.env.example
+
+# Data and model weights
+/datasets/**
+!/datasets/.gitkeep
+/checkpoints/**
+!/checkpoints/.gitkeep
+*.safetensors
+*.pt
+*.pth
+
+# Editors
+.idea/
+.vscode/

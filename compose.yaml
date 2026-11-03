@@ -1,0 +1,26 @@
+name: syntheris
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: syntheris
+      POSTGRES_USER: syntheris
+      POSTGRES_PASSWORD: ${SYNTHERIS_DB_PASSWORD:?Set database password}
+
+    ports:
+      - "127.0.0.1:5433:5432"
+
+    volumes:
+      - syntheris_postgres:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U syntheris -d syntheris"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  syntheris_postgres:

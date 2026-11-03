@@ -1,0 +1,16 @@
+.dub
+docs.json
+__dummy.html
+docs/
+/data-tools
+data-tools.so
+data-tools.dylib
+data-tools.dll
+data-tools.a
+data-tools.lib
+data-tools-test-*
+*.exe
+*.pdb
+*.o
+*.obj
+*.lst
