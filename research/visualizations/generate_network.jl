@@ -1,272 +1,471 @@
-# Syntheris neural network visualizer
-# Generates a standalone SVG and interactive HTML viewer with Julia Base only.
-# Run from the Syntheris repository root:
-#   julia research/visualizations/generate_network.jl
+# Syntheris Neural Observatory
+# Reads architecture/experiment metadata from model_catalog.toml and generates
+# a completely standalone HTML explorer plus one SVG per version.
+# No third-party Julia packages. Requires the Julia TOML standard library.
 #
-# Edit MODEL_NAME, VOCAB_SIZE and LAYERS below as Syntheris evolves.
-# This is a declared architecture diagram, not automatic source-code introspection.
+# Run from the repo root:
+#   julia research/visualizations/generate_network.jl
+
+using TOML
 
 struct LayerSpec
     name::String
     units::Int
-    kind::Symbol                # :input, :embedding, :dense, :output
+    kind::Symbol
+    detail::String
 end
 
-const MODEL_NAME = "Syntheris-0.1"
-const VOCAB_SIZE = 60          # Replace with length(your_actual_vocabulary)
-const VISIBLE_UNITS = 12       # Limit displayed circles per layer to avoid clutter
+const VISIBLE_UNITS = 12
+const SUPPORTED_ARCHITECTURES = Set([
+    "statistical_bigram", "neural_bigram", "mlp_ngram", "gru", "transformer"
+])
 
-const LAYERS = [
-    LayerSpec("Input token",   1, :input),
-    LayerSpec("Embedding",    16, :embedding),
-    LayerSpec("Output logits", VOCAB_SIZE, :output),
-]
+escape_xml(value) = replace(string(value),
+    "&" => "&amp;", "<" => "&lt;", ">" => "&gt;", "\"" => "&quot;", "'" => "&#39;")
 
-# Example of a FUTURE architecture (do not enable until implemented):
-# const LAYERS = [
-#     LayerSpec("Input token",    1, :input),
-#     LayerSpec("Embedding",     16, :embedding),
-#     LayerSpec("Hidden + GELU", 32, :dense),
-#     LayerSpec("Output logits", VOCAB_SIZE, :output),
-# ]
-
-function check_architecture(layers)
-    length(layers) >= 3 || error("Expected at least input, embedding, output layers")
-    layers[1].kind == :input || error("First layer must be :input")
-    layers[1].units == 1 || error("Input layer represents one token ID")
-    layers[2].kind == :embedding || error("Second layer must be :embedding")
-    layers[end].kind == :output || error("Last layer must be :output")
-    layers[end].units == VOCAB_SIZE || error("Output size should equal VOCAB_SIZE")
-    all(layer.units > 0 for layer in layers) || error("Every layer needs positive units")
-    all(layer.kind == :dense for layer in layers[3:end-1]) ||
-        error("Intermediate layers must be :dense in this visualizer")
+function visible_indices(count::Integer, cap::Integer=VISIBLE_UNITS)::Vector{Int}
+    count > 0 || throw(ArgumentError("Layer sizes must be positive"))
+    count <= cap && return collect(1:Int(count))
+    return unique(round.(Int, range(1, Int(count); length=cap)))
 end
 
-# For this neural bigram family:
-#   embedding table: VOCAB_SIZE * embedding_width
-#   each subsequent fully connected layer: in_width * out_width + out_width bias
-function parameter_breakdown(layers)
-    rows = Vector{Pair{String, Int}}()
-    push!(rows, "Embedding table" => VOCAB_SIZE * layers[2].units)
-    for i in 3:length(layers)
-        previous, current = layers[i-1], layers[i]
-        push!(rows, current.name => previous.units * current.units + current.units)
+is_measured(model) = get(model, "status", "") in ("trained", "archived")
+
+function validate_model(model)
+    id = String(model["id"])
+    occursin(r"^[a-zA-Z0-9._-]+$", id) ||
+        throw(ArgumentError("Unsafe model id: $id"))
+    model["architecture"] in SUPPORTED_ARCHITECTURES ||
+        throw(ArgumentError("Unsupported architecture for $id: $(model["architecture"])"))
+    get(model, "status", "") in ("archived", "trained", "planned", "concept") ||
+        throw(ArgumentError("Unknown status for $id"))
+    if model["architecture"] in ("statistical_bigram", "neural_bigram", "mlp_ngram")
+        Int(model["vocab_size"]) > 0 || throw(ArgumentError("$id needs a vocabulary"))
+        Int(model["context_size"]) > 0 || throw(ArgumentError("$id needs positive context"))
     end
+    if model["architecture"] in ("neural_bigram", "mlp_ngram")
+        Int(model["embedding_dim"]) > 0 || throw(ArgumentError("$id needs positive embedding_dim"))
+    end
+    if model["architecture"] == "neural_bigram"
+        Int(model["context_size"]) == 1 ||
+            throw(ArgumentError("Neural bigram $id must have context_size 1"))
+    elseif model["architecture"] == "mlp_ngram"
+        !isempty(get(model, "hidden_layers", Int[])) ||
+            throw(ArgumentError("MLP $id needs at least one hidden layer"))
+        all(x -> Int(x) > 0, model["hidden_layers"]) ||
+            throw(ArgumentError("MLP $id must have positive hidden widths"))
+    end
+    return nothing
+end
+
+function architecture_layers(model)::Vector{LayerSpec}
+    arch = model["architecture"]
+    if arch == "statistical_bigram"
+        v = Int(model["vocab_size"])
+        return [
+            LayerSpec("Input character", 1, :input, "Observed preceding character"),
+            LayerSpec("Transition frequencies", v, :transition,
+                "Empirical next-character distribution (counts, not neural weights)")
+        ]
+    end
+    v = Int(model["vocab_size"])
+    d = Int(model["embedding_dim"])
+    ctx = Int(model["context_size"])
+    if arch == "neural_bigram"
+        return [
+            LayerSpec("Input token", 1, :input, "One zero-based token ID"),
+            LayerSpec("Embedding", d, :embedding, "Selected token embedding dimensions"),
+            LayerSpec("Output logits", v, :output, "Output logits, one per vocabulary token")
+        ]
+    elseif arch == "mlp_ngram"
+        layers = LayerSpec[
+            LayerSpec("Context tokens", ctx, :context, "$(ctx) preceding token positions"),
+            LayerSpec("Concatenated embeddings", ctx*d, :embedding_flat,
+                "$(ctx) token embeddings × $d dimensions = $(ctx*d) features")
+        ]
+        for (i, h) in enumerate(model["hidden_layers"])
+            push!(layers, LayerSpec("Hidden $i + GELU", Int(h), :dense,
+                "Proposed nonlinear hidden layer $i"))
+        end
+        push!(layers, LayerSpec("Output logits", v, :output, "One logit per token"))
+        return layers
+    end
+    throw(ArgumentError("No dense diagram for $arch"))
+end
+
+function parameter_breakdown(model)::Vector{Pair{String,Int}}
+    arch = model["architecture"]
+    arch in ("neural_bigram", "mlp_ngram") || return Pair{String,Int}[]
+    v = Int(model["vocab_size"])
+    d = Int(model["embedding_dim"])
+    rows = Pair{String,Int}["Shared embedding table" => v*d]
+    in_width = d
+    if arch == "mlp_ngram"
+        in_width *= Int(model["context_size"])
+        for (i, width) in enumerate(model["hidden_layers"])
+            h = Int(width)
+            push!(rows, "Hidden layer $i (weights + bias)" => in_width*h + h)
+            in_width = h
+        end
+    end
+    push!(rows, "Output projection (weights + bias)" => in_width*v + v)
     return rows
 end
 
-# Large layers are sampled evenly, but labels always state the REAL size.
-function visible_indices(count, cap)
-    count <= cap && return collect(1:count)
-    cap >= 2 || error("VISIBLE_UNITS must be >= 2")
-    return unique(round.(Int, range(1, count; length=cap)))
+function model_total(model)
+    arch = model["architecture"]
+    if arch == "statistical_bigram"
+        return 0
+    elseif arch in ("neural_bigram", "mlp_ngram")
+        return sum(last(item) for item in parameter_breakdown(model); init=0)
+    else
+        return nothing
+    end
 end
 
-xml_escape(x) = replace(string(x),
-    "&" => "&amp;", "<" => "&lt;", ">" => "&gt;", "\"" => "&quot;")
-
-function layer_color(kind)
-    kind == :input     && return "#eca941"
-    kind == :embedding && return "#a98bff"
-    kind == :dense     && return "#4ed0bf"
-    return "#ef708f"
+function layer_color(kind::Symbol)::String
+    kind in (:input, :context) && return "#efb34f"
+    kind in (:embedding, :embedding_flat) && return "#ad8cfa"
+    kind == :dense && return "#61d0bf"
+    kind == :transition && return "#ad8cfa"
+    return "#ef7197"
 end
 
-function render_svg(layers, total_params)
-    layer_gap = 300
-    width = 300 + (length(layers)-1) * layer_gap
-    x_at(i) = 150 + (i-1) * layer_gap
-    displayed = [visible_indices(layer.units, VISIBLE_UNITS) for layer in layers]
-    height = max(900, 360 + maximum(length.(displayed)) * 43)
-    y_at(n, j) = height/2 + 10 + (j - (n+1)/2) * 43
+function node_label(layer::LayerSpec, unit::Int)::String
+    layer.kind == :input && return "x"
+    layer.kind == :context && return "−$(layer.units - unit + 1)"
+    layer.kind in (:output, :transition) && return string(unit - 1)
+    return string(unit)
+end
 
-    io = IOBuffer()
-    print(io, """<svg xmlns="http://www.w3.org/2000/svg" id="syntheris-svg" viewBox="0 0 $width $height" role="img" aria-label="Syntheris neural network diagram">
-    <title>$(xml_escape(MODEL_NAME)) neural architecture</title>
-    <desc>Embedding lookup followed by fully connected layer connections. Large layers are sampled for legibility.</desc>
-    <style>
-      .edge { stroke:#b6b5d7; stroke-opacity:.18; stroke-width:1.25; fill:none; transition:stroke-opacity .15s; }
-      .edge.lookup { stroke:#f0b95f; stroke-dasharray:5 6; stroke-opacity:.40; }
-      .edge.muted { stroke-opacity:.015; }
-      .edge.active { stroke:#71f1df; stroke-opacity:.95; stroke-width:2.5; }
-      .node { cursor:pointer; }
-      .node circle { stroke:#1a1426; stroke-width:3; transition:stroke .15s; }
-      .node:hover circle, .node.selected circle { stroke:#ffffff; stroke-width:3.5; }
-      .node text { font-family:system-ui,sans-serif; fill:#0c0c17; font-weight:bold; pointer-events:none; }
-      .heading { font-family:system-ui,sans-serif; fill:#f4f0ff; font-weight:700; text-anchor:middle; }
-      .subheading { font-family:system-ui,sans-serif; fill:#b6b2d1; font-size:17px; text-anchor:middle; }
-    </style>
-    <rect width="$width" height="$height" fill="#100e1c"/>
-    <text x="$(width/2)" y="63" fill="#dbb3ff" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="32">$(xml_escape(MODEL_NAME))</text>
-    <text x="$(width/2)" y="100" fill="#aaa9c5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="17">Neural bigram · context: 1 token · displayed nodes are sampled</text>
-    """)
+function node_detail(layer::LayerSpec, unit::Int, model)::String
+    if layer.kind == :context
+        return "Token at relative context position −$(layer.units-unit+1)"
+    elseif layer.kind == :input
+        return "Input: one token ID (zero-based)"
+    elseif layer.kind == :embedding_flat
+        width = Int(model["embedding_dim"])
+        token_position = cld(unit, width)
+        dim = mod1(unit, width)
+        return "Flattened feature $unit: context position $token_position, embedding dimension $dim of $width"
+    elseif layer.kind == :embedding
+        return "Embedding dimension $unit of $(layer.units)"
+    elseif layer.kind in (:transition, :output)
+        return "$(layer.name): token ID $(unit-1) of $(layer.units)"
+    else
+        return "$(layer.name): unit $unit of $(layer.units)"
+    end
+end
 
-    for (i, layer) in enumerate(layers)
-        x = x_at(i)
-        println(io, "<text class=\"heading\" x=\"$x\" y=\"155\" font-size=\"23\">$(xml_escape(layer.name))</text>")
-        subtitle = layer.kind == :input ? "token ID" : "$(layer.units) units · $(length(displayed[i])) shown"
-        println(io, "<text class=\"subheading\" x=\"$x\" y=\"183\">$(xml_escape(subtitle))</text>")
+function render_network_svg(model)::String
+    layers = architecture_layers(model)
+    displayed = [visible_indices(l.units) for l in layers]
+    x_gap = 296
+    width = 340 + (length(layers)-1)*x_gap
+    height = max(870, 365 + maximum(length.(displayed))*43)
+    x_at(i) = 165 + (i-1)*x_gap
+    y_at(n, j) = height/2 + 8 + (j - (n+1)/2)*43
+    total = model_total(model)
+    proposed = !is_measured(model)
+    if total === nothing
+        total_text = "Parameter count not yet specified"
+    elseif proposed
+        total_text = "$(total) proposed parameters"
+    else
+        total_text = "$(total) trainable neural parameters"
+    end
+    if get(model, "status", "") == "planned"
+        subtitle = "Architecture preview · not trained · displayed nodes sampled"
+    else
+        subtitle = "$(replace(model["architecture"], "_" => " ")) · context $(model["context_size"]) · displayed nodes sampled"
+    end
+    if model["architecture"] == "statistical_bigram"
+        total_text = "Empirical bigram frequencies · no neural parameters"
     end
 
-    # Draw edges first so neurons appear above them.
+    io = IOBuffer()
+    print(io, """<svg xmlns="http://www.w3.org/2000/svg" class="network-svg" viewBox="0 0 $width $height" role="img" aria-label="$(escape_xml(model["name"])) architecture">
+      <title>$(escape_xml(model["name"])) architecture</title>
+      <desc>Representational sample of network units. Count labels show actual layer dimensions. Not a neuron activity or weight-value map.</desc>
+      <style>
+        .edge { stroke:#b7b6d8; stroke-opacity:.19; stroke-width:1.1; fill:none; transition:stroke-opacity .16s; }
+        .edge.lookup { stroke:#f0b957; stroke-dasharray:5 6; stroke-opacity:.42; }
+        .edge.muted { stroke-opacity:.018; }
+        .edge.active { stroke:#74f3e1; stroke-opacity:.95; stroke-width:2.8; }
+        .node { cursor:pointer; }
+        .node circle { stroke:#1b1629; stroke-width:3; }
+        .node:hover circle, .node.selected circle { stroke:#f9edff; stroke-width:3.5; }
+        .node text { font-family:system-ui,sans-serif; fill:#12101e; font-weight:700; pointer-events:none; }
+        .heading { font-family:system-ui,sans-serif; fill:#f0e9ff; font-weight:700; text-anchor:middle; }
+        .subheading { font-family:system-ui,sans-serif; fill:#a9a2c0; font-size:16px; text-anchor:middle; }
+      </style>
+      <rect width="$width" height="$height" fill="#100d1b"/>
+      <text x="$(width/2)" y="56" fill="#dab5ff" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="31">$(escape_xml(model["name"]))</text>
+      <text x="$(width/2)" y="94" fill="#aaa2bd" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16">$(escape_xml(subtitle))</text>
+    """)
+    for (i, layer) in enumerate(layers)
+        x = x_at(i)
+        println(io, "<text class=\"heading\" x=\"$x\" y=\"152\" font-size=\"21\">$(escape_xml(layer.name))</text>")
+        label = "$(layer.units) units · $(length(displayed[i])) shown"
+        if layer.kind == :context
+            label = "$(layer.units) positions"
+        elseif layer.kind == :input
+            label = "token ID"
+        end
+        println(io, "<text class=\"subheading\" x=\"$x\" y=\"179\">$(escape_xml(label))</text>")
+    end
+
     for i in 1:length(layers)-1
-        first_units, second_units = displayed[i], displayed[i+1]
-        style = i == 1 ? "edge lookup" : "edge"
-        for (from_j, from_unit) in enumerate(first_units)
-            for (to_j, to_unit) in enumerate(second_units)
-                from_id, to_id = "n-$i-$from_unit", "n-$(i+1)-$to_unit"
-                x1, x2 = x_at(i) + 20, x_at(i+1) - 20
-                y1, y2 = y_at(length(first_units), from_j), y_at(length(second_units), to_j)
-                println(io, "<line class=\"$style\" data-source=\"$from_id\" data-target=\"$to_id\" x1=\"$x1\" y1=\"$y1\" x2=\"$x2\" y2=\"$y2\"/>")
+        left = displayed[i]
+        right = displayed[i+1]
+        lookup = (i == 1)
+        style = lookup ? "edge lookup" : "edge"
+        for (a, from_unit) in enumerate(left), (b, to_unit) in enumerate(right)
+            if layers[i].kind == :context && layers[i+1].kind == :embedding_flat
+                cld(to_unit, Int(model["embedding_dim"])) == from_unit || continue
             end
+            source = "l$(i)-u$(from_unit)"
+            target = "l$(i+1)-u$(to_unit)"
+            x1, x2 = x_at(i)+21, x_at(i+1)-21
+            y1, y2 = y_at(length(left), a), y_at(length(right), b)
+            println(io, "<line class=\"$style\" data-source=\"$source\" data-target=\"$target\" x1=\"$x1\" y1=\"$y1\" x2=\"$x2\" y2=\"$y2\"/>")
         end
     end
 
-    # Draw the visible subset of units. Counts above are always actual units.
     for (i, layer) in enumerate(layers)
         indices = displayed[i]
         for (j, unit) in enumerate(indices)
             x, y = x_at(i), y_at(length(indices), j)
-            label = layer.kind == :input ? "x" : string(layer.kind == :output ? unit-1 : unit)
-            detail = layer.kind == :input ? "Input: one zero-based token ID" :
-                layer.kind == :embedding ? "Embedding dimension $unit / $(layer.units)" :
-                layer.kind == :output ? "Output logit for token ID $(unit-1)" :
-                "$(layer.name) unit $unit / $(layer.units)"
-            fill = layer_color(layer.kind)
-            println(io, "<g class=\"node\" id=\"n-$i-$unit\" data-detail=\"$(xml_escape(detail))\">")
-            println(io, "  <circle cx=\"$x\" cy=\"$y\" r=\"18\" fill=\"$fill\"/>")
-            println(io, "  <text x=\"$x\" y=\"$(y+4)\" font-size=\"11\" text-anchor=\"middle\">$(xml_escape(label))</text>")
-            println(io, "  <title>$(xml_escape(detail))</title>")
-            println(io, "</g>")
+            label = node_label(layer, unit)
+            detail = escape_xml(node_detail(layer, unit, model))
+            color = layer_color(layer.kind)
+            println(io, "<g class=\"node\" data-node-id=\"l$(i)-u$(unit)\" data-detail=\"$detail\">")
+            println(io, "<circle cx=\"$x\" cy=\"$y\" r=\"17\" fill=\"$color\"/>")
+            println(io, "<text x=\"$x\" y=\"$(y+4)\" font-size=\"11\" text-anchor=\"middle\">$(escape_xml(label))</text>")
+            println(io, "<title>$detail</title></g>")
         end
     end
 
+    legend = model["architecture"] == "statistical_bigram" ?
+        "Gold lines: empirical character transitions · Not a neural network" :
+        "Gold lines: embedding lookup · Gray lines: dense projections · Only visible connections drawn"
     println(io, """
-      <rect x="30" y="$(height-130)" width="$(width-60)" height="91" rx="16" fill="#1e1b32" stroke="#51436d"/>
-      <text x="$(width/2)" y="$(height-93)" fill="#e8d3ff" font-family="system-ui,sans-serif" text-anchor="middle" font-weight="700" font-size="23">$(total_params) trainable parameters</text>
-      <text x="$(width/2)" y="$(height-67)" fill="#b3afca" font-family="system-ui,sans-serif" text-anchor="middle" font-size="15">Dashed gold lines: embedding lookup · Solid lines: dense weights · Connections shown only between visible nodes</text>
-    </svg>
-    """)
+      <rect x="27" y="$(height-132)" width="$(width-54)" height="92" rx="16" fill="#221c34" stroke="#584573"/>
+      <text x="$(width/2)" y="$(height-94)" fill="#e4cdff" font-family="system-ui,sans-serif" text-anchor="middle" font-weight="700" font-size="22">$(escape_xml(total_text))</text>
+      <text x="$(width/2)" y="$(height-66)" fill="#aaa4bd" font-family="system-ui,sans-serif" text-anchor="middle" font-size="13">$(escape_xml(legend))</text>
+    </svg>""")
     return String(take!(io))
 end
 
-function render_html(svg, layers, breakdown)
-    details = IOBuffer()
-    for (name, amount) in breakdown
-        println(details, "<li><span>$(xml_escape(name))</span><strong>$(amount)</strong></li>")
+function render_concept_svg(model)::String
+    arch = model["architecture"]
+    steps = if arch == "gru"
+        [("Token sequence", "one step at a time"),
+         ("Embeddings", "learned token vectors"),
+         ("GRU recurrent cell", "hidden state across time"),
+         ("Output projection", "next-token logits")]
+    else
+        [("Token context", "causal sequence"),
+         ("Token + position", "vector representations"),
+         ("Causal attention", "look backward"),
+         ("Feed-forward + residual", "feature transformation"),
+         ("Output logits", "next-token prediction")]
     end
-    total = sum(last(item) for item in breakdown)
-    return """<!doctype html>
-<html lang="en"><head><meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>$(xml_escape(MODEL_NAME)) · Network Explorer</title>
-<style>
-  * { box-sizing: border-box; }
-  body { margin:0; background:#0c0b15; color:#e9e6f4; font-family:system-ui, sans-serif; }
-  header { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
-           padding:16px 22px; background:#161321; border-bottom:1px solid #393048; }
-  h1 { margin:0; font-size:21px; color:#dcb7ff; }
-  .tools { display:flex; align-items:center; gap:14px; flex-wrap:wrap; font-size:14px; }
-  button, a.button { background:#302749; border:1px solid #7d61a5; color:#f8efff;
-                      border-radius:8px; padding:8px 12px; text-decoration:none; cursor:pointer; }
-  button:hover, a.button:hover { background:#47345f; }
-  .viewer { padding:12px; }
-  #syntheris-svg { display:block; width:100%; height: min(76vh, 850px); min-height:480px;
-                   border:1px solid #382c4d; border-radius:14px; touch-action:none; }
-  .footer { display:flex; gap:25px; flex-wrap:wrap; padding:10px 25px 30px; }
-  .panel { flex:1; min-width:240px; background:#191629; border:1px solid #3b3051;
-           padding:14px 18px; border-radius:12px; }
-  .panel h2 { font-size:16px; margin:0 0 12px; }
-  ul { list-style:none; padding:0; margin:0; }
-  li { display:flex; justify-content:space-between; border-bottom:1px solid #322a44; padding:6px 0; }
-  li:last-child { border:none; }
-  .muted { color:#aaa4be; }
-</style></head>
-<body>
-<header><h1>🦇 $(xml_escape(MODEL_NAME)) · Neural Network Explorer</h1>
-<div class="tools">
-<label><input id="edges-toggle" type="checkbox" checked/> Connections</label>
-<button id="reset-view">Reset view</button>
-<a class="button" href="$(xml_escape(MODEL_NAME)).svg" download>Save SVG</a>
-</div></header>
-<div class="viewer">$svg</div>
-<div class="footer">
-  <div class="panel"><h2>Neuron inspector</h2><p id="selection" class="muted">Click a neuron to highlight its visible connections. Scroll to zoom; drag empty space to pan.</p></div>
-  <div class="panel"><h2>Parameter breakdown</h2><ul>$(String(take!(details)))
-       <li><span>Total</span><strong>$total</strong></li></ul>
-       <p class="muted">Diagram is configured manually; counts describe the proposed architecture, not live model introspection.</p></div>
-</div>
-<script>
-  const svg = document.getElementById('syntheris-svg');
-  const edges = Array.from(svg.querySelectorAll('.edge'));
-  const nodes = Array.from(svg.querySelectorAll('.node'));
-  const selection = document.getElementById('selection');
-  const initial = svg.getAttribute('viewBox').split(/\\s+/).map(Number);
-  let view = {x:initial[0], y:initial[1], w:initial[2], h:initial[3]};
-  let active = null;
-  const applyView = () => svg.setAttribute('viewBox', [view.x,view.y,view.w,view.h].join(' '));
-  function selectNode(id) {
-    active = active === id ? null : id;
-    nodes.forEach(n => n.classList.toggle('selected', n.id === active));
-    edges.forEach(e => {
-      const touching = e.dataset.source === active || e.dataset.target === active;
-      e.classList.toggle('active', !!active && touching);
-      e.classList.toggle('muted', !!active && !touching);
-    });
-    const picked = nodes.find(n => n.id === active);
-    selection.textContent = picked ? picked.dataset.detail :
-      'Click a neuron to highlight its visible connections. Scroll to zoom; drag empty space to pan.';
-  }
-  nodes.forEach(n => n.addEventListener('click', e => { e.stopPropagation(); selectNode(n.id); }));
-  document.getElementById('edges-toggle').addEventListener('change', e => {
-    edges.forEach(line => line.style.display = e.target.checked ? '' : 'none');
-  });
-  document.getElementById('reset-view').addEventListener('click', () => {
-    view = {x:initial[0], y:initial[1], w:initial[2], h:initial[3]}; applyView(); selectNode(null);
-  });
-  svg.addEventListener('wheel', e => {
-    e.preventDefault();
-    const r=svg.getBoundingClientRect();
-    const fx=(e.clientX-r.left)/r.width, fy=(e.clientY-r.top)/r.height;
-    const factor=e.deltaY>0 ? 1.12 : 0.89;
-    const nw=view.w*factor, nh=view.h*factor;
-    view.x += fx*(view.w-nw); view.y += fy*(view.h-nh);
-    view.w=nw; view.h=nh; applyView();
-  }, {passive:false});
-  let drag=null;
-  svg.addEventListener('pointerdown', e => {
-    if (e.target.closest('.node')) return;
-    drag={x:e.clientX, y:e.clientY}; svg.setPointerCapture(e.pointerId);
-  });
-  svg.addEventListener('pointermove', e => {
-    if (!drag) return;
-    const r=svg.getBoundingClientRect();
-    view.x -= (e.clientX-drag.x)*view.w/r.width;
-    view.y -= (e.clientY-drag.y)*view.h/r.height;
-    drag.x=e.clientX; drag.y=e.clientY; applyView();
-  });
-  svg.addEventListener('pointerup', () => drag=null);
-  svg.addEventListener('pointercancel', () => drag=null);
-</script></body></html>
-"""
+    width, height = 1130, 700
+    n = length(steps)
+    block_w = n == 4 ? 225 : 190
+    x_gap = n == 4 ? 55 : 30
+    left = (width - (n*block_w + (n-1)*x_gap))/2
+    io = IOBuffer()
+    println(io, """<svg xmlns="http://www.w3.org/2000/svg" class="network-svg" viewBox="0 0 $width $height" role="img" aria-label="$(escape_xml(model["name"])) conceptual architecture">
+      <rect width="$width" height="$height" fill="#100d1b"/>
+      <text x="$(width/2)" y="78" fill="#dab5ff" font-family="system-ui,sans-serif" text-anchor="middle" font-size="34" font-weight="800">$(escape_xml(model["name"]))</text>
+      <text x="$(width/2)" y="120" fill="#a9a2bc" font-family="system-ui,sans-serif" text-anchor="middle" font-size="18">Concept only · dimensions not finalized · no trained checkpoint</text>""")
+    for (i,(title,description)) in enumerate(steps)
+        x = left + (i-1)*(block_w+x_gap)
+        fill = i == 1 ? "#4e3f67" : (i == n ? "#673e68" : "#2b2741")
+        println(io, "<rect x=\"$x\" y=\"260\" width=\"$block_w\" height=\"170\" rx=\"20\" fill=\"$fill\" stroke=\"#8c71b6\"/>")
+        println(io, "<text x=\"$(x+block_w/2)\" y=\"324\" text-anchor=\"middle\" fill=\"#f4eaff\" font-family=\"system-ui\" font-weight=\"700\" font-size=\"17\">$(escape_xml(title))</text>")
+        println(io, "<text x=\"$(x+block_w/2)\" y=\"361\" text-anchor=\"middle\" fill=\"#c7b9dc\" font-family=\"system-ui\" font-size=\"13\">$(escape_xml(description))</text>")
+        if i < n
+            ax = x + block_w + 3
+            println(io, "<path d=\"M $ax 345 h $(x_gap-9)\" stroke=\"#d7b3ff\" stroke-width=\"3\" fill=\"none\"/>")
+            println(io, "<path d=\"M $(ax+x_gap-13) 339 l 9 6 -9 6\" stroke=\"#d7b3ff\" stroke-width=\"2\" fill=\"none\"/>")
+        end
+    end
+    println(io, "<text x=\"$(width/2)\" y=\"552\" text-anchor=\"middle\" fill=\"#c9b9e6\" font-family=\"system-ui\" font-size=\"20\">Architecture blueprint, not an implemented network</text></svg>")
+    return String(take!(io))
+end
+
+function render_svg(model)::String
+    if model["architecture"] in ("gru", "transformer")
+        return render_concept_svg(model)
+    end
+    return render_network_svg(model)
+end
+
+function render_loss_chart(model)::String
+    history = get(model, "online_epoch_losses", Any[])
+    isempty(history) && return ""
+    vals = Float64.(history)
+    all(isfinite, vals) || throw(ArgumentError("Nonfinite loss history for $(model["id"])"))
+    top = max(maximum(vals)*1.08, 1e-6)
+    x_at(i) = 42 + (i-1)*550/max(1,length(vals)-1)
+    y_at(v) = 160 - 120*(v/top)
+    pts = join(["$(round(x_at(i);digits=2)),$(round(y_at(v);digits=2))" for (i,v) in enumerate(vals)], " ")
+    dots = join(["<circle cx=\"$(x_at(i))\" cy=\"$(y_at(v))\" r=\"5\" fill=\"#ad91ff\"><title>Epoch $i: $(round(v;digits=4))</title></circle>" for (i,v) in enumerate(vals)], "")
+    return """<div class="loss-chart" role="img" aria-label="Training loss by epoch: $(escape_xml(join(round.(vals;digits=4), ", ")))">
+      <svg viewBox="0 0 640 200" aria-hidden="true">
+        <line x1="42" y1="160" x2="592" y2="160" stroke="#625570"/>
+        <line x1="42" y1="35" x2="42" y2="160" stroke="#625570"/>
+        <polyline points="$pts" fill="none" stroke="#ad91ff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        $dots
+        <text x="42" y="187" fill="#aaa1bc" font-size="14">Epoch 1</text>
+        <text x="592" y="187" text-anchor="end" fill="#aaa1bc" font-size="14">Epoch $(length(vals))</text>
+        <text x="50" y="27" fill="#c9bcdd" font-size="13">Online training loss</text>
+      </svg></div>"""
+end
+
+function metric(label, value)::String
+    return "<div class=\"metric\"><span>$(escape_xml(label))</span><strong>$(escape_xml(value))</strong></div>"
+end
+
+function render_model_profile(model, svg)::String
+    id = String(model["id"])
+    status = String(model["status"])
+    totals = model_total(model)
+    if totals === nothing
+        params_label = "Not specified"
+    elseif is_measured(model)
+        params_label = string(totals)
+    else
+        params_label = "$(totals) · proposed"
+    end
+    metrics = IOBuffer()
+    println(metrics, metric("Architecture", replace(String(model["architecture"]), "_" => " ")))
+    println(metrics, metric("Context", haskey(model,"context_size") ? "$(model["context_size"]) token(s)" : "Undecided"))
+    println(metrics, metric("Vocabulary", haskey(model,"vocab_size") ? "$(model["vocab_size"]) chars" : "Undecided"))
+    println(metrics, metric("Embedding width", haskey(model,"embedding_dim") ? string(model["embedding_dim"]) : "Undecided"))
+    println(metrics, metric("Parameter count", params_label))
+    if haskey(model, "training_examples")
+        println(metrics, metric("Training pairs", model["training_examples"]))
+    end
+    if haskey(model, "epochs")
+        println(metrics, metric("Epochs", model["epochs"]))
+    end
+    if haskey(model, "final_corpus_loss")
+        println(metrics, metric("Final training-corpus loss", round(model["final_corpus_loss"];digits=5)))
+    end
+
+    breakdown = parameter_breakdown(model)
+    breakdown_html = if isempty(breakdown)
+        if model["architecture"] == "statistical_bigram"
+            "<p class=\"muted\">Empirical transition counts; no SGD-trained neural parameters.</p>"
+        else
+            "<p class=\"muted\">Not determined. No checkpoint or implemented parameter tensors yet.</p>"
+        end
+    else
+        join(["<div class=\"breakdown-row\"><span>$(escape_xml(first(item)))</span><b>$(last(item))</b></div>" for item in breakdown], "\n") *
+            "<div class=\"breakdown-row sum\"><span>Total</span><b>$(totals)</b></div>"
+    end
+    chart = render_loss_chart(model)
+    if isempty(chart)
+        chart_html = "<p class=\"muted\">No training-loss history recorded for this version.</p>"
+    else
+        chart_html = chart
+    end
+    sample = get(model,"sample","")
+    if isempty(sample)
+        sample_html = "<p class=\"muted\">No text generated yet. This version is a proposal, not a trained model.</p>"
+    else
+        sample_html = "<pre class=\"sample-content\">$(escape_xml(sample))</pre>"
+    end
+    sample_label = get(model, "sample_type", "Generation history")
+    notes = get(model, "notes", "")
+    return """<article class="model-profile" data-model-id="$(escape_xml(id))">
+      <div class="profile-heading">
+        <div><div class="eyebrow">ARCHITECTURE VIEW</div>
+          <h2>$(escape_xml(model["name"]))</h2>
+          <p>$(escape_xml(model["description"]))</p></div>
+        <span class="status-pill $status">$(uppercase(escape_xml(status)))</span>
+      </div>
+      <div class="diagram-wrap">$svg</div>
+      <div class="detail-grid">
+        <section class="panel"><h3>Neuron inspector</h3>
+          <p class="selection muted">Click a visible node to highlight its connections. Scroll to zoom; drag to pan.</p>
+          <p class="micro muted">Structural information only. Live weights, activations and gradients require checkpoint/snapshot data.</p>
+        </section>
+        <section class="panel"><h3>Model metadata</h3><div class="metric-list">$(String(take!(metrics)))</div></section>
+        <section class="panel"><h3>Parameter breakdown</h3>$breakdown_html</section>
+        <section class="panel"><h3>Training history</h3>$chart_html</section>
+        <section class="panel wide"><h3>$(escape_xml(sample_label))</h3>$sample_html</section>
+        <section class="panel wide"><h3>Research notes</h3><p class="muted">$(escape_xml(notes))</p></section>
+      </div>
+    </article>"""
+end
+
+function timeline_html(models)::String
+    return join([begin
+        selected_status = String(model["status"])
+        version = escape_xml(model["version"])
+        name = escape_xml(model["name"])
+        arch = escape_xml(replace(String(model["architecture"]), "_" => " "))
+        """<button class="timeline-step" type="button" data-version="$(escape_xml(model["id"]))" aria-pressed="false">
+           <span class="timeline-dot $selected_status"></span><span class="timeline-version">$version</span>
+           <strong>$name</strong><span class="timeline-arch">$arch</span>
+           <small>$(escape_xml(uppercase(selected_status)))</small></button>"""
+    end for model in models], "\n")
+end
+
+function compare_options_html(models)::String
+    return join(["<option value=\"$(escape_xml(m["id"]))\">$(escape_xml(m["name"])) · $(escape_xml(m["status"]))</option>" for m in models], "\n")
 end
 
 function main()
-    check_architecture(LAYERS)
-    breakdown = parameter_breakdown(LAYERS)
-    total = sum(last(item) for item in breakdown)
-    svg = render_svg(LAYERS, total)
+    catalog_path = isempty(ARGS) ? joinpath(@__DIR__, "model_catalog.toml") : abspath(ARGS[1])
+    catalog = TOML.parsefile(catalog_path)
+    models = get(catalog, "models", Any[])
+    isempty(models) && throw(ArgumentError("No [[models]] entries in $catalog_path"))
+    seen = Set{String}()
+    for model in models
+        validate_model(model)
+        id = String(model["id"])
+        id in seen && throw(ArgumentError("Duplicate model id: $id"))
+        push!(seen, id)
+        total = model_total(model)
+        if is_measured(model) && total !== nothing && haskey(model, "parameter_count")
+            total == Int(model["parameter_count"]) ||
+                throw(ArgumentError("$id: metadata parameter_count $(model["parameter_count"]) differs from derived $total"))
+        end
+    end
 
     outdir = joinpath(@__DIR__, "output")
     mkpath(outdir)
-    svg_path = joinpath(outdir, MODEL_NAME * ".svg")
-    html_path = joinpath(outdir, MODEL_NAME * ".html")
-    write(svg_path, svg)
-    write(html_path, render_html(svg, LAYERS, breakdown))
+    profiles = IOBuffer()
+    for model in models
+        svg = render_svg(model)
+        id = String(model["id"])
+        write(joinpath(outdir, id * ".svg"), svg)
+        println(profiles, "<template id=\"template-$(escape_xml(id))\">$(render_model_profile(model,svg))</template>")
+    end
 
-    println("Created: ", svg_path)
+    trained = findall(m -> get(m,"status","") == "trained", models)
+    default_id = isempty(trained) ? String(models[1]["id"]) : String(models[last(trained)]["id"])
+    template = read(joinpath(@__DIR__, "viewer_template.html"), String)
+    html = replace(template,
+        "__TIMELINE__" => timeline_html(models),
+        "__MODEL_TEMPLATES__" => String(take!(profiles)),
+        "__COMPARE_OPTIONS__" => compare_options_html(models),
+        "__DEFAULT_MODEL__" => escape_xml(default_id)
+    )
+    html_path = joinpath(outdir, "Syntheris-Observatory.html")
+    write(html_path, html)
     println("Created: ", html_path)
-    println("Total trainable parameters (declared model): ", total)
+    println("Created ", length(models), " versioned SVG snapshots in ", outdir)
+    println("Default model: ", default_id)
+    println("Data catalog: ", catalog_path)
 end
 
-main()
+if abspath(PROGRAM_FILE) == abspath(@__FILE__)
+    main()
+end

@@ -1,0 +1,1352 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Syntheris · Neural Observatory</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0c0a15;
+      --surface: #191527;
+      --surface2: #211a32;
+      --stroke: #3d3157;
+      --stroke-light: #574274;
+      --text: #eee6f7;
+      --muted: #aca1c1;
+      --purple: #c7a0ff;
+      --mint: #74dbc8;
+      --gold: #edba61;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background:var(--bg); color:var(--text); font-family:Inter,ui-sans-serif,system-ui,sans-serif; font-size: 15px; }
+    button, select { font:inherit; }
+    button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+    .header { display:flex; align-items:center; gap:20px; justify-content:space-between; padding:17px 26px; background:#171320; border-bottom:1px solid #3d3150; flex-wrap:wrap; }
+    .identity { display:flex; align-items:center; gap:12px; }
+    .identity .bat { font-size:24px; }
+    .identity h1 { margin:0; font-size:22px; line-height:1.2; letter-spacing:.2px; color:#dbb5ff; }
+    .identity .subtitle { margin-top:4px; color:var(--muted); font-size:12px; }
+    .actions { display:flex; gap:11px; align-items:center; flex-wrap:wrap; }
+    .actions label { display:flex; gap:7px; align-items:center; font-size:13px; color:#d5cde2; cursor:pointer; }
+    input[type="checkbox"] { accent-color:#9970d3; }
+    button.action, select { background:#312543; color:#f5ebff; border:1px solid #795aa0; padding:9px 12px; border-radius:9px; cursor:pointer; }
+    button.action:hover, select:hover { background:#44315a; }
+    .container { max-width:1600px; margin:0 auto; padding:22px; }
+    .section-label { color:#a69bb9; letter-spacing:1.4px; font-size:11px; font-weight:700; margin-bottom:11px; }
+    .timeline { display:flex; gap:10px; align-items:stretch; overflow-x:auto; padding-bottom:8px; margin-bottom:14px; }
+    .timeline-step { flex:1 0 175px; text-align:left; padding:13px 15px; border:1px solid #413451; border-radius:13px; background:#191427; color:var(--text); cursor:pointer; min-height:112px; position:relative; display:flex; flex-direction:column; gap:4px; }
+    .timeline-step:hover { border-color:#9071b6; background:#231932; }
+    .timeline-step[aria-pressed="true"] { border-color:#bb8ef1; background:#30213f; box-shadow:0 0 0 1px #9d72cd88 inset; }
+    .timeline-step .timeline-dot { position:absolute; right:14px; top:17px; width:9px; height:9px; border-radius:50%; background:#827393; }
+    .timeline-dot.trained { background:#72d2b6; }
+    .timeline-dot.archived { background:#c8a1fb; }
+    .timeline-dot.planned { background:#e9b769; }
+    .timeline-step strong { font-size:15px; }
+    .timeline-version { font-size:12px; color:#dbb5ff; font-weight:700; }
+    .timeline-arch { font-size:12px; color:#b8a9ce; }
+    .timeline-step small { font-size:10px; color:#9d91b4; margin-top:auto; letter-spacing:.6px; }
+    .help-note { color:#aaa1ba; font-size:13px; margin:8px 0 18px; line-height:1.5; }
+    .comparison-tools { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:16px; }
+    .comparison-tools label { display:flex; align-items:center; gap:8px; color:#c5b7d8; }
+    .comparison-tools select { font-size:13px; max-width:280px; }
+    #views { display:grid; grid-template-columns:minmax(0, 1fr); gap:18px; }
+    #views.is-comparing { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .pane { min-width:0; }
+    .model-profile { min-width:0; }
+    .profile-heading { display:flex; justify-content:space-between; align-items:start; gap:16px; padding:13px 4px 18px; }
+    .eyebrow { color:#9f8cb8; font-size:11px; letter-spacing:1.1px; font-weight:700; margin-bottom:6px; }
+    .profile-heading h2 { margin:0 0 6px; font-size:24px; color:#d7b5f8; }
+    .profile-heading p { margin:0; font-size:13px; line-height:1.55; color:#aaa0bc; max-width:780px; }
+    .status-pill { display:inline-flex; align-items:center; border:1px solid #635576; border-radius:30px; padding:6px 10px; font-size:10px; letter-spacing:1px; font-weight:700; color:#cab5e4; white-space:nowrap; }
+    .status-pill.trained { border-color:#436e63; color:#8cddc5; }
+    .status-pill.planned { border-color:#816041; color:#ebc381; }
+    .diagram-wrap { background:#100d1b; overflow:hidden; border:1px solid #392b4d; border-radius:15px; padding:2px; }
+    .network-svg { width:100%; height:min(65vh,680px); min-height:420px; display:block; touch-action:none; cursor:grab; }
+    .network-svg:active { cursor:grabbing; }
+    .detail-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:17px; }
+    .panel { background:#1a1629; border:1px solid #403251; border-radius:13px; padding:16px 18px; min-width:0; }
+    .panel h3 { margin:0 0 11px; font-size:15px; font-weight:650; color:#eadbf8; }
+    .panel p { line-height:1.55; }
+    .panel.wide { grid-column:1/-1; }
+    .muted { color:#aca1c1; font-size:13px; }
+    .micro { font-size:11px; border-top:1px solid #372c4a; padding-top:10px; margin-bottom:0; }
+    .selection { min-height:39px; }
+    .metric-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+    .metric { display:flex; flex-direction:column; gap:4px; background:#231d34; border-radius:8px; padding:9px 10px; min-width:0; }
+    .metric span { font-size:11px; color:#a99bb9; }
+    .metric strong { font-size:14px; color:#e8dcfa; overflow-wrap:anywhere; }
+    .breakdown-row { display:flex; justify-content:space-between; border-bottom:1px solid #3d3150; padding:7px 1px; gap:10px; font-size:13px; }
+    .breakdown-row span { color:#c6b8da; }
+    .breakdown-row b { font-weight:600; }
+    .breakdown-row.sum { color:#d6b5f5; }
+    .loss-chart svg { display:block; width:100%; max-height:170px; }
+    .sample-content { margin:0; padding:16px; background:#120f20; border:1px solid #302743; border-radius:9px; white-space:pre-wrap; overflow-wrap:anywhere; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; line-height:1.6; color:#e8dfec; font-size:12px; }
+    .footer { text-align:center; padding:22px 0 12px; color:#8d809f; font-size:12px; }
+    #views.is-comparing .detail-grid { grid-template-columns:1fr; }
+    #views.is-comparing .panel.wide { grid-column:1; }
+    #views.is-comparing .profile-heading h2 { font-size:20px; }
+    #views.is-comparing .network-svg { height:520px; min-height:380px; }
+    @media(max-width:900px) { #views.is-comparing { grid-template-columns:1fr; } .detail-grid { grid-template-columns:1fr; } .panel.wide { grid-column:1; } }
+    @media(max-width:650px) { .container { padding:12px; } .header { padding:14px; } .identity h1 { font-size:18px; } .metric-list { grid-template-columns:1fr 1fr; } .network-svg { height:430px; min-height:330px; } }
+    @media(prefers-reduced-motion:reduce) { * { transition:none!important; } }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="identity"><span class="bat" aria-hidden="true">🦇</span><div>
+      <h1>Syntheris · Neural Observatory</h1>
+      <div class="subtitle">Architecture evolution · recorded runs · future blueprints</div>
+    </div></div>
+    <div class="actions">
+      <label><input type="checkbox" id="edges-toggle" checked> Connections</label>
+      <button class="action" type="button" id="reset-view">Reset view</button>
+      <button class="action" type="button" id="save-svg">Save SVG</button>
+    </div>
+  </header>
+  <main class="container">
+    <div class="section-label">MODEL EVOLUTION TIMELINE</div>
+    <nav class="timeline" id="timeline" aria-label="Model versions">
+      <button class="timeline-step" type="button" data-version="syntheris-0.0" aria-pressed="false">
+<span class="timeline-dot archived"></span><span class="timeline-version">0.0</span>
+<strong>Syntheris-0.0</strong><span class="timeline-arch">statistical bigram</span>
+<small>ARCHIVED</small></button>
+<button class="timeline-step" type="button" data-version="syntheris-0.1" aria-pressed="false">
+<span class="timeline-dot trained"></span><span class="timeline-version">0.1</span>
+<strong>Syntheris-0.1</strong><span class="timeline-arch">neural bigram</span>
+<small>TRAINED</small></button>
+<button class="timeline-step" type="button" data-version="syntheris-0.2" aria-pressed="false">
+<span class="timeline-dot planned"></span><span class="timeline-version">0.2</span>
+<strong>Syntheris-0.2</strong><span class="timeline-arch">mlp ngram</span>
+<small>PLANNED</small></button>
+<button class="timeline-step" type="button" data-version="syntheris-0.3" aria-pressed="false">
+<span class="timeline-dot concept"></span><span class="timeline-version">0.3</span>
+<strong>Syntheris-0.3</strong><span class="timeline-arch">gru</span>
+<small>CONCEPT</small></button>
+<button class="timeline-step" type="button" data-version="syntheris-0.4" aria-pressed="false">
+<span class="timeline-dot concept"></span><span class="timeline-version">0.4</span>
+<strong>Syntheris-0.4</strong><span class="timeline-arch">transformer</span>
+<small>CONCEPT</small></button>
+    </nav>
+    <p class="help-note">Versions marked <strong>planned</strong> or <strong>concept</strong> are architectural previews, not trained models. Sizes and results for the trained 0.1 release come from the model catalog; future runs can update that catalog from actual parameter arrays.</p>
+    <div class="comparison-tools">
+      <label><input type="checkbox" id="compare-toggle"> Compare two versions</label>
+      <select id="compare-select" aria-label="Version to compare" disabled>
+        <option value="syntheris-0.0">Syntheris-0.0 · archived</option>
+<option value="syntheris-0.1">Syntheris-0.1 · trained</option>
+<option value="syntheris-0.2">Syntheris-0.2 · planned</option>
+<option value="syntheris-0.3">Syntheris-0.3 · concept</option>
+<option value="syntheris-0.4">Syntheris-0.4 · concept</option>
+      </select>
+    </div>
+    <div id="views">
+      <div class="pane" id="primary-pane"></div>
+      <div class="pane" id="secondary-pane" hidden></div>
+    </div>
+    <div class="footer">Standalone offline explorer · Click nodes to inspect structural connections · No live model tensors are loaded</div>
+  </main>
+  <div id="model-templates" hidden>
+    <template id="template-syntheris-0.0"><article class="model-profile" data-model-id="syntheris-0.0">
+  <div class="profile-heading">
+    <div><div class="eyebrow">ARCHITECTURE VIEW</div>
+      <h2>Syntheris-0.0</h2>
+      <p>Original empirical character-bigram baseline. No gradient-trained neural parameters.</p></div>
+    <span class="status-pill archived">ARCHIVED</span>
+  </div>
+  <div class="diagram-wrap"><svg xmlns="http://www.w3.org/2000/svg" class="network-svg" viewBox="0 0 636 881" role="img" aria-label="Syntheris-0.0 architecture">
+  <title>Syntheris-0.0 architecture</title>
+  <desc>Representational sample of network units. Count labels show actual layer dimensions. Not a neuron activity or weight-value map.</desc>
+  <style>
+    .edge { stroke:#b7b6d8; stroke-opacity:.19; stroke-width:1.1; fill:none; transition:stroke-opacity .16s; }
+    .edge.lookup { stroke:#f0b957; stroke-dasharray:5 6; stroke-opacity:.42; }
+    .edge.muted { stroke-opacity:.018; }
+    .edge.active { stroke:#74f3e1; stroke-opacity:.95; stroke-width:2.8; }
+    .node { cursor:pointer; }
+    .node circle { stroke:#1b1629; stroke-width:3; }
+    .node:hover circle, .node.selected circle { stroke:#f9edff; stroke-width:3.5; }
+    .node text { font-family:system-ui,sans-serif; fill:#12101e; font-weight:700; pointer-events:none; }
+    .heading { font-family:system-ui,sans-serif; fill:#f0e9ff; font-weight:700; text-anchor:middle; }
+    .subheading { font-family:system-ui,sans-serif; fill:#a9a2c0; font-size:16px; text-anchor:middle; }
+  </style>
+  <rect width="636" height="881" fill="#100d1b"/>
+  <text x="318.0" y="56" fill="#dab5ff" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="31">Syntheris-0.0</text>
+  <text x="318.0" y="94" fill="#aaa2bd" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16">statistical bigram · context 1 · displayed nodes sampled</text>
+<text class="heading" x="165" y="152" font-size="21">Input character</text>
+<text class="subheading" x="165" y="179">token ID</text>
+<text class="heading" x="461" y="152" font-size="21">Transition frequencies</text>
+<text class="subheading" x="461" y="179">45 units · 12 shown</text>
+<line class="edge lookup" data-source="l1-u1" data-target="l2-u1" x1="186" y1="448.5" x2="440" y2="212.0"/>
+<line class="edge lookup" data-source="l1-u1" data-target="l2-u5" x1="186" y1="448.5" x2="440" y2="255.0"/>
+<line class="edge lookup" data-source="l1-u1" data-target="l2-u9" x1="186" y1="448.5" x2="440" y2="298.0"/>
+<line class="edge lookup" data-source="l1-u1" data-target="l2-u13" x1="186" y1="448.5" x2="440" y2="341.0"/>
+<line class="edge lookup" data-source="l1-u1" data-target="l2-u17" x1="186" y1="448.5" x2="440" y2="384.0"/>
+<line class="edge lookup" data-source="l1-u1" data-target="l2-u21" x1="186" y1="448.5" x2="440" y2="427.0"/>
+<line class="edge lookup" data-source="l1-u1" data-target="l2-u25" x1="186" y1="448.5" x2="440" y2="470.0"/>
+<line class="edge lookup" data-source="l1-u1" data-target="l2-u29" x1="186" y1="448.5" x2="440" y2="513.0"/>
+<line class="edge lookup" data-source="l1-u1" data-target="l2-u33" x1="186" y1="448.5" x2="440" y2="556.0"/>
+<line class="edge lookup" data-source="l1-u1" data-target="l2-u37" x1="186" y1="448.5" x2="440" y2="599.0"/>
+<line class="edge lookup" data-source="l1-u1" data-target="l2-u41" x1="186" y1="448.5" x2="440" y2="642.0"/>
+<line class="edge lookup" data-source="l1-u1" data-target="l2-u45" x1="186" y1="448.5" x2="440" y2="685.0"/>
+<g class="node" data-node-id="l1-u1" data-detail="Input: one token ID (zero-based)">
+<circle cx="165" cy="448.5" r="17" fill="#efb34f"/>
+<text x="165" y="452.5" font-size="11" text-anchor="middle">x</text>
+<title>Input: one token ID (zero-based)</title></g>
+<g class="node" data-node-id="l2-u1" data-detail="Transition frequencies: token ID 0 of 45">
+<circle cx="461" cy="212.0" r="17" fill="#ad8cfa"/>
+<text x="461" y="216.0" font-size="11" text-anchor="middle">0</text>
+<title>Transition frequencies: token ID 0 of 45</title></g>
+<g class="node" data-node-id="l2-u5" data-detail="Transition frequencies: token ID 4 of 45">
+<circle cx="461" cy="255.0" r="17" fill="#ad8cfa"/>
+<text x="461" y="259.0" font-size="11" text-anchor="middle">4</text>
+<title>Transition frequencies: token ID 4 of 45</title></g>
+<g class="node" data-node-id="l2-u9" data-detail="Transition frequencies: token ID 8 of 45">
+<circle cx="461" cy="298.0" r="17" fill="#ad8cfa"/>
+<text x="461" y="302.0" font-size="11" text-anchor="middle">8</text>
+<title>Transition frequencies: token ID 8 of 45</title></g>
+<g class="node" data-node-id="l2-u13" data-detail="Transition frequencies: token ID 12 of 45">
+<circle cx="461" cy="341.0" r="17" fill="#ad8cfa"/>
+<text x="461" y="345.0" font-size="11" text-anchor="middle">12</text>
+<title>Transition frequencies: token ID 12 of 45</title></g>
+<g class="node" data-node-id="l2-u17" data-detail="Transition frequencies: token ID 16 of 45">
+<circle cx="461" cy="384.0" r="17" fill="#ad8cfa"/>
+<text x="461" y="388.0" font-size="11" text-anchor="middle">16</text>
+<title>Transition frequencies: token ID 16 of 45</title></g>
+<g class="node" data-node-id="l2-u21" data-detail="Transition frequencies: token ID 20 of 45">
+<circle cx="461" cy="427.0" r="17" fill="#ad8cfa"/>
+<text x="461" y="431.0" font-size="11" text-anchor="middle">20</text>
+<title>Transition frequencies: token ID 20 of 45</title></g>
+<g class="node" data-node-id="l2-u25" data-detail="Transition frequencies: token ID 24 of 45">
+<circle cx="461" cy="470.0" r="17" fill="#ad8cfa"/>
+<text x="461" y="474.0" font-size="11" text-anchor="middle">24</text>
+<title>Transition frequencies: token ID 24 of 45</title></g>
+<g class="node" data-node-id="l2-u29" data-detail="Transition frequencies: token ID 28 of 45">
+<circle cx="461" cy="513.0" r="17" fill="#ad8cfa"/>
+<text x="461" y="517.0" font-size="11" text-anchor="middle">28</text>
+<title>Transition frequencies: token ID 28 of 45</title></g>
+<g class="node" data-node-id="l2-u33" data-detail="Transition frequencies: token ID 32 of 45">
+<circle cx="461" cy="556.0" r="17" fill="#ad8cfa"/>
+<text x="461" y="560.0" font-size="11" text-anchor="middle">32</text>
+<title>Transition frequencies: token ID 32 of 45</title></g>
+<g class="node" data-node-id="l2-u37" data-detail="Transition frequencies: token ID 36 of 45">
+<circle cx="461" cy="599.0" r="17" fill="#ad8cfa"/>
+<text x="461" y="603.0" font-size="11" text-anchor="middle">36</text>
+<title>Transition frequencies: token ID 36 of 45</title></g>
+<g class="node" data-node-id="l2-u41" data-detail="Transition frequencies: token ID 40 of 45">
+<circle cx="461" cy="642.0" r="17" fill="#ad8cfa"/>
+<text x="461" y="646.0" font-size="11" text-anchor="middle">40</text>
+<title>Transition frequencies: token ID 40 of 45</title></g>
+<g class="node" data-node-id="l2-u45" data-detail="Transition frequencies: token ID 44 of 45">
+<circle cx="461" cy="685.0" r="17" fill="#ad8cfa"/>
+<text x="461" y="689.0" font-size="11" text-anchor="middle">44</text>
+<title>Transition frequencies: token ID 44 of 45</title></g>
+  <rect x="27" y="749" width="582" height="92" rx="16" fill="#221c34" stroke="#584573"/>
+  <text x="318.0" y="787" fill="#e4cdff" font-family="system-ui,sans-serif" text-anchor="middle" font-weight="700" font-size="22">Empirical bigram frequencies · no neural parameters</text>
+  <text x="318.0" y="815" fill="#aaa4bd" font-family="system-ui,sans-serif" text-anchor="middle" font-size="13">Gold lines: empirical character transitions · Not a neural network</text>
+</svg>
+</div>
+  <div class="detail-grid">
+    <section class="panel"><h3>Neuron inspector</h3>
+      <p class="selection muted">Click a visible node to highlight its connections. Scroll to zoom; drag to pan.</p>
+      <p class="micro muted">Structural information only. Live weights, activations and gradients require checkpoint/snapshot data.</p>
+    </section>
+    <section class="panel"><h3>Model metadata</h3><div class="metric-list"><div class="metric"><span>Architecture</span><strong>statistical bigram</strong></div>
+<div class="metric"><span>Context</span><strong>1 token(s)</strong></div>
+<div class="metric"><span>Vocabulary</span><strong>45 chars</strong></div>
+<div class="metric"><span>Embedding width</span><strong>Undecided</strong></div>
+<div class="metric"><span>Parameter count</span><strong>0</strong></div>
+</div></section>
+    <section class="panel"><h3>Parameter breakdown</h3><p class="muted">Empirical transition counts; no SGD-trained neural parameters.</p></section>
+    <section class="panel"><h3>Training history</h3><p class="muted">No training-loss history recorded for this version.</p></section>
+    <section class="panel wide"><h3>first recorded statistical generation</h3><pre class="sample-content">Whinje
+torm el-f thest nifof stheve.
+ond
+thes f tifitheve Eve a trest g be l paroe. o gaieconde sel. conaram?
+ct, okeve obed iese pr att f gexples ts ing ccucow an mofont geracthed
+gers owirion, er tho</pre></section>
+    <section class="panel wide"><h3>Research notes</h3><p class="muted">The original bigram sample is historical and its random seed was not recorded.</p></section>
+  </div>
+</article></template>
+<template id="template-syntheris-0.1"><article class="model-profile" data-model-id="syntheris-0.1">
+  <div class="profile-heading">
+    <div><div class="eyebrow">ARCHITECTURE VIEW</div>
+      <h2>Syntheris-0.1</h2>
+      <p>Neural character bigram with embedding lookup, learned output projection and SGD.</p></div>
+    <span class="status-pill trained">TRAINED</span>
+  </div>
+  <div class="diagram-wrap"><svg xmlns="http://www.w3.org/2000/svg" class="network-svg" viewBox="0 0 932 881" role="img" aria-label="Syntheris-0.1 architecture">
+  <title>Syntheris-0.1 architecture</title>
+  <desc>Representational sample of network units. Count labels show actual layer dimensions. Not a neuron activity or weight-value map.</desc>
+  <style>
+    .edge { stroke:#b7b6d8; stroke-opacity:.19; stroke-width:1.1; fill:none; transition:stroke-opacity .16s; }
+    .edge.lookup { stroke:#f0b957; stroke-dasharray:5 6; stroke-opacity:.42; }
+    .edge.muted { stroke-opacity:.018; }
+    .edge.active { stroke:#74f3e1; stroke-opacity:.95; stroke-width:2.8; }
+    .node { cursor:pointer; }
+    .node circle { stroke:#1b1629; stroke-width:3; }
+    .node:hover circle, .node.selected circle { stroke:#f9edff; stroke-width:3.5; }
+    .node text { font-family:system-ui,sans-serif; fill:#12101e; font-weight:700; pointer-events:none; }
+    .heading { font-family:system-ui,sans-serif; fill:#f0e9ff; font-weight:700; text-anchor:middle; }
+    .subheading { font-family:system-ui,sans-serif; fill:#a9a2c0; font-size:16px; text-anchor:middle; }
+  </style>
+  <rect width="932" height="881" fill="#100d1b"/>
+  <text x="466.0" y="56" fill="#dab5ff" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="31">Syntheris-0.1</text>
+  <text x="466.0" y="94" fill="#aaa2bd" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16">neural bigram · context 1 · displayed nodes sampled</text>
+<text class="heading" x="165" y="152" font-size="21">Input token</text>
+<text class="subheading" x="165" y="179">token ID</text>
+<text class="heading" x="461" y="152" font-size="21">Embedding</text>
+<text class="subheading" x="461" y="179">16 units · 12 shown</text>
+<text class="heading" x="757" y="152" font-size="21">Output logits</text>
+<text class="subheading" x="757" y="179">45 units · 12 shown</text>
+<line class="edge lookup" data-source="l1-u1" data-target="l2-u1" x1="186" y1="448.5" x2="440" y2="212.0"/>
+<line class="edge lookup" data-source="l1-u1" data-target="l2-u2" x1="186" y1="448.5" x2="440" y2="255.0"/>
+<line class="edge lookup" data-source="l1-u1" data-target="l2-u4" x1="186" y1="448.5" x2="440" y2="298.0"/>
+<line class="edge lookup" data-source="l1-u1" data-target="l2-u5" x1="186" y1="448.5" x2="440" y2="341.0"/>
+<line class="edge lookup" data-source="l1-u1" data-target="l2-u6" x1="186" y1="448.5" x2="440" y2="384.0"/>
+<line class="edge lookup" data-source="l1-u1" data-target="l2-u8" x1="186" y1="448.5" x2="440" y2="427.0"/>
+<line class="edge lookup" data-source="l1-u1" data-target="l2-u9" x1="186" y1="448.5" x2="440" y2="470.0"/>
+<line class="edge lookup" data-source="l1-u1" data-target="l2-u11" x1="186" y1="448.5" x2="440" y2="513.0"/>
+<line class="edge lookup" data-source="l1-u1" data-target="l2-u12" x1="186" y1="448.5" x2="440" y2="556.0"/>
+<line class="edge lookup" data-source="l1-u1" data-target="l2-u13" x1="186" y1="448.5" x2="440" y2="599.0"/>
+<line class="edge lookup" data-source="l1-u1" data-target="l2-u15" x1="186" y1="448.5" x2="440" y2="642.0"/>
+<line class="edge lookup" data-source="l1-u1" data-target="l2-u16" x1="186" y1="448.5" x2="440" y2="685.0"/>
+<line class="edge" data-source="l2-u1" data-target="l3-u1" x1="482" y1="212.0" x2="736" y2="212.0"/>
+<line class="edge" data-source="l2-u1" data-target="l3-u5" x1="482" y1="212.0" x2="736" y2="255.0"/>
+<line class="edge" data-source="l2-u1" data-target="l3-u9" x1="482" y1="212.0" x2="736" y2="298.0"/>
+<line class="edge" data-source="l2-u1" data-target="l3-u13" x1="482" y1="212.0" x2="736" y2="341.0"/>
+<line class="edge" data-source="l2-u1" data-target="l3-u17" x1="482" y1="212.0" x2="736" y2="384.0"/>
+<line class="edge" data-source="l2-u1" data-target="l3-u21" x1="482" y1="212.0" x2="736" y2="427.0"/>
+<line class="edge" data-source="l2-u1" data-target="l3-u25" x1="482" y1="212.0" x2="736" y2="470.0"/>
+<line class="edge" data-source="l2-u1" data-target="l3-u29" x1="482" y1="212.0" x2="736" y2="513.0"/>
+<line class="edge" data-source="l2-u1" data-target="l3-u33" x1="482" y1="212.0" x2="736" y2="556.0"/>
+<line class="edge" data-source="l2-u1" data-target="l3-u37" x1="482" y1="212.0" x2="736" y2="599.0"/>
+<line class="edge" data-source="l2-u1" data-target="l3-u41" x1="482" y1="212.0" x2="736" y2="642.0"/>
+<line class="edge" data-source="l2-u1" data-target="l3-u45" x1="482" y1="212.0" x2="736" y2="685.0"/>
+<line class="edge" data-source="l2-u2" data-target="l3-u1" x1="482" y1="255.0" x2="736" y2="212.0"/>
+<line class="edge" data-source="l2-u2" data-target="l3-u5" x1="482" y1="255.0" x2="736" y2="255.0"/>
+<line class="edge" data-source="l2-u2" data-target="l3-u9" x1="482" y1="255.0" x2="736" y2="298.0"/>
+<line class="edge" data-source="l2-u2" data-target="l3-u13" x1="482" y1="255.0" x2="736" y2="341.0"/>
+<line class="edge" data-source="l2-u2" data-target="l3-u17" x1="482" y1="255.0" x2="736" y2="384.0"/>
+<line class="edge" data-source="l2-u2" data-target="l3-u21" x1="482" y1="255.0" x2="736" y2="427.0"/>
+<line class="edge" data-source="l2-u2" data-target="l3-u25" x1="482" y1="255.0" x2="736" y2="470.0"/>
+<line class="edge" data-source="l2-u2" data-target="l3-u29" x1="482" y1="255.0" x2="736" y2="513.0"/>
+<line class="edge" data-source="l2-u2" data-target="l3-u33" x1="482" y1="255.0" x2="736" y2="556.0"/>
+<line class="edge" data-source="l2-u2" data-target="l3-u37" x1="482" y1="255.0" x2="736" y2="599.0"/>
+<line class="edge" data-source="l2-u2" data-target="l3-u41" x1="482" y1="255.0" x2="736" y2="642.0"/>
+<line class="edge" data-source="l2-u2" data-target="l3-u45" x1="482" y1="255.0" x2="736" y2="685.0"/>
+<line class="edge" data-source="l2-u4" data-target="l3-u1" x1="482" y1="298.0" x2="736" y2="212.0"/>
+<line class="edge" data-source="l2-u4" data-target="l3-u5" x1="482" y1="298.0" x2="736" y2="255.0"/>
+<line class="edge" data-source="l2-u4" data-target="l3-u9" x1="482" y1="298.0" x2="736" y2="298.0"/>
+<line class="edge" data-source="l2-u4" data-target="l3-u13" x1="482" y1="298.0" x2="736" y2="341.0"/>
+<line class="edge" data-source="l2-u4" data-target="l3-u17" x1="482" y1="298.0" x2="736" y2="384.0"/>
+<line class="edge" data-source="l2-u4" data-target="l3-u21" x1="482" y1="298.0" x2="736" y2="427.0"/>
+<line class="edge" data-source="l2-u4" data-target="l3-u25" x1="482" y1="298.0" x2="736" y2="470.0"/>
+<line class="edge" data-source="l2-u4" data-target="l3-u29" x1="482" y1="298.0" x2="736" y2="513.0"/>
+<line class="edge" data-source="l2-u4" data-target="l3-u33" x1="482" y1="298.0" x2="736" y2="556.0"/>
+<line class="edge" data-source="l2-u4" data-target="l3-u37" x1="482" y1="298.0" x2="736" y2="599.0"/>
+<line class="edge" data-source="l2-u4" data-target="l3-u41" x1="482" y1="298.0" x2="736" y2="642.0"/>
+<line class="edge" data-source="l2-u4" data-target="l3-u45" x1="482" y1="298.0" x2="736" y2="685.0"/>
+<line class="edge" data-source="l2-u5" data-target="l3-u1" x1="482" y1="341.0" x2="736" y2="212.0"/>
+<line class="edge" data-source="l2-u5" data-target="l3-u5" x1="482" y1="341.0" x2="736" y2="255.0"/>
+<line class="edge" data-source="l2-u5" data-target="l3-u9" x1="482" y1="341.0" x2="736" y2="298.0"/>
+<line class="edge" data-source="l2-u5" data-target="l3-u13" x1="482" y1="341.0" x2="736" y2="341.0"/>
+<line class="edge" data-source="l2-u5" data-target="l3-u17" x1="482" y1="341.0" x2="736" y2="384.0"/>
+<line class="edge" data-source="l2-u5" data-target="l3-u21" x1="482" y1="341.0" x2="736" y2="427.0"/>
+<line class="edge" data-source="l2-u5" data-target="l3-u25" x1="482" y1="341.0" x2="736" y2="470.0"/>
+<line class="edge" data-source="l2-u5" data-target="l3-u29" x1="482" y1="341.0" x2="736" y2="513.0"/>
+<line class="edge" data-source="l2-u5" data-target="l3-u33" x1="482" y1="341.0" x2="736" y2="556.0"/>
+<line class="edge" data-source="l2-u5" data-target="l3-u37" x1="482" y1="341.0" x2="736" y2="599.0"/>
+<line class="edge" data-source="l2-u5" data-target="l3-u41" x1="482" y1="341.0" x2="736" y2="642.0"/>
+<line class="edge" data-source="l2-u5" data-target="l3-u45" x1="482" y1="341.0" x2="736" y2="685.0"/>
+<line class="edge" data-source="l2-u6" data-target="l3-u1" x1="482" y1="384.0" x2="736" y2="212.0"/>
+<line class="edge" data-source="l2-u6" data-target="l3-u5" x1="482" y1="384.0" x2="736" y2="255.0"/>
+<line class="edge" data-source="l2-u6" data-target="l3-u9" x1="482" y1="384.0" x2="736" y2="298.0"/>
+<line class="edge" data-source="l2-u6" data-target="l3-u13" x1="482" y1="384.0" x2="736" y2="341.0"/>
+<line class="edge" data-source="l2-u6" data-target="l3-u17" x1="482" y1="384.0" x2="736" y2="384.0"/>
+<line class="edge" data-source="l2-u6" data-target="l3-u21" x1="482" y1="384.0" x2="736" y2="427.0"/>
+<line class="edge" data-source="l2-u6" data-target="l3-u25" x1="482" y1="384.0" x2="736" y2="470.0"/>
+<line class="edge" data-source="l2-u6" data-target="l3-u29" x1="482" y1="384.0" x2="736" y2="513.0"/>
+<line class="edge" data-source="l2-u6" data-target="l3-u33" x1="482" y1="384.0" x2="736" y2="556.0"/>
+<line class="edge" data-source="l2-u6" data-target="l3-u37" x1="482" y1="384.0" x2="736" y2="599.0"/>
+<line class="edge" data-source="l2-u6" data-target="l3-u41" x1="482" y1="384.0" x2="736" y2="642.0"/>
+<line class="edge" data-source="l2-u6" data-target="l3-u45" x1="482" y1="384.0" x2="736" y2="685.0"/>
+<line class="edge" data-source="l2-u8" data-target="l3-u1" x1="482" y1="427.0" x2="736" y2="212.0"/>
+<line class="edge" data-source="l2-u8" data-target="l3-u5" x1="482" y1="427.0" x2="736" y2="255.0"/>
+<line class="edge" data-source="l2-u8" data-target="l3-u9" x1="482" y1="427.0" x2="736" y2="298.0"/>
+<line class="edge" data-source="l2-u8" data-target="l3-u13" x1="482" y1="427.0" x2="736" y2="341.0"/>
+<line class="edge" data-source="l2-u8" data-target="l3-u17" x1="482" y1="427.0" x2="736" y2="384.0"/>
+<line class="edge" data-source="l2-u8" data-target="l3-u21" x1="482" y1="427.0" x2="736" y2="427.0"/>
+<line class="edge" data-source="l2-u8" data-target="l3-u25" x1="482" y1="427.0" x2="736" y2="470.0"/>
+<line class="edge" data-source="l2-u8" data-target="l3-u29" x1="482" y1="427.0" x2="736" y2="513.0"/>
+<line class="edge" data-source="l2-u8" data-target="l3-u33" x1="482" y1="427.0" x2="736" y2="556.0"/>
+<line class="edge" data-source="l2-u8" data-target="l3-u37" x1="482" y1="427.0" x2="736" y2="599.0"/>
+<line class="edge" data-source="l2-u8" data-target="l3-u41" x1="482" y1="427.0" x2="736" y2="642.0"/>
+<line class="edge" data-source="l2-u8" data-target="l3-u45" x1="482" y1="427.0" x2="736" y2="685.0"/>
+<line class="edge" data-source="l2-u9" data-target="l3-u1" x1="482" y1="470.0" x2="736" y2="212.0"/>
+<line class="edge" data-source="l2-u9" data-target="l3-u5" x1="482" y1="470.0" x2="736" y2="255.0"/>
+<line class="edge" data-source="l2-u9" data-target="l3-u9" x1="482" y1="470.0" x2="736" y2="298.0"/>
+<line class="edge" data-source="l2-u9" data-target="l3-u13" x1="482" y1="470.0" x2="736" y2="341.0"/>
+<line class="edge" data-source="l2-u9" data-target="l3-u17" x1="482" y1="470.0" x2="736" y2="384.0"/>
+<line class="edge" data-source="l2-u9" data-target="l3-u21" x1="482" y1="470.0" x2="736" y2="427.0"/>
+<line class="edge" data-source="l2-u9" data-target="l3-u25" x1="482" y1="470.0" x2="736" y2="470.0"/>
+<line class="edge" data-source="l2-u9" data-target="l3-u29" x1="482" y1="470.0" x2="736" y2="513.0"/>
+<line class="edge" data-source="l2-u9" data-target="l3-u33" x1="482" y1="470.0" x2="736" y2="556.0"/>
+<line class="edge" data-source="l2-u9" data-target="l3-u37" x1="482" y1="470.0" x2="736" y2="599.0"/>
+<line class="edge" data-source="l2-u9" data-target="l3-u41" x1="482" y1="470.0" x2="736" y2="642.0"/>
+<line class="edge" data-source="l2-u9" data-target="l3-u45" x1="482" y1="470.0" x2="736" y2="685.0"/>
+<line class="edge" data-source="l2-u11" data-target="l3-u1" x1="482" y1="513.0" x2="736" y2="212.0"/>
+<line class="edge" data-source="l2-u11" data-target="l3-u5" x1="482" y1="513.0" x2="736" y2="255.0"/>
+<line class="edge" data-source="l2-u11" data-target="l3-u9" x1="482" y1="513.0" x2="736" y2="298.0"/>
+<line class="edge" data-source="l2-u11" data-target="l3-u13" x1="482" y1="513.0" x2="736" y2="341.0"/>
+<line class="edge" data-source="l2-u11" data-target="l3-u17" x1="482" y1="513.0" x2="736" y2="384.0"/>
+<line class="edge" data-source="l2-u11" data-target="l3-u21" x1="482" y1="513.0" x2="736" y2="427.0"/>
+<line class="edge" data-source="l2-u11" data-target="l3-u25" x1="482" y1="513.0" x2="736" y2="470.0"/>
+<line class="edge" data-source="l2-u11" data-target="l3-u29" x1="482" y1="513.0" x2="736" y2="513.0"/>
+<line class="edge" data-source="l2-u11" data-target="l3-u33" x1="482" y1="513.0" x2="736" y2="556.0"/>
+<line class="edge" data-source="l2-u11" data-target="l3-u37" x1="482" y1="513.0" x2="736" y2="599.0"/>
+<line class="edge" data-source="l2-u11" data-target="l3-u41" x1="482" y1="513.0" x2="736" y2="642.0"/>
+<line class="edge" data-source="l2-u11" data-target="l3-u45" x1="482" y1="513.0" x2="736" y2="685.0"/>
+<line class="edge" data-source="l2-u12" data-target="l3-u1" x1="482" y1="556.0" x2="736" y2="212.0"/>
+<line class="edge" data-source="l2-u12" data-target="l3-u5" x1="482" y1="556.0" x2="736" y2="255.0"/>
+<line class="edge" data-source="l2-u12" data-target="l3-u9" x1="482" y1="556.0" x2="736" y2="298.0"/>
+<line class="edge" data-source="l2-u12" data-target="l3-u13" x1="482" y1="556.0" x2="736" y2="341.0"/>
+<line class="edge" data-source="l2-u12" data-target="l3-u17" x1="482" y1="556.0" x2="736" y2="384.0"/>
+<line class="edge" data-source="l2-u12" data-target="l3-u21" x1="482" y1="556.0" x2="736" y2="427.0"/>
+<line class="edge" data-source="l2-u12" data-target="l3-u25" x1="482" y1="556.0" x2="736" y2="470.0"/>
+<line class="edge" data-source="l2-u12" data-target="l3-u29" x1="482" y1="556.0" x2="736" y2="513.0"/>
+<line class="edge" data-source="l2-u12" data-target="l3-u33" x1="482" y1="556.0" x2="736" y2="556.0"/>
+<line class="edge" data-source="l2-u12" data-target="l3-u37" x1="482" y1="556.0" x2="736" y2="599.0"/>
+<line class="edge" data-source="l2-u12" data-target="l3-u41" x1="482" y1="556.0" x2="736" y2="642.0"/>
+<line class="edge" data-source="l2-u12" data-target="l3-u45" x1="482" y1="556.0" x2="736" y2="685.0"/>
+<line class="edge" data-source="l2-u13" data-target="l3-u1" x1="482" y1="599.0" x2="736" y2="212.0"/>
+<line class="edge" data-source="l2-u13" data-target="l3-u5" x1="482" y1="599.0" x2="736" y2="255.0"/>
+<line class="edge" data-source="l2-u13" data-target="l3-u9" x1="482" y1="599.0" x2="736" y2="298.0"/>
+<line class="edge" data-source="l2-u13" data-target="l3-u13" x1="482" y1="599.0" x2="736" y2="341.0"/>
+<line class="edge" data-source="l2-u13" data-target="l3-u17" x1="482" y1="599.0" x2="736" y2="384.0"/>
+<line class="edge" data-source="l2-u13" data-target="l3-u21" x1="482" y1="599.0" x2="736" y2="427.0"/>
+<line class="edge" data-source="l2-u13" data-target="l3-u25" x1="482" y1="599.0" x2="736" y2="470.0"/>
+<line class="edge" data-source="l2-u13" data-target="l3-u29" x1="482" y1="599.0" x2="736" y2="513.0"/>
+<line class="edge" data-source="l2-u13" data-target="l3-u33" x1="482" y1="599.0" x2="736" y2="556.0"/>
+<line class="edge" data-source="l2-u13" data-target="l3-u37" x1="482" y1="599.0" x2="736" y2="599.0"/>
+<line class="edge" data-source="l2-u13" data-target="l3-u41" x1="482" y1="599.0" x2="736" y2="642.0"/>
+<line class="edge" data-source="l2-u13" data-target="l3-u45" x1="482" y1="599.0" x2="736" y2="685.0"/>
+<line class="edge" data-source="l2-u15" data-target="l3-u1" x1="482" y1="642.0" x2="736" y2="212.0"/>
+<line class="edge" data-source="l2-u15" data-target="l3-u5" x1="482" y1="642.0" x2="736" y2="255.0"/>
+<line class="edge" data-source="l2-u15" data-target="l3-u9" x1="482" y1="642.0" x2="736" y2="298.0"/>
+<line class="edge" data-source="l2-u15" data-target="l3-u13" x1="482" y1="642.0" x2="736" y2="341.0"/>
+<line class="edge" data-source="l2-u15" data-target="l3-u17" x1="482" y1="642.0" x2="736" y2="384.0"/>
+<line class="edge" data-source="l2-u15" data-target="l3-u21" x1="482" y1="642.0" x2="736" y2="427.0"/>
+<line class="edge" data-source="l2-u15" data-target="l3-u25" x1="482" y1="642.0" x2="736" y2="470.0"/>
+<line class="edge" data-source="l2-u15" data-target="l3-u29" x1="482" y1="642.0" x2="736" y2="513.0"/>
+<line class="edge" data-source="l2-u15" data-target="l3-u33" x1="482" y1="642.0" x2="736" y2="556.0"/>
+<line class="edge" data-source="l2-u15" data-target="l3-u37" x1="482" y1="642.0" x2="736" y2="599.0"/>
+<line class="edge" data-source="l2-u15" data-target="l3-u41" x1="482" y1="642.0" x2="736" y2="642.0"/>
+<line class="edge" data-source="l2-u15" data-target="l3-u45" x1="482" y1="642.0" x2="736" y2="685.0"/>
+<line class="edge" data-source="l2-u16" data-target="l3-u1" x1="482" y1="685.0" x2="736" y2="212.0"/>
+<line class="edge" data-source="l2-u16" data-target="l3-u5" x1="482" y1="685.0" x2="736" y2="255.0"/>
+<line class="edge" data-source="l2-u16" data-target="l3-u9" x1="482" y1="685.0" x2="736" y2="298.0"/>
+<line class="edge" data-source="l2-u16" data-target="l3-u13" x1="482" y1="685.0" x2="736" y2="341.0"/>
+<line class="edge" data-source="l2-u16" data-target="l3-u17" x1="482" y1="685.0" x2="736" y2="384.0"/>
+<line class="edge" data-source="l2-u16" data-target="l3-u21" x1="482" y1="685.0" x2="736" y2="427.0"/>
+<line class="edge" data-source="l2-u16" data-target="l3-u25" x1="482" y1="685.0" x2="736" y2="470.0"/>
+<line class="edge" data-source="l2-u16" data-target="l3-u29" x1="482" y1="685.0" x2="736" y2="513.0"/>
+<line class="edge" data-source="l2-u16" data-target="l3-u33" x1="482" y1="685.0" x2="736" y2="556.0"/>
+<line class="edge" data-source="l2-u16" data-target="l3-u37" x1="482" y1="685.0" x2="736" y2="599.0"/>
+<line class="edge" data-source="l2-u16" data-target="l3-u41" x1="482" y1="685.0" x2="736" y2="642.0"/>
+<line class="edge" data-source="l2-u16" data-target="l3-u45" x1="482" y1="685.0" x2="736" y2="685.0"/>
+<g class="node" data-node-id="l1-u1" data-detail="Input: one token ID (zero-based)">
+<circle cx="165" cy="448.5" r="17" fill="#efb34f"/>
+<text x="165" y="452.5" font-size="11" text-anchor="middle">x</text>
+<title>Input: one token ID (zero-based)</title></g>
+<g class="node" data-node-id="l2-u1" data-detail="Embedding dimension 1 of 16">
+<circle cx="461" cy="212.0" r="17" fill="#ad8cfa"/>
+<text x="461" y="216.0" font-size="11" text-anchor="middle">1</text>
+<title>Embedding dimension 1 of 16</title></g>
+<g class="node" data-node-id="l2-u2" data-detail="Embedding dimension 2 of 16">
+<circle cx="461" cy="255.0" r="17" fill="#ad8cfa"/>
+<text x="461" y="259.0" font-size="11" text-anchor="middle">2</text>
+<title>Embedding dimension 2 of 16</title></g>
+<g class="node" data-node-id="l2-u4" data-detail="Embedding dimension 4 of 16">
+<circle cx="461" cy="298.0" r="17" fill="#ad8cfa"/>
+<text x="461" y="302.0" font-size="11" text-anchor="middle">4</text>
+<title>Embedding dimension 4 of 16</title></g>
+<g class="node" data-node-id="l2-u5" data-detail="Embedding dimension 5 of 16">
+<circle cx="461" cy="341.0" r="17" fill="#ad8cfa"/>
+<text x="461" y="345.0" font-size="11" text-anchor="middle">5</text>
+<title>Embedding dimension 5 of 16</title></g>
+<g class="node" data-node-id="l2-u6" data-detail="Embedding dimension 6 of 16">
+<circle cx="461" cy="384.0" r="17" fill="#ad8cfa"/>
+<text x="461" y="388.0" font-size="11" text-anchor="middle">6</text>
+<title>Embedding dimension 6 of 16</title></g>
+<g class="node" data-node-id="l2-u8" data-detail="Embedding dimension 8 of 16">
+<circle cx="461" cy="427.0" r="17" fill="#ad8cfa"/>
+<text x="461" y="431.0" font-size="11" text-anchor="middle">8</text>
+<title>Embedding dimension 8 of 16</title></g>
+<g class="node" data-node-id="l2-u9" data-detail="Embedding dimension 9 of 16">
+<circle cx="461" cy="470.0" r="17" fill="#ad8cfa"/>
+<text x="461" y="474.0" font-size="11" text-anchor="middle">9</text>
+<title>Embedding dimension 9 of 16</title></g>
+<g class="node" data-node-id="l2-u11" data-detail="Embedding dimension 11 of 16">
+<circle cx="461" cy="513.0" r="17" fill="#ad8cfa"/>
+<text x="461" y="517.0" font-size="11" text-anchor="middle">11</text>
+<title>Embedding dimension 11 of 16</title></g>
+<g class="node" data-node-id="l2-u12" data-detail="Embedding dimension 12 of 16">
+<circle cx="461" cy="556.0" r="17" fill="#ad8cfa"/>
+<text x="461" y="560.0" font-size="11" text-anchor="middle">12</text>
+<title>Embedding dimension 12 of 16</title></g>
+<g class="node" data-node-id="l2-u13" data-detail="Embedding dimension 13 of 16">
+<circle cx="461" cy="599.0" r="17" fill="#ad8cfa"/>
+<text x="461" y="603.0" font-size="11" text-anchor="middle">13</text>
+<title>Embedding dimension 13 of 16</title></g>
+<g class="node" data-node-id="l2-u15" data-detail="Embedding dimension 15 of 16">
+<circle cx="461" cy="642.0" r="17" fill="#ad8cfa"/>
+<text x="461" y="646.0" font-size="11" text-anchor="middle">15</text>
+<title>Embedding dimension 15 of 16</title></g>
+<g class="node" data-node-id="l2-u16" data-detail="Embedding dimension 16 of 16">
+<circle cx="461" cy="685.0" r="17" fill="#ad8cfa"/>
+<text x="461" y="689.0" font-size="11" text-anchor="middle">16</text>
+<title>Embedding dimension 16 of 16</title></g>
+<g class="node" data-node-id="l3-u1" data-detail="Output logits: token ID 0 of 45">
+<circle cx="757" cy="212.0" r="17" fill="#ef7197"/>
+<text x="757" y="216.0" font-size="11" text-anchor="middle">0</text>
+<title>Output logits: token ID 0 of 45</title></g>
+<g class="node" data-node-id="l3-u5" data-detail="Output logits: token ID 4 of 45">
+<circle cx="757" cy="255.0" r="17" fill="#ef7197"/>
+<text x="757" y="259.0" font-size="11" text-anchor="middle">4</text>
+<title>Output logits: token ID 4 of 45</title></g>
+<g class="node" data-node-id="l3-u9" data-detail="Output logits: token ID 8 of 45">
+<circle cx="757" cy="298.0" r="17" fill="#ef7197"/>
+<text x="757" y="302.0" font-size="11" text-anchor="middle">8</text>
+<title>Output logits: token ID 8 of 45</title></g>
+<g class="node" data-node-id="l3-u13" data-detail="Output logits: token ID 12 of 45">
+<circle cx="757" cy="341.0" r="17" fill="#ef7197"/>
+<text x="757" y="345.0" font-size="11" text-anchor="middle">12</text>
+<title>Output logits: token ID 12 of 45</title></g>
+<g class="node" data-node-id="l3-u17" data-detail="Output logits: token ID 16 of 45">
+<circle cx="757" cy="384.0" r="17" fill="#ef7197"/>
+<text x="757" y="388.0" font-size="11" text-anchor="middle">16</text>
+<title>Output logits: token ID 16 of 45</title></g>
+<g class="node" data-node-id="l3-u21" data-detail="Output logits: token ID 20 of 45">
+<circle cx="757" cy="427.0" r="17" fill="#ef7197"/>
+<text x="757" y="431.0" font-size="11" text-anchor="middle">20</text>
+<title>Output logits: token ID 20 of 45</title></g>
+<g class="node" data-node-id="l3-u25" data-detail="Output logits: token ID 24 of 45">
+<circle cx="757" cy="470.0" r="17" fill="#ef7197"/>
+<text x="757" y="474.0" font-size="11" text-anchor="middle">24</text>
+<title>Output logits: token ID 24 of 45</title></g>
+<g class="node" data-node-id="l3-u29" data-detail="Output logits: token ID 28 of 45">
+<circle cx="757" cy="513.0" r="17" fill="#ef7197"/>
+<text x="757" y="517.0" font-size="11" text-anchor="middle">28</text>
+<title>Output logits: token ID 28 of 45</title></g>
+<g class="node" data-node-id="l3-u33" data-detail="Output logits: token ID 32 of 45">
+<circle cx="757" cy="556.0" r="17" fill="#ef7197"/>
+<text x="757" y="560.0" font-size="11" text-anchor="middle">32</text>
+<title>Output logits: token ID 32 of 45</title></g>
+<g class="node" data-node-id="l3-u37" data-detail="Output logits: token ID 36 of 45">
+<circle cx="757" cy="599.0" r="17" fill="#ef7197"/>
+<text x="757" y="603.0" font-size="11" text-anchor="middle">36</text>
+<title>Output logits: token ID 36 of 45</title></g>
+<g class="node" data-node-id="l3-u41" data-detail="Output logits: token ID 40 of 45">
+<circle cx="757" cy="642.0" r="17" fill="#ef7197"/>
+<text x="757" y="646.0" font-size="11" text-anchor="middle">40</text>
+<title>Output logits: token ID 40 of 45</title></g>
+<g class="node" data-node-id="l3-u45" data-detail="Output logits: token ID 44 of 45">
+<circle cx="757" cy="685.0" r="17" fill="#ef7197"/>
+<text x="757" y="689.0" font-size="11" text-anchor="middle">44</text>
+<title>Output logits: token ID 44 of 45</title></g>
+  <rect x="27" y="749" width="878" height="92" rx="16" fill="#221c34" stroke="#584573"/>
+  <text x="466.0" y="787" fill="#e4cdff" font-family="system-ui,sans-serif" text-anchor="middle" font-weight="700" font-size="22">1485 trainable neural parameters</text>
+  <text x="466.0" y="815" fill="#aaa4bd" font-family="system-ui,sans-serif" text-anchor="middle" font-size="13">Gold lines: embedding lookup · Gray lines: dense projections · Only visible connections drawn</text>
+</svg>
+</div>
+  <div class="detail-grid">
+    <section class="panel"><h3>Neuron inspector</h3>
+      <p class="selection muted">Click a visible node to highlight its connections. Scroll to zoom; drag to pan.</p>
+      <p class="micro muted">Structural information only. Live weights, activations and gradients require checkpoint/snapshot data.</p>
+    </section>
+    <section class="panel"><h3>Model metadata</h3><div class="metric-list"><div class="metric"><span>Architecture</span><strong>neural bigram</strong></div>
+<div class="metric"><span>Context</span><strong>1 token(s)</strong></div>
+<div class="metric"><span>Vocabulary</span><strong>45 chars</strong></div>
+<div class="metric"><span>Embedding width</span><strong>16</strong></div>
+<div class="metric"><span>Parameter count</span><strong>1485</strong></div>
+<div class="metric"><span>Training pairs</span><strong>1087</strong></div>
+<div class="metric"><span>Epochs</span><strong>5</strong></div>
+<div class="metric"><span>Final training-corpus loss</span><strong>2.72643</strong></div>
+</div></section>
+    <section class="panel"><h3>Parameter breakdown</h3><div class="breakdown-row"><span>Shared embedding table</span><b>720</b></div>
+<div class="breakdown-row"><span>Output projection (weights + bias)</span><b>765</b></div><div class="breakdown-row sum"><span>Total</span><b>1485</b></div></section>
+    <section class="panel"><h3>Training history</h3><div class="loss-chart" role="img" aria-label="Training loss by epoch: 6.2396, 3.8764, 3.286, 3.0155, 2.8564">
+<svg viewBox="0 0 640 200" aria-hidden="true">
+  <line x1="42" y1="160" x2="592" y2="160" stroke="#625570"/>
+  <line x1="42" y1="35" x2="42" y2="160" stroke="#625570"/>
+  <polyline points="42.0,48.89 179.5,90.97 317.0,101.48 454.5,106.3 592.0,109.13" fill="none" stroke="#ad91ff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="42.0" cy="48.8888888888889" r="5" fill="#ad91ff"><title>Epoch 1: 6.2396</title></circle><circle cx="179.5" cy="90.97117215512749" r="5" fill="#ad91ff"><title>Epoch 2: 3.8764</title></circle><circle cx="317.0" cy="101.48407907794993" r="5" fill="#ad91ff"><title>Epoch 3: 3.286</title></circle><circle cx="454.5" cy="106.30093567360747" r="5" fill="#ad91ff"><title>Epoch 4: 3.0155</title></circle><circle cx="592.0" cy="109.13421746306847" r="5" fill="#ad91ff"><title>Epoch 5: 2.8564</title></circle>
+  <text x="42" y="187" fill="#aaa1bc" font-size="14">Epoch 1</text>
+  <text x="592" y="187" text-anchor="end" fill="#aaa1bc" font-size="14">Epoch 5</text>
+  <text x="50" y="27" fill="#c9bcdd" font-size="13">Online training loss</text>
+</svg></div></section>
+    <section class="panel wide"><h3>first trained neural generation</h3><pre class="sample-content">WE cther thif e, terervuqhogaWhy a, ienbot)E tans, m olgjr E bhe laun uthecor iy upy fir.rThwmThecΛ
+-ul rcor hesiMs erup)benxipereCns.tens iroD, anpucteo putowDs theron at onde?y o
+the .m Tgng aldineom</pre></section>
+    <section class="panel wide"><h3>Research notes</h3><p class="muted">Losses are on the training corpus, not a held-out validation set. Epoch means are online pre-update losses.</p></section>
+  </div>
+</article></template>
+<template id="template-syntheris-0.2"><article class="model-profile" data-model-id="syntheris-0.2">
+  <div class="profile-heading">
+    <div><div class="eyebrow">ARCHITECTURE VIEW</div>
+      <h2>Syntheris-0.2</h2>
+      <p>Proposed eight-token-context MLP, with concatenated embeddings and one nonlinear hidden layer.</p></div>
+    <span class="status-pill planned">PLANNED</span>
+  </div>
+  <div class="diagram-wrap"><svg xmlns="http://www.w3.org/2000/svg" class="network-svg" viewBox="0 0 1228 881" role="img" aria-label="Syntheris-0.2 architecture">
+  <title>Syntheris-0.2 architecture</title>
+  <desc>Representational sample of network units. Count labels show actual layer dimensions. Not a neuron activity or weight-value map.</desc>
+  <style>
+    .edge { stroke:#b7b6d8; stroke-opacity:.19; stroke-width:1.1; fill:none; transition:stroke-opacity .16s; }
+    .edge.lookup { stroke:#f0b957; stroke-dasharray:5 6; stroke-opacity:.42; }
+    .edge.muted { stroke-opacity:.018; }
+    .edge.active { stroke:#74f3e1; stroke-opacity:.95; stroke-width:2.8; }
+    .node { cursor:pointer; }
+    .node circle { stroke:#1b1629; stroke-width:3; }
+    .node:hover circle, .node.selected circle { stroke:#f9edff; stroke-width:3.5; }
+    .node text { font-family:system-ui,sans-serif; fill:#12101e; font-weight:700; pointer-events:none; }
+    .heading { font-family:system-ui,sans-serif; fill:#f0e9ff; font-weight:700; text-anchor:middle; }
+    .subheading { font-family:system-ui,sans-serif; fill:#a9a2c0; font-size:16px; text-anchor:middle; }
+  </style>
+  <rect width="1228" height="881" fill="#100d1b"/>
+  <text x="614.0" y="56" fill="#dab5ff" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="31">Syntheris-0.2</text>
+  <text x="614.0" y="94" fill="#aaa2bd" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16">Architecture preview · not trained · displayed nodes sampled</text>
+<text class="heading" x="165" y="152" font-size="21">Context tokens</text>
+<text class="subheading" x="165" y="179">8 positions</text>
+<text class="heading" x="461" y="152" font-size="21">Concatenated embeddings</text>
+<text class="subheading" x="461" y="179">128 units · 12 shown</text>
+<text class="heading" x="757" y="152" font-size="21">Hidden 1 + GELU</text>
+<text class="subheading" x="757" y="179">128 units · 12 shown</text>
+<text class="heading" x="1053" y="152" font-size="21">Output logits</text>
+<text class="subheading" x="1053" y="179">45 units · 12 shown</text>
+<line class="edge lookup" data-source="l1-u1" data-target="l2-u1" x1="186" y1="298.0" x2="440" y2="212.0"/>
+<line class="edge lookup" data-source="l1-u1" data-target="l2-u13" x1="186" y1="298.0" x2="440" y2="255.0"/>
+<line class="edge lookup" data-source="l1-u2" data-target="l2-u24" x1="186" y1="341.0" x2="440" y2="298.0"/>
+<line class="edge lookup" data-source="l1-u3" data-target="l2-u36" x1="186" y1="384.0" x2="440" y2="341.0"/>
+<line class="edge lookup" data-source="l1-u3" data-target="l2-u47" x1="186" y1="384.0" x2="440" y2="384.0"/>
+<line class="edge lookup" data-source="l1-u4" data-target="l2-u59" x1="186" y1="427.0" x2="440" y2="427.0"/>
+<line class="edge lookup" data-source="l1-u5" data-target="l2-u70" x1="186" y1="470.0" x2="440" y2="470.0"/>
+<line class="edge lookup" data-source="l1-u6" data-target="l2-u82" x1="186" y1="513.0" x2="440" y2="513.0"/>
+<line class="edge lookup" data-source="l1-u6" data-target="l2-u93" x1="186" y1="513.0" x2="440" y2="556.0"/>
+<line class="edge lookup" data-source="l1-u7" data-target="l2-u105" x1="186" y1="556.0" x2="440" y2="599.0"/>
+<line class="edge lookup" data-source="l1-u8" data-target="l2-u116" x1="186" y1="599.0" x2="440" y2="642.0"/>
+<line class="edge lookup" data-source="l1-u8" data-target="l2-u128" x1="186" y1="599.0" x2="440" y2="685.0"/>
+<line class="edge" data-source="l2-u1" data-target="l3-u1" x1="482" y1="212.0" x2="736" y2="212.0"/>
+<line class="edge" data-source="l2-u1" data-target="l3-u13" x1="482" y1="212.0" x2="736" y2="255.0"/>
+<line class="edge" data-source="l2-u1" data-target="l3-u24" x1="482" y1="212.0" x2="736" y2="298.0"/>
+<line class="edge" data-source="l2-u1" data-target="l3-u36" x1="482" y1="212.0" x2="736" y2="341.0"/>
+<line class="edge" data-source="l2-u1" data-target="l3-u47" x1="482" y1="212.0" x2="736" y2="384.0"/>
+<line class="edge" data-source="l2-u1" data-target="l3-u59" x1="482" y1="212.0" x2="736" y2="427.0"/>
+<line class="edge" data-source="l2-u1" data-target="l3-u70" x1="482" y1="212.0" x2="736" y2="470.0"/>
+<line class="edge" data-source="l2-u1" data-target="l3-u82" x1="482" y1="212.0" x2="736" y2="513.0"/>
+<line class="edge" data-source="l2-u1" data-target="l3-u93" x1="482" y1="212.0" x2="736" y2="556.0"/>
+<line class="edge" data-source="l2-u1" data-target="l3-u105" x1="482" y1="212.0" x2="736" y2="599.0"/>
+<line class="edge" data-source="l2-u1" data-target="l3-u116" x1="482" y1="212.0" x2="736" y2="642.0"/>
+<line class="edge" data-source="l2-u1" data-target="l3-u128" x1="482" y1="212.0" x2="736" y2="685.0"/>
+<line class="edge" data-source="l2-u13" data-target="l3-u1" x1="482" y1="255.0" x2="736" y2="212.0"/>
+<line class="edge" data-source="l2-u13" data-target="l3-u13" x1="482" y1="255.0" x2="736" y2="255.0"/>
+<line class="edge" data-source="l2-u13" data-target="l3-u24" x1="482" y1="255.0" x2="736" y2="298.0"/>
+<line class="edge" data-source="l2-u13" data-target="l3-u36" x1="482" y1="255.0" x2="736" y2="341.0"/>
+<line class="edge" data-source="l2-u13" data-target="l3-u47" x1="482" y1="255.0" x2="736" y2="384.0"/>
+<line class="edge" data-source="l2-u13" data-target="l3-u59" x1="482" y1="255.0" x2="736" y2="427.0"/>
+<line class="edge" data-source="l2-u13" data-target="l3-u70" x1="482" y1="255.0" x2="736" y2="470.0"/>
+<line class="edge" data-source="l2-u13" data-target="l3-u82" x1="482" y1="255.0" x2="736" y2="513.0"/>
+<line class="edge" data-source="l2-u13" data-target="l3-u93" x1="482" y1="255.0" x2="736" y2="556.0"/>
+<line class="edge" data-source="l2-u13" data-target="l3-u105" x1="482" y1="255.0" x2="736" y2="599.0"/>
+<line class="edge" data-source="l2-u13" data-target="l3-u116" x1="482" y1="255.0" x2="736" y2="642.0"/>
+<line class="edge" data-source="l2-u13" data-target="l3-u128" x1="482" y1="255.0" x2="736" y2="685.0"/>
+<line class="edge" data-source="l2-u24" data-target="l3-u1" x1="482" y1="298.0" x2="736" y2="212.0"/>
+<line class="edge" data-source="l2-u24" data-target="l3-u13" x1="482" y1="298.0" x2="736" y2="255.0"/>
+<line class="edge" data-source="l2-u24" data-target="l3-u24" x1="482" y1="298.0" x2="736" y2="298.0"/>
+<line class="edge" data-source="l2-u24" data-target="l3-u36" x1="482" y1="298.0" x2="736" y2="341.0"/>
+<line class="edge" data-source="l2-u24" data-target="l3-u47" x1="482" y1="298.0" x2="736" y2="384.0"/>
+<line class="edge" data-source="l2-u24" data-target="l3-u59" x1="482" y1="298.0" x2="736" y2="427.0"/>
+<line class="edge" data-source="l2-u24" data-target="l3-u70" x1="482" y1="298.0" x2="736" y2="470.0"/>
+<line class="edge" data-source="l2-u24" data-target="l3-u82" x1="482" y1="298.0" x2="736" y2="513.0"/>
+<line class="edge" data-source="l2-u24" data-target="l3-u93" x1="482" y1="298.0" x2="736" y2="556.0"/>
+<line class="edge" data-source="l2-u24" data-target="l3-u105" x1="482" y1="298.0" x2="736" y2="599.0"/>
+<line class="edge" data-source="l2-u24" data-target="l3-u116" x1="482" y1="298.0" x2="736" y2="642.0"/>
+<line class="edge" data-source="l2-u24" data-target="l3-u128" x1="482" y1="298.0" x2="736" y2="685.0"/>
+<line class="edge" data-source="l2-u36" data-target="l3-u1" x1="482" y1="341.0" x2="736" y2="212.0"/>
+<line class="edge" data-source="l2-u36" data-target="l3-u13" x1="482" y1="341.0" x2="736" y2="255.0"/>
+<line class="edge" data-source="l2-u36" data-target="l3-u24" x1="482" y1="341.0" x2="736" y2="298.0"/>
+<line class="edge" data-source="l2-u36" data-target="l3-u36" x1="482" y1="341.0" x2="736" y2="341.0"/>
+<line class="edge" data-source="l2-u36" data-target="l3-u47" x1="482" y1="341.0" x2="736" y2="384.0"/>
+<line class="edge" data-source="l2-u36" data-target="l3-u59" x1="482" y1="341.0" x2="736" y2="427.0"/>
+<line class="edge" data-source="l2-u36" data-target="l3-u70" x1="482" y1="341.0" x2="736" y2="470.0"/>
+<line class="edge" data-source="l2-u36" data-target="l3-u82" x1="482" y1="341.0" x2="736" y2="513.0"/>
+<line class="edge" data-source="l2-u36" data-target="l3-u93" x1="482" y1="341.0" x2="736" y2="556.0"/>
+<line class="edge" data-source="l2-u36" data-target="l3-u105" x1="482" y1="341.0" x2="736" y2="599.0"/>
+<line class="edge" data-source="l2-u36" data-target="l3-u116" x1="482" y1="341.0" x2="736" y2="642.0"/>
+<line class="edge" data-source="l2-u36" data-target="l3-u128" x1="482" y1="341.0" x2="736" y2="685.0"/>
+<line class="edge" data-source="l2-u47" data-target="l3-u1" x1="482" y1="384.0" x2="736" y2="212.0"/>
+<line class="edge" data-source="l2-u47" data-target="l3-u13" x1="482" y1="384.0" x2="736" y2="255.0"/>
+<line class="edge" data-source="l2-u47" data-target="l3-u24" x1="482" y1="384.0" x2="736" y2="298.0"/>
+<line class="edge" data-source="l2-u47" data-target="l3-u36" x1="482" y1="384.0" x2="736" y2="341.0"/>
+<line class="edge" data-source="l2-u47" data-target="l3-u47" x1="482" y1="384.0" x2="736" y2="384.0"/>
+<line class="edge" data-source="l2-u47" data-target="l3-u59" x1="482" y1="384.0" x2="736" y2="427.0"/>
+<line class="edge" data-source="l2-u47" data-target="l3-u70" x1="482" y1="384.0" x2="736" y2="470.0"/>
+<line class="edge" data-source="l2-u47" data-target="l3-u82" x1="482" y1="384.0" x2="736" y2="513.0"/>
+<line class="edge" data-source="l2-u47" data-target="l3-u93" x1="482" y1="384.0" x2="736" y2="556.0"/>
+<line class="edge" data-source="l2-u47" data-target="l3-u105" x1="482" y1="384.0" x2="736" y2="599.0"/>
+<line class="edge" data-source="l2-u47" data-target="l3-u116" x1="482" y1="384.0" x2="736" y2="642.0"/>
+<line class="edge" data-source="l2-u47" data-target="l3-u128" x1="482" y1="384.0" x2="736" y2="685.0"/>
+<line class="edge" data-source="l2-u59" data-target="l3-u1" x1="482" y1="427.0" x2="736" y2="212.0"/>
+<line class="edge" data-source="l2-u59" data-target="l3-u13" x1="482" y1="427.0" x2="736" y2="255.0"/>
+<line class="edge" data-source="l2-u59" data-target="l3-u24" x1="482" y1="427.0" x2="736" y2="298.0"/>
+<line class="edge" data-source="l2-u59" data-target="l3-u36" x1="482" y1="427.0" x2="736" y2="341.0"/>
+<line class="edge" data-source="l2-u59" data-target="l3-u47" x1="482" y1="427.0" x2="736" y2="384.0"/>
+<line class="edge" data-source="l2-u59" data-target="l3-u59" x1="482" y1="427.0" x2="736" y2="427.0"/>
+<line class="edge" data-source="l2-u59" data-target="l3-u70" x1="482" y1="427.0" x2="736" y2="470.0"/>
+<line class="edge" data-source="l2-u59" data-target="l3-u82" x1="482" y1="427.0" x2="736" y2="513.0"/>
+<line class="edge" data-source="l2-u59" data-target="l3-u93" x1="482" y1="427.0" x2="736" y2="556.0"/>
+<line class="edge" data-source="l2-u59" data-target="l3-u105" x1="482" y1="427.0" x2="736" y2="599.0"/>
+<line class="edge" data-source="l2-u59" data-target="l3-u116" x1="482" y1="427.0" x2="736" y2="642.0"/>
+<line class="edge" data-source="l2-u59" data-target="l3-u128" x1="482" y1="427.0" x2="736" y2="685.0"/>
+<line class="edge" data-source="l2-u70" data-target="l3-u1" x1="482" y1="470.0" x2="736" y2="212.0"/>
+<line class="edge" data-source="l2-u70" data-target="l3-u13" x1="482" y1="470.0" x2="736" y2="255.0"/>
+<line class="edge" data-source="l2-u70" data-target="l3-u24" x1="482" y1="470.0" x2="736" y2="298.0"/>
+<line class="edge" data-source="l2-u70" data-target="l3-u36" x1="482" y1="470.0" x2="736" y2="341.0"/>
+<line class="edge" data-source="l2-u70" data-target="l3-u47" x1="482" y1="470.0" x2="736" y2="384.0"/>
+<line class="edge" data-source="l2-u70" data-target="l3-u59" x1="482" y1="470.0" x2="736" y2="427.0"/>
+<line class="edge" data-source="l2-u70" data-target="l3-u70" x1="482" y1="470.0" x2="736" y2="470.0"/>
+<line class="edge" data-source="l2-u70" data-target="l3-u82" x1="482" y1="470.0" x2="736" y2="513.0"/>
+<line class="edge" data-source="l2-u70" data-target="l3-u93" x1="482" y1="470.0" x2="736" y2="556.0"/>
+<line class="edge" data-source="l2-u70" data-target="l3-u105" x1="482" y1="470.0" x2="736" y2="599.0"/>
+<line class="edge" data-source="l2-u70" data-target="l3-u116" x1="482" y1="470.0" x2="736" y2="642.0"/>
+<line class="edge" data-source="l2-u70" data-target="l3-u128" x1="482" y1="470.0" x2="736" y2="685.0"/>
+<line class="edge" data-source="l2-u82" data-target="l3-u1" x1="482" y1="513.0" x2="736" y2="212.0"/>
+<line class="edge" data-source="l2-u82" data-target="l3-u13" x1="482" y1="513.0" x2="736" y2="255.0"/>
+<line class="edge" data-source="l2-u82" data-target="l3-u24" x1="482" y1="513.0" x2="736" y2="298.0"/>
+<line class="edge" data-source="l2-u82" data-target="l3-u36" x1="482" y1="513.0" x2="736" y2="341.0"/>
+<line class="edge" data-source="l2-u82" data-target="l3-u47" x1="482" y1="513.0" x2="736" y2="384.0"/>
+<line class="edge" data-source="l2-u82" data-target="l3-u59" x1="482" y1="513.0" x2="736" y2="427.0"/>
+<line class="edge" data-source="l2-u82" data-target="l3-u70" x1="482" y1="513.0" x2="736" y2="470.0"/>
+<line class="edge" data-source="l2-u82" data-target="l3-u82" x1="482" y1="513.0" x2="736" y2="513.0"/>
+<line class="edge" data-source="l2-u82" data-target="l3-u93" x1="482" y1="513.0" x2="736" y2="556.0"/>
+<line class="edge" data-source="l2-u82" data-target="l3-u105" x1="482" y1="513.0" x2="736" y2="599.0"/>
+<line class="edge" data-source="l2-u82" data-target="l3-u116" x1="482" y1="513.0" x2="736" y2="642.0"/>
+<line class="edge" data-source="l2-u82" data-target="l3-u128" x1="482" y1="513.0" x2="736" y2="685.0"/>
+<line class="edge" data-source="l2-u93" data-target="l3-u1" x1="482" y1="556.0" x2="736" y2="212.0"/>
+<line class="edge" data-source="l2-u93" data-target="l3-u13" x1="482" y1="556.0" x2="736" y2="255.0"/>
+<line class="edge" data-source="l2-u93" data-target="l3-u24" x1="482" y1="556.0" x2="736" y2="298.0"/>
+<line class="edge" data-source="l2-u93" data-target="l3-u36" x1="482" y1="556.0" x2="736" y2="341.0"/>
+<line class="edge" data-source="l2-u93" data-target="l3-u47" x1="482" y1="556.0" x2="736" y2="384.0"/>
+<line class="edge" data-source="l2-u93" data-target="l3-u59" x1="482" y1="556.0" x2="736" y2="427.0"/>
+<line class="edge" data-source="l2-u93" data-target="l3-u70" x1="482" y1="556.0" x2="736" y2="470.0"/>
+<line class="edge" data-source="l2-u93" data-target="l3-u82" x1="482" y1="556.0" x2="736" y2="513.0"/>
+<line class="edge" data-source="l2-u93" data-target="l3-u93" x1="482" y1="556.0" x2="736" y2="556.0"/>
+<line class="edge" data-source="l2-u93" data-target="l3-u105" x1="482" y1="556.0" x2="736" y2="599.0"/>
+<line class="edge" data-source="l2-u93" data-target="l3-u116" x1="482" y1="556.0" x2="736" y2="642.0"/>
+<line class="edge" data-source="l2-u93" data-target="l3-u128" x1="482" y1="556.0" x2="736" y2="685.0"/>
+<line class="edge" data-source="l2-u105" data-target="l3-u1" x1="482" y1="599.0" x2="736" y2="212.0"/>
+<line class="edge" data-source="l2-u105" data-target="l3-u13" x1="482" y1="599.0" x2="736" y2="255.0"/>
+<line class="edge" data-source="l2-u105" data-target="l3-u24" x1="482" y1="599.0" x2="736" y2="298.0"/>
+<line class="edge" data-source="l2-u105" data-target="l3-u36" x1="482" y1="599.0" x2="736" y2="341.0"/>
+<line class="edge" data-source="l2-u105" data-target="l3-u47" x1="482" y1="599.0" x2="736" y2="384.0"/>
+<line class="edge" data-source="l2-u105" data-target="l3-u59" x1="482" y1="599.0" x2="736" y2="427.0"/>
+<line class="edge" data-source="l2-u105" data-target="l3-u70" x1="482" y1="599.0" x2="736" y2="470.0"/>
+<line class="edge" data-source="l2-u105" data-target="l3-u82" x1="482" y1="599.0" x2="736" y2="513.0"/>
+<line class="edge" data-source="l2-u105" data-target="l3-u93" x1="482" y1="599.0" x2="736" y2="556.0"/>
+<line class="edge" data-source="l2-u105" data-target="l3-u105" x1="482" y1="599.0" x2="736" y2="599.0"/>
+<line class="edge" data-source="l2-u105" data-target="l3-u116" x1="482" y1="599.0" x2="736" y2="642.0"/>
+<line class="edge" data-source="l2-u105" data-target="l3-u128" x1="482" y1="599.0" x2="736" y2="685.0"/>
+<line class="edge" data-source="l2-u116" data-target="l3-u1" x1="482" y1="642.0" x2="736" y2="212.0"/>
+<line class="edge" data-source="l2-u116" data-target="l3-u13" x1="482" y1="642.0" x2="736" y2="255.0"/>
+<line class="edge" data-source="l2-u116" data-target="l3-u24" x1="482" y1="642.0" x2="736" y2="298.0"/>
+<line class="edge" data-source="l2-u116" data-target="l3-u36" x1="482" y1="642.0" x2="736" y2="341.0"/>
+<line class="edge" data-source="l2-u116" data-target="l3-u47" x1="482" y1="642.0" x2="736" y2="384.0"/>
+<line class="edge" data-source="l2-u116" data-target="l3-u59" x1="482" y1="642.0" x2="736" y2="427.0"/>
+<line class="edge" data-source="l2-u116" data-target="l3-u70" x1="482" y1="642.0" x2="736" y2="470.0"/>
+<line class="edge" data-source="l2-u116" data-target="l3-u82" x1="482" y1="642.0" x2="736" y2="513.0"/>
+<line class="edge" data-source="l2-u116" data-target="l3-u93" x1="482" y1="642.0" x2="736" y2="556.0"/>
+<line class="edge" data-source="l2-u116" data-target="l3-u105" x1="482" y1="642.0" x2="736" y2="599.0"/>
+<line class="edge" data-source="l2-u116" data-target="l3-u116" x1="482" y1="642.0" x2="736" y2="642.0"/>
+<line class="edge" data-source="l2-u116" data-target="l3-u128" x1="482" y1="642.0" x2="736" y2="685.0"/>
+<line class="edge" data-source="l2-u128" data-target="l3-u1" x1="482" y1="685.0" x2="736" y2="212.0"/>
+<line class="edge" data-source="l2-u128" data-target="l3-u13" x1="482" y1="685.0" x2="736" y2="255.0"/>
+<line class="edge" data-source="l2-u128" data-target="l3-u24" x1="482" y1="685.0" x2="736" y2="298.0"/>
+<line class="edge" data-source="l2-u128" data-target="l3-u36" x1="482" y1="685.0" x2="736" y2="341.0"/>
+<line class="edge" data-source="l2-u128" data-target="l3-u47" x1="482" y1="685.0" x2="736" y2="384.0"/>
+<line class="edge" data-source="l2-u128" data-target="l3-u59" x1="482" y1="685.0" x2="736" y2="427.0"/>
+<line class="edge" data-source="l2-u128" data-target="l3-u70" x1="482" y1="685.0" x2="736" y2="470.0"/>
+<line class="edge" data-source="l2-u128" data-target="l3-u82" x1="482" y1="685.0" x2="736" y2="513.0"/>
+<line class="edge" data-source="l2-u128" data-target="l3-u93" x1="482" y1="685.0" x2="736" y2="556.0"/>
+<line class="edge" data-source="l2-u128" data-target="l3-u105" x1="482" y1="685.0" x2="736" y2="599.0"/>
+<line class="edge" data-source="l2-u128" data-target="l3-u116" x1="482" y1="685.0" x2="736" y2="642.0"/>
+<line class="edge" data-source="l2-u128" data-target="l3-u128" x1="482" y1="685.0" x2="736" y2="685.0"/>
+<line class="edge" data-source="l3-u1" data-target="l4-u1" x1="778" y1="212.0" x2="1032" y2="212.0"/>
+<line class="edge" data-source="l3-u1" data-target="l4-u5" x1="778" y1="212.0" x2="1032" y2="255.0"/>
+<line class="edge" data-source="l3-u1" data-target="l4-u9" x1="778" y1="212.0" x2="1032" y2="298.0"/>
+<line class="edge" data-source="l3-u1" data-target="l4-u13" x1="778" y1="212.0" x2="1032" y2="341.0"/>
+<line class="edge" data-source="l3-u1" data-target="l4-u17" x1="778" y1="212.0" x2="1032" y2="384.0"/>
+<line class="edge" data-source="l3-u1" data-target="l4-u21" x1="778" y1="212.0" x2="1032" y2="427.0"/>
+<line class="edge" data-source="l3-u1" data-target="l4-u25" x1="778" y1="212.0" x2="1032" y2="470.0"/>
+<line class="edge" data-source="l3-u1" data-target="l4-u29" x1="778" y1="212.0" x2="1032" y2="513.0"/>
+<line class="edge" data-source="l3-u1" data-target="l4-u33" x1="778" y1="212.0" x2="1032" y2="556.0"/>
+<line class="edge" data-source="l3-u1" data-target="l4-u37" x1="778" y1="212.0" x2="1032" y2="599.0"/>
+<line class="edge" data-source="l3-u1" data-target="l4-u41" x1="778" y1="212.0" x2="1032" y2="642.0"/>
+<line class="edge" data-source="l3-u1" data-target="l4-u45" x1="778" y1="212.0" x2="1032" y2="685.0"/>
+<line class="edge" data-source="l3-u13" data-target="l4-u1" x1="778" y1="255.0" x2="1032" y2="212.0"/>
+<line class="edge" data-source="l3-u13" data-target="l4-u5" x1="778" y1="255.0" x2="1032" y2="255.0"/>
+<line class="edge" data-source="l3-u13" data-target="l4-u9" x1="778" y1="255.0" x2="1032" y2="298.0"/>
+<line class="edge" data-source="l3-u13" data-target="l4-u13" x1="778" y1="255.0" x2="1032" y2="341.0"/>
+<line class="edge" data-source="l3-u13" data-target="l4-u17" x1="778" y1="255.0" x2="1032" y2="384.0"/>
+<line class="edge" data-source="l3-u13" data-target="l4-u21" x1="778" y1="255.0" x2="1032" y2="427.0"/>
+<line class="edge" data-source="l3-u13" data-target="l4-u25" x1="778" y1="255.0" x2="1032" y2="470.0"/>
+<line class="edge" data-source="l3-u13" data-target="l4-u29" x1="778" y1="255.0" x2="1032" y2="513.0"/>
+<line class="edge" data-source="l3-u13" data-target="l4-u33" x1="778" y1="255.0" x2="1032" y2="556.0"/>
+<line class="edge" data-source="l3-u13" data-target="l4-u37" x1="778" y1="255.0" x2="1032" y2="599.0"/>
+<line class="edge" data-source="l3-u13" data-target="l4-u41" x1="778" y1="255.0" x2="1032" y2="642.0"/>
+<line class="edge" data-source="l3-u13" data-target="l4-u45" x1="778" y1="255.0" x2="1032" y2="685.0"/>
+<line class="edge" data-source="l3-u24" data-target="l4-u1" x1="778" y1="298.0" x2="1032" y2="212.0"/>
+<line class="edge" data-source="l3-u24" data-target="l4-u5" x1="778" y1="298.0" x2="1032" y2="255.0"/>
+<line class="edge" data-source="l3-u24" data-target="l4-u9" x1="778" y1="298.0" x2="1032" y2="298.0"/>
+<line class="edge" data-source="l3-u24" data-target="l4-u13" x1="778" y1="298.0" x2="1032" y2="341.0"/>
+<line class="edge" data-source="l3-u24" data-target="l4-u17" x1="778" y1="298.0" x2="1032" y2="384.0"/>
+<line class="edge" data-source="l3-u24" data-target="l4-u21" x1="778" y1="298.0" x2="1032" y2="427.0"/>
+<line class="edge" data-source="l3-u24" data-target="l4-u25" x1="778" y1="298.0" x2="1032" y2="470.0"/>
+<line class="edge" data-source="l3-u24" data-target="l4-u29" x1="778" y1="298.0" x2="1032" y2="513.0"/>
+<line class="edge" data-source="l3-u24" data-target="l4-u33" x1="778" y1="298.0" x2="1032" y2="556.0"/>
+<line class="edge" data-source="l3-u24" data-target="l4-u37" x1="778" y1="298.0" x2="1032" y2="599.0"/>
+<line class="edge" data-source="l3-u24" data-target="l4-u41" x1="778" y1="298.0" x2="1032" y2="642.0"/>
+<line class="edge" data-source="l3-u24" data-target="l4-u45" x1="778" y1="298.0" x2="1032" y2="685.0"/>
+<line class="edge" data-source="l3-u36" data-target="l4-u1" x1="778" y1="341.0" x2="1032" y2="212.0"/>
+<line class="edge" data-source="l3-u36" data-target="l4-u5" x1="778" y1="341.0" x2="1032" y2="255.0"/>
+<line class="edge" data-source="l3-u36" data-target="l4-u9" x1="778" y1="341.0" x2="1032" y2="298.0"/>
+<line class="edge" data-source="l3-u36" data-target="l4-u13" x1="778" y1="341.0" x2="1032" y2="341.0"/>
+<line class="edge" data-source="l3-u36" data-target="l4-u17" x1="778" y1="341.0" x2="1032" y2="384.0"/>
+<line class="edge" data-source="l3-u36" data-target="l4-u21" x1="778" y1="341.0" x2="1032" y2="427.0"/>
+<line class="edge" data-source="l3-u36" data-target="l4-u25" x1="778" y1="341.0" x2="1032" y2="470.0"/>
+<line class="edge" data-source="l3-u36" data-target="l4-u29" x1="778" y1="341.0" x2="1032" y2="513.0"/>
+<line class="edge" data-source="l3-u36" data-target="l4-u33" x1="778" y1="341.0" x2="1032" y2="556.0"/>
+<line class="edge" data-source="l3-u36" data-target="l4-u37" x1="778" y1="341.0" x2="1032" y2="599.0"/>
+<line class="edge" data-source="l3-u36" data-target="l4-u41" x1="778" y1="341.0" x2="1032" y2="642.0"/>
+<line class="edge" data-source="l3-u36" data-target="l4-u45" x1="778" y1="341.0" x2="1032" y2="685.0"/>
+<line class="edge" data-source="l3-u47" data-target="l4-u1" x1="778" y1="384.0" x2="1032" y2="212.0"/>
+<line class="edge" data-source="l3-u47" data-target="l4-u5" x1="778" y1="384.0" x2="1032" y2="255.0"/>
+<line class="edge" data-source="l3-u47" data-target="l4-u9" x1="778" y1="384.0" x2="1032" y2="298.0"/>
+<line class="edge" data-source="l3-u47" data-target="l4-u13" x1="778" y1="384.0" x2="1032" y2="341.0"/>
+<line class="edge" data-source="l3-u47" data-target="l4-u17" x1="778" y1="384.0" x2="1032" y2="384.0"/>
+<line class="edge" data-source="l3-u47" data-target="l4-u21" x1="778" y1="384.0" x2="1032" y2="427.0"/>
+<line class="edge" data-source="l3-u47" data-target="l4-u25" x1="778" y1="384.0" x2="1032" y2="470.0"/>
+<line class="edge" data-source="l3-u47" data-target="l4-u29" x1="778" y1="384.0" x2="1032" y2="513.0"/>
+<line class="edge" data-source="l3-u47" data-target="l4-u33" x1="778" y1="384.0" x2="1032" y2="556.0"/>
+<line class="edge" data-source="l3-u47" data-target="l4-u37" x1="778" y1="384.0" x2="1032" y2="599.0"/>
+<line class="edge" data-source="l3-u47" data-target="l4-u41" x1="778" y1="384.0" x2="1032" y2="642.0"/>
+<line class="edge" data-source="l3-u47" data-target="l4-u45" x1="778" y1="384.0" x2="1032" y2="685.0"/>
+<line class="edge" data-source="l3-u59" data-target="l4-u1" x1="778" y1="427.0" x2="1032" y2="212.0"/>
+<line class="edge" data-source="l3-u59" data-target="l4-u5" x1="778" y1="427.0" x2="1032" y2="255.0"/>
+<line class="edge" data-source="l3-u59" data-target="l4-u9" x1="778" y1="427.0" x2="1032" y2="298.0"/>
+<line class="edge" data-source="l3-u59" data-target="l4-u13" x1="778" y1="427.0" x2="1032" y2="341.0"/>
+<line class="edge" data-source="l3-u59" data-target="l4-u17" x1="778" y1="427.0" x2="1032" y2="384.0"/>
+<line class="edge" data-source="l3-u59" data-target="l4-u21" x1="778" y1="427.0" x2="1032" y2="427.0"/>
+<line class="edge" data-source="l3-u59" data-target="l4-u25" x1="778" y1="427.0" x2="1032" y2="470.0"/>
+<line class="edge" data-source="l3-u59" data-target="l4-u29" x1="778" y1="427.0" x2="1032" y2="513.0"/>
+<line class="edge" data-source="l3-u59" data-target="l4-u33" x1="778" y1="427.0" x2="1032" y2="556.0"/>
+<line class="edge" data-source="l3-u59" data-target="l4-u37" x1="778" y1="427.0" x2="1032" y2="599.0"/>
+<line class="edge" data-source="l3-u59" data-target="l4-u41" x1="778" y1="427.0" x2="1032" y2="642.0"/>
+<line class="edge" data-source="l3-u59" data-target="l4-u45" x1="778" y1="427.0" x2="1032" y2="685.0"/>
+<line class="edge" data-source="l3-u70" data-target="l4-u1" x1="778" y1="470.0" x2="1032" y2="212.0"/>
+<line class="edge" data-source="l3-u70" data-target="l4-u5" x1="778" y1="470.0" x2="1032" y2="255.0"/>
+<line class="edge" data-source="l3-u70" data-target="l4-u9" x1="778" y1="470.0" x2="1032" y2="298.0"/>
+<line class="edge" data-source="l3-u70" data-target="l4-u13" x1="778" y1="470.0" x2="1032" y2="341.0"/>
+<line class="edge" data-source="l3-u70" data-target="l4-u17" x1="778" y1="470.0" x2="1032" y2="384.0"/>
+<line class="edge" data-source="l3-u70" data-target="l4-u21" x1="778" y1="470.0" x2="1032" y2="427.0"/>
+<line class="edge" data-source="l3-u70" data-target="l4-u25" x1="778" y1="470.0" x2="1032" y2="470.0"/>
+<line class="edge" data-source="l3-u70" data-target="l4-u29" x1="778" y1="470.0" x2="1032" y2="513.0"/>
+<line class="edge" data-source="l3-u70" data-target="l4-u33" x1="778" y1="470.0" x2="1032" y2="556.0"/>
+<line class="edge" data-source="l3-u70" data-target="l4-u37" x1="778" y1="470.0" x2="1032" y2="599.0"/>
+<line class="edge" data-source="l3-u70" data-target="l4-u41" x1="778" y1="470.0" x2="1032" y2="642.0"/>
+<line class="edge" data-source="l3-u70" data-target="l4-u45" x1="778" y1="470.0" x2="1032" y2="685.0"/>
+<line class="edge" data-source="l3-u82" data-target="l4-u1" x1="778" y1="513.0" x2="1032" y2="212.0"/>
+<line class="edge" data-source="l3-u82" data-target="l4-u5" x1="778" y1="513.0" x2="1032" y2="255.0"/>
+<line class="edge" data-source="l3-u82" data-target="l4-u9" x1="778" y1="513.0" x2="1032" y2="298.0"/>
+<line class="edge" data-source="l3-u82" data-target="l4-u13" x1="778" y1="513.0" x2="1032" y2="341.0"/>
+<line class="edge" data-source="l3-u82" data-target="l4-u17" x1="778" y1="513.0" x2="1032" y2="384.0"/>
+<line class="edge" data-source="l3-u82" data-target="l4-u21" x1="778" y1="513.0" x2="1032" y2="427.0"/>
+<line class="edge" data-source="l3-u82" data-target="l4-u25" x1="778" y1="513.0" x2="1032" y2="470.0"/>
+<line class="edge" data-source="l3-u82" data-target="l4-u29" x1="778" y1="513.0" x2="1032" y2="513.0"/>
+<line class="edge" data-source="l3-u82" data-target="l4-u33" x1="778" y1="513.0" x2="1032" y2="556.0"/>
+<line class="edge" data-source="l3-u82" data-target="l4-u37" x1="778" y1="513.0" x2="1032" y2="599.0"/>
+<line class="edge" data-source="l3-u82" data-target="l4-u41" x1="778" y1="513.0" x2="1032" y2="642.0"/>
+<line class="edge" data-source="l3-u82" data-target="l4-u45" x1="778" y1="513.0" x2="1032" y2="685.0"/>
+<line class="edge" data-source="l3-u93" data-target="l4-u1" x1="778" y1="556.0" x2="1032" y2="212.0"/>
+<line class="edge" data-source="l3-u93" data-target="l4-u5" x1="778" y1="556.0" x2="1032" y2="255.0"/>
+<line class="edge" data-source="l3-u93" data-target="l4-u9" x1="778" y1="556.0" x2="1032" y2="298.0"/>
+<line class="edge" data-source="l3-u93" data-target="l4-u13" x1="778" y1="556.0" x2="1032" y2="341.0"/>
+<line class="edge" data-source="l3-u93" data-target="l4-u17" x1="778" y1="556.0" x2="1032" y2="384.0"/>
+<line class="edge" data-source="l3-u93" data-target="l4-u21" x1="778" y1="556.0" x2="1032" y2="427.0"/>
+<line class="edge" data-source="l3-u93" data-target="l4-u25" x1="778" y1="556.0" x2="1032" y2="470.0"/>
+<line class="edge" data-source="l3-u93" data-target="l4-u29" x1="778" y1="556.0" x2="1032" y2="513.0"/>
+<line class="edge" data-source="l3-u93" data-target="l4-u33" x1="778" y1="556.0" x2="1032" y2="556.0"/>
+<line class="edge" data-source="l3-u93" data-target="l4-u37" x1="778" y1="556.0" x2="1032" y2="599.0"/>
+<line class="edge" data-source="l3-u93" data-target="l4-u41" x1="778" y1="556.0" x2="1032" y2="642.0"/>
+<line class="edge" data-source="l3-u93" data-target="l4-u45" x1="778" y1="556.0" x2="1032" y2="685.0"/>
+<line class="edge" data-source="l3-u105" data-target="l4-u1" x1="778" y1="599.0" x2="1032" y2="212.0"/>
+<line class="edge" data-source="l3-u105" data-target="l4-u5" x1="778" y1="599.0" x2="1032" y2="255.0"/>
+<line class="edge" data-source="l3-u105" data-target="l4-u9" x1="778" y1="599.0" x2="1032" y2="298.0"/>
+<line class="edge" data-source="l3-u105" data-target="l4-u13" x1="778" y1="599.0" x2="1032" y2="341.0"/>
+<line class="edge" data-source="l3-u105" data-target="l4-u17" x1="778" y1="599.0" x2="1032" y2="384.0"/>
+<line class="edge" data-source="l3-u105" data-target="l4-u21" x1="778" y1="599.0" x2="1032" y2="427.0"/>
+<line class="edge" data-source="l3-u105" data-target="l4-u25" x1="778" y1="599.0" x2="1032" y2="470.0"/>
+<line class="edge" data-source="l3-u105" data-target="l4-u29" x1="778" y1="599.0" x2="1032" y2="513.0"/>
+<line class="edge" data-source="l3-u105" data-target="l4-u33" x1="778" y1="599.0" x2="1032" y2="556.0"/>
+<line class="edge" data-source="l3-u105" data-target="l4-u37" x1="778" y1="599.0" x2="1032" y2="599.0"/>
+<line class="edge" data-source="l3-u105" data-target="l4-u41" x1="778" y1="599.0" x2="1032" y2="642.0"/>
+<line class="edge" data-source="l3-u105" data-target="l4-u45" x1="778" y1="599.0" x2="1032" y2="685.0"/>
+<line class="edge" data-source="l3-u116" data-target="l4-u1" x1="778" y1="642.0" x2="1032" y2="212.0"/>
+<line class="edge" data-source="l3-u116" data-target="l4-u5" x1="778" y1="642.0" x2="1032" y2="255.0"/>
+<line class="edge" data-source="l3-u116" data-target="l4-u9" x1="778" y1="642.0" x2="1032" y2="298.0"/>
+<line class="edge" data-source="l3-u116" data-target="l4-u13" x1="778" y1="642.0" x2="1032" y2="341.0"/>
+<line class="edge" data-source="l3-u116" data-target="l4-u17" x1="778" y1="642.0" x2="1032" y2="384.0"/>
+<line class="edge" data-source="l3-u116" data-target="l4-u21" x1="778" y1="642.0" x2="1032" y2="427.0"/>
+<line class="edge" data-source="l3-u116" data-target="l4-u25" x1="778" y1="642.0" x2="1032" y2="470.0"/>
+<line class="edge" data-source="l3-u116" data-target="l4-u29" x1="778" y1="642.0" x2="1032" y2="513.0"/>
+<line class="edge" data-source="l3-u116" data-target="l4-u33" x1="778" y1="642.0" x2="1032" y2="556.0"/>
+<line class="edge" data-source="l3-u116" data-target="l4-u37" x1="778" y1="642.0" x2="1032" y2="599.0"/>
+<line class="edge" data-source="l3-u116" data-target="l4-u41" x1="778" y1="642.0" x2="1032" y2="642.0"/>
+<line class="edge" data-source="l3-u116" data-target="l4-u45" x1="778" y1="642.0" x2="1032" y2="685.0"/>
+<line class="edge" data-source="l3-u128" data-target="l4-u1" x1="778" y1="685.0" x2="1032" y2="212.0"/>
+<line class="edge" data-source="l3-u128" data-target="l4-u5" x1="778" y1="685.0" x2="1032" y2="255.0"/>
+<line class="edge" data-source="l3-u128" data-target="l4-u9" x1="778" y1="685.0" x2="1032" y2="298.0"/>
+<line class="edge" data-source="l3-u128" data-target="l4-u13" x1="778" y1="685.0" x2="1032" y2="341.0"/>
+<line class="edge" data-source="l3-u128" data-target="l4-u17" x1="778" y1="685.0" x2="1032" y2="384.0"/>
+<line class="edge" data-source="l3-u128" data-target="l4-u21" x1="778" y1="685.0" x2="1032" y2="427.0"/>
+<line class="edge" data-source="l3-u128" data-target="l4-u25" x1="778" y1="685.0" x2="1032" y2="470.0"/>
+<line class="edge" data-source="l3-u128" data-target="l4-u29" x1="778" y1="685.0" x2="1032" y2="513.0"/>
+<line class="edge" data-source="l3-u128" data-target="l4-u33" x1="778" y1="685.0" x2="1032" y2="556.0"/>
+<line class="edge" data-source="l3-u128" data-target="l4-u37" x1="778" y1="685.0" x2="1032" y2="599.0"/>
+<line class="edge" data-source="l3-u128" data-target="l4-u41" x1="778" y1="685.0" x2="1032" y2="642.0"/>
+<line class="edge" data-source="l3-u128" data-target="l4-u45" x1="778" y1="685.0" x2="1032" y2="685.0"/>
+<g class="node" data-node-id="l1-u1" data-detail="Token at relative context position −8">
+<circle cx="165" cy="298.0" r="17" fill="#efb34f"/>
+<text x="165" y="302.0" font-size="11" text-anchor="middle">−8</text>
+<title>Token at relative context position −8</title></g>
+<g class="node" data-node-id="l1-u2" data-detail="Token at relative context position −7">
+<circle cx="165" cy="341.0" r="17" fill="#efb34f"/>
+<text x="165" y="345.0" font-size="11" text-anchor="middle">−7</text>
+<title>Token at relative context position −7</title></g>
+<g class="node" data-node-id="l1-u3" data-detail="Token at relative context position −6">
+<circle cx="165" cy="384.0" r="17" fill="#efb34f"/>
+<text x="165" y="388.0" font-size="11" text-anchor="middle">−6</text>
+<title>Token at relative context position −6</title></g>
+<g class="node" data-node-id="l1-u4" data-detail="Token at relative context position −5">
+<circle cx="165" cy="427.0" r="17" fill="#efb34f"/>
+<text x="165" y="431.0" font-size="11" text-anchor="middle">−5</text>
+<title>Token at relative context position −5</title></g>
+<g class="node" data-node-id="l1-u5" data-detail="Token at relative context position −4">
+<circle cx="165" cy="470.0" r="17" fill="#efb34f"/>
+<text x="165" y="474.0" font-size="11" text-anchor="middle">−4</text>
+<title>Token at relative context position −4</title></g>
+<g class="node" data-node-id="l1-u6" data-detail="Token at relative context position −3">
+<circle cx="165" cy="513.0" r="17" fill="#efb34f"/>
+<text x="165" y="517.0" font-size="11" text-anchor="middle">−3</text>
+<title>Token at relative context position −3</title></g>
+<g class="node" data-node-id="l1-u7" data-detail="Token at relative context position −2">
+<circle cx="165" cy="556.0" r="17" fill="#efb34f"/>
+<text x="165" y="560.0" font-size="11" text-anchor="middle">−2</text>
+<title>Token at relative context position −2</title></g>
+<g class="node" data-node-id="l1-u8" data-detail="Token at relative context position −1">
+<circle cx="165" cy="599.0" r="17" fill="#efb34f"/>
+<text x="165" y="603.0" font-size="11" text-anchor="middle">−1</text>
+<title>Token at relative context position −1</title></g>
+<g class="node" data-node-id="l2-u1" data-detail="Flattened feature 1: context position 1, embedding dimension 1 of 16">
+<circle cx="461" cy="212.0" r="17" fill="#ad8cfa"/>
+<text x="461" y="216.0" font-size="11" text-anchor="middle">1</text>
+<title>Flattened feature 1: context position 1, embedding dimension 1 of 16</title></g>
+<g class="node" data-node-id="l2-u13" data-detail="Flattened feature 13: context position 1, embedding dimension 13 of 16">
+<circle cx="461" cy="255.0" r="17" fill="#ad8cfa"/>
+<text x="461" y="259.0" font-size="11" text-anchor="middle">13</text>
+<title>Flattened feature 13: context position 1, embedding dimension 13 of 16</title></g>
+<g class="node" data-node-id="l2-u24" data-detail="Flattened feature 24: context position 2, embedding dimension 8 of 16">
+<circle cx="461" cy="298.0" r="17" fill="#ad8cfa"/>
+<text x="461" y="302.0" font-size="11" text-anchor="middle">24</text>
+<title>Flattened feature 24: context position 2, embedding dimension 8 of 16</title></g>
+<g class="node" data-node-id="l2-u36" data-detail="Flattened feature 36: context position 3, embedding dimension 4 of 16">
+<circle cx="461" cy="341.0" r="17" fill="#ad8cfa"/>
+<text x="461" y="345.0" font-size="11" text-anchor="middle">36</text>
+<title>Flattened feature 36: context position 3, embedding dimension 4 of 16</title></g>
+<g class="node" data-node-id="l2-u47" data-detail="Flattened feature 47: context position 3, embedding dimension 15 of 16">
+<circle cx="461" cy="384.0" r="17" fill="#ad8cfa"/>
+<text x="461" y="388.0" font-size="11" text-anchor="middle">47</text>
+<title>Flattened feature 47: context position 3, embedding dimension 15 of 16</title></g>
+<g class="node" data-node-id="l2-u59" data-detail="Flattened feature 59: context position 4, embedding dimension 11 of 16">
+<circle cx="461" cy="427.0" r="17" fill="#ad8cfa"/>
+<text x="461" y="431.0" font-size="11" text-anchor="middle">59</text>
+<title>Flattened feature 59: context position 4, embedding dimension 11 of 16</title></g>
+<g class="node" data-node-id="l2-u70" data-detail="Flattened feature 70: context position 5, embedding dimension 6 of 16">
+<circle cx="461" cy="470.0" r="17" fill="#ad8cfa"/>
+<text x="461" y="474.0" font-size="11" text-anchor="middle">70</text>
+<title>Flattened feature 70: context position 5, embedding dimension 6 of 16</title></g>
+<g class="node" data-node-id="l2-u82" data-detail="Flattened feature 82: context position 6, embedding dimension 2 of 16">
+<circle cx="461" cy="513.0" r="17" fill="#ad8cfa"/>
+<text x="461" y="517.0" font-size="11" text-anchor="middle">82</text>
+<title>Flattened feature 82: context position 6, embedding dimension 2 of 16</title></g>
+<g class="node" data-node-id="l2-u93" data-detail="Flattened feature 93: context position 6, embedding dimension 13 of 16">
+<circle cx="461" cy="556.0" r="17" fill="#ad8cfa"/>
+<text x="461" y="560.0" font-size="11" text-anchor="middle">93</text>
+<title>Flattened feature 93: context position 6, embedding dimension 13 of 16</title></g>
+<g class="node" data-node-id="l2-u105" data-detail="Flattened feature 105: context position 7, embedding dimension 9 of 16">
+<circle cx="461" cy="599.0" r="17" fill="#ad8cfa"/>
+<text x="461" y="603.0" font-size="11" text-anchor="middle">105</text>
+<title>Flattened feature 105: context position 7, embedding dimension 9 of 16</title></g>
+<g class="node" data-node-id="l2-u116" data-detail="Flattened feature 116: context position 8, embedding dimension 4 of 16">
+<circle cx="461" cy="642.0" r="17" fill="#ad8cfa"/>
+<text x="461" y="646.0" font-size="11" text-anchor="middle">116</text>
+<title>Flattened feature 116: context position 8, embedding dimension 4 of 16</title></g>
+<g class="node" data-node-id="l2-u128" data-detail="Flattened feature 128: context position 8, embedding dimension 16 of 16">
+<circle cx="461" cy="685.0" r="17" fill="#ad8cfa"/>
+<text x="461" y="689.0" font-size="11" text-anchor="middle">128</text>
+<title>Flattened feature 128: context position 8, embedding dimension 16 of 16</title></g>
+<g class="node" data-node-id="l3-u1" data-detail="Hidden 1 + GELU: unit 1 of 128">
+<circle cx="757" cy="212.0" r="17" fill="#61d0bf"/>
+<text x="757" y="216.0" font-size="11" text-anchor="middle">1</text>
+<title>Hidden 1 + GELU: unit 1 of 128</title></g>
+<g class="node" data-node-id="l3-u13" data-detail="Hidden 1 + GELU: unit 13 of 128">
+<circle cx="757" cy="255.0" r="17" fill="#61d0bf"/>
+<text x="757" y="259.0" font-size="11" text-anchor="middle">13</text>
+<title>Hidden 1 + GELU: unit 13 of 128</title></g>
+<g class="node" data-node-id="l3-u24" data-detail="Hidden 1 + GELU: unit 24 of 128">
+<circle cx="757" cy="298.0" r="17" fill="#61d0bf"/>
+<text x="757" y="302.0" font-size="11" text-anchor="middle">24</text>
+<title>Hidden 1 + GELU: unit 24 of 128</title></g>
+<g class="node" data-node-id="l3-u36" data-detail="Hidden 1 + GELU: unit 36 of 128">
+<circle cx="757" cy="341.0" r="17" fill="#61d0bf"/>
+<text x="757" y="345.0" font-size="11" text-anchor="middle">36</text>
+<title>Hidden 1 + GELU: unit 36 of 128</title></g>
+<g class="node" data-node-id="l3-u47" data-detail="Hidden 1 + GELU: unit 47 of 128">
+<circle cx="757" cy="384.0" r="17" fill="#61d0bf"/>
+<text x="757" y="388.0" font-size="11" text-anchor="middle">47</text>
+<title>Hidden 1 + GELU: unit 47 of 128</title></g>
+<g class="node" data-node-id="l3-u59" data-detail="Hidden 1 + GELU: unit 59 of 128">
+<circle cx="757" cy="427.0" r="17" fill="#61d0bf"/>
+<text x="757" y="431.0" font-size="11" text-anchor="middle">59</text>
+<title>Hidden 1 + GELU: unit 59 of 128</title></g>
+<g class="node" data-node-id="l3-u70" data-detail="Hidden 1 + GELU: unit 70 of 128">
+<circle cx="757" cy="470.0" r="17" fill="#61d0bf"/>
+<text x="757" y="474.0" font-size="11" text-anchor="middle">70</text>
+<title>Hidden 1 + GELU: unit 70 of 128</title></g>
+<g class="node" data-node-id="l3-u82" data-detail="Hidden 1 + GELU: unit 82 of 128">
+<circle cx="757" cy="513.0" r="17" fill="#61d0bf"/>
+<text x="757" y="517.0" font-size="11" text-anchor="middle">82</text>
+<title>Hidden 1 + GELU: unit 82 of 128</title></g>
+<g class="node" data-node-id="l3-u93" data-detail="Hidden 1 + GELU: unit 93 of 128">
+<circle cx="757" cy="556.0" r="17" fill="#61d0bf"/>
+<text x="757" y="560.0" font-size="11" text-anchor="middle">93</text>
+<title>Hidden 1 + GELU: unit 93 of 128</title></g>
+<g class="node" data-node-id="l3-u105" data-detail="Hidden 1 + GELU: unit 105 of 128">
+<circle cx="757" cy="599.0" r="17" fill="#61d0bf"/>
+<text x="757" y="603.0" font-size="11" text-anchor="middle">105</text>
+<title>Hidden 1 + GELU: unit 105 of 128</title></g>
+<g class="node" data-node-id="l3-u116" data-detail="Hidden 1 + GELU: unit 116 of 128">
+<circle cx="757" cy="642.0" r="17" fill="#61d0bf"/>
+<text x="757" y="646.0" font-size="11" text-anchor="middle">116</text>
+<title>Hidden 1 + GELU: unit 116 of 128</title></g>
+<g class="node" data-node-id="l3-u128" data-detail="Hidden 1 + GELU: unit 128 of 128">
+<circle cx="757" cy="685.0" r="17" fill="#61d0bf"/>
+<text x="757" y="689.0" font-size="11" text-anchor="middle">128</text>
+<title>Hidden 1 + GELU: unit 128 of 128</title></g>
+<g class="node" data-node-id="l4-u1" data-detail="Output logits: token ID 0 of 45">
+<circle cx="1053" cy="212.0" r="17" fill="#ef7197"/>
+<text x="1053" y="216.0" font-size="11" text-anchor="middle">0</text>
+<title>Output logits: token ID 0 of 45</title></g>
+<g class="node" data-node-id="l4-u5" data-detail="Output logits: token ID 4 of 45">
+<circle cx="1053" cy="255.0" r="17" fill="#ef7197"/>
+<text x="1053" y="259.0" font-size="11" text-anchor="middle">4</text>
+<title>Output logits: token ID 4 of 45</title></g>
+<g class="node" data-node-id="l4-u9" data-detail="Output logits: token ID 8 of 45">
+<circle cx="1053" cy="298.0" r="17" fill="#ef7197"/>
+<text x="1053" y="302.0" font-size="11" text-anchor="middle">8</text>
+<title>Output logits: token ID 8 of 45</title></g>
+<g class="node" data-node-id="l4-u13" data-detail="Output logits: token ID 12 of 45">
+<circle cx="1053" cy="341.0" r="17" fill="#ef7197"/>
+<text x="1053" y="345.0" font-size="11" text-anchor="middle">12</text>
+<title>Output logits: token ID 12 of 45</title></g>
+<g class="node" data-node-id="l4-u17" data-detail="Output logits: token ID 16 of 45">
+<circle cx="1053" cy="384.0" r="17" fill="#ef7197"/>
+<text x="1053" y="388.0" font-size="11" text-anchor="middle">16</text>
+<title>Output logits: token ID 16 of 45</title></g>
+<g class="node" data-node-id="l4-u21" data-detail="Output logits: token ID 20 of 45">
+<circle cx="1053" cy="427.0" r="17" fill="#ef7197"/>
+<text x="1053" y="431.0" font-size="11" text-anchor="middle">20</text>
+<title>Output logits: token ID 20 of 45</title></g>
+<g class="node" data-node-id="l4-u25" data-detail="Output logits: token ID 24 of 45">
+<circle cx="1053" cy="470.0" r="17" fill="#ef7197"/>
+<text x="1053" y="474.0" font-size="11" text-anchor="middle">24</text>
+<title>Output logits: token ID 24 of 45</title></g>
+<g class="node" data-node-id="l4-u29" data-detail="Output logits: token ID 28 of 45">
+<circle cx="1053" cy="513.0" r="17" fill="#ef7197"/>
+<text x="1053" y="517.0" font-size="11" text-anchor="middle">28</text>
+<title>Output logits: token ID 28 of 45</title></g>
+<g class="node" data-node-id="l4-u33" data-detail="Output logits: token ID 32 of 45">
+<circle cx="1053" cy="556.0" r="17" fill="#ef7197"/>
+<text x="1053" y="560.0" font-size="11" text-anchor="middle">32</text>
+<title>Output logits: token ID 32 of 45</title></g>
+<g class="node" data-node-id="l4-u37" data-detail="Output logits: token ID 36 of 45">
+<circle cx="1053" cy="599.0" r="17" fill="#ef7197"/>
+<text x="1053" y="603.0" font-size="11" text-anchor="middle">36</text>
+<title>Output logits: token ID 36 of 45</title></g>
+<g class="node" data-node-id="l4-u41" data-detail="Output logits: token ID 40 of 45">
+<circle cx="1053" cy="642.0" r="17" fill="#ef7197"/>
+<text x="1053" y="646.0" font-size="11" text-anchor="middle">40</text>
+<title>Output logits: token ID 40 of 45</title></g>
+<g class="node" data-node-id="l4-u45" data-detail="Output logits: token ID 44 of 45">
+<circle cx="1053" cy="685.0" r="17" fill="#ef7197"/>
+<text x="1053" y="689.0" font-size="11" text-anchor="middle">44</text>
+<title>Output logits: token ID 44 of 45</title></g>
+  <rect x="27" y="749" width="1174" height="92" rx="16" fill="#221c34" stroke="#584573"/>
+  <text x="614.0" y="787" fill="#e4cdff" font-family="system-ui,sans-serif" text-anchor="middle" font-weight="700" font-size="22">23037 proposed parameters</text>
+  <text x="614.0" y="815" fill="#aaa4bd" font-family="system-ui,sans-serif" text-anchor="middle" font-size="13">Gold lines: embedding lookup · Gray lines: dense projections · Only visible connections drawn</text>
+</svg>
+</div>
+  <div class="detail-grid">
+    <section class="panel"><h3>Neuron inspector</h3>
+      <p class="selection muted">Click a visible node to highlight its connections. Scroll to zoom; drag to pan.</p>
+      <p class="micro muted">Structural information only. Live weights, activations and gradients require checkpoint/snapshot data.</p>
+    </section>
+    <section class="panel"><h3>Model metadata</h3><div class="metric-list"><div class="metric"><span>Architecture</span><strong>mlp ngram</strong></div>
+<div class="metric"><span>Context</span><strong>8 token(s)</strong></div>
+<div class="metric"><span>Vocabulary</span><strong>45 chars</strong></div>
+<div class="metric"><span>Embedding width</span><strong>16</strong></div>
+<div class="metric"><span>Parameter count</span><strong>23037 · proposed</strong></div>
+</div></section>
+    <section class="panel"><h3>Parameter breakdown</h3><div class="breakdown-row"><span>Shared embedding table</span><b>720</b></div>
+<div class="breakdown-row"><span>Hidden layer 1 (weights + bias)</span><b>16512</b></div>
+<div class="breakdown-row"><span>Output projection (weights + bias)</span><b>5805</b></div><div class="breakdown-row sum"><span>Total</span><b>23037</b></div></section>
+    <section class="panel"><h3>Training history</h3><p class="muted">No training-loss history recorded for this version.</p></section>
+    <section class="panel wide"><h3>Generation history</h3><p class="muted">No text generated yet. This version is a proposal, not a trained model.</p></section>
+    <section class="panel wide"><h3>Research notes</h3><p class="muted">Illustrative design using the existing 45-character vocabulary. Not implemented or trained.</p></section>
+  </div>
+</article></template>
+<template id="template-syntheris-0.3"><article class="model-profile" data-model-id="syntheris-0.3">
+  <div class="profile-heading">
+    <div><div class="eyebrow">ARCHITECTURE VIEW</div>
+      <h2>Syntheris-0.3</h2>
+      <p>Optional recurrent-network learning milestone with a hidden state over time.</p></div>
+    <span class="status-pill concept">CONCEPT</span>
+  </div>
+  <div class="diagram-wrap"><svg xmlns="http://www.w3.org/2000/svg" class="network-svg" viewBox="0 0 1130 700" role="img" aria-label="Syntheris-0.3 conceptual architecture">
+<rect width="1130" height="700" fill="#100d1b"/>
+<text x="565.0" y="78" fill="#dab5ff" font-family="system-ui,sans-serif" text-anchor="middle" font-size="34" font-weight="800">Syntheris-0.3</text>
+<text x="565.0" y="120" fill="#a9a2bc" font-family="system-ui,sans-serif" text-anchor="middle" font-size="18">Concept only · dimensions not finalized · no trained checkpoint</text>
+<rect x="32.5" y="260" width="225" height="170" rx="20" fill="#4e3f67" stroke="#8c71b6"/>
+<text x="145.0" y="324" text-anchor="middle" fill="#f4eaff" font-family="system-ui" font-weight="700" font-size="17">Token sequence</text>
+<text x="145.0" y="361" text-anchor="middle" fill="#c7b9dc" font-family="system-ui" font-size="13">one step at a time</text>
+<path d="M 260.5 345 h 46" stroke="#d7b3ff" stroke-width="3" fill="none"/>
+<path d="M 302.5 339 l 9 6 -9 6" stroke="#d7b3ff" stroke-width="2" fill="none"/>
+<rect x="312.5" y="260" width="225" height="170" rx="20" fill="#2b2741" stroke="#8c71b6"/>
+<text x="425.0" y="324" text-anchor="middle" fill="#f4eaff" font-family="system-ui" font-weight="700" font-size="17">Embeddings</text>
+<text x="425.0" y="361" text-anchor="middle" fill="#c7b9dc" font-family="system-ui" font-size="13">learned token vectors</text>
+<path d="M 540.5 345 h 46" stroke="#d7b3ff" stroke-width="3" fill="none"/>
+<path d="M 582.5 339 l 9 6 -9 6" stroke="#d7b3ff" stroke-width="2" fill="none"/>
+<rect x="592.5" y="260" width="225" height="170" rx="20" fill="#2b2741" stroke="#8c71b6"/>
+<text x="705.0" y="324" text-anchor="middle" fill="#f4eaff" font-family="system-ui" font-weight="700" font-size="17">GRU recurrent cell</text>
+<text x="705.0" y="361" text-anchor="middle" fill="#c7b9dc" font-family="system-ui" font-size="13">hidden state across time</text>
+<path d="M 820.5 345 h 46" stroke="#d7b3ff" stroke-width="3" fill="none"/>
+<path d="M 862.5 339 l 9 6 -9 6" stroke="#d7b3ff" stroke-width="2" fill="none"/>
+<rect x="872.5" y="260" width="225" height="170" rx="20" fill="#673e68" stroke="#8c71b6"/>
+<text x="985.0" y="324" text-anchor="middle" fill="#f4eaff" font-family="system-ui" font-weight="700" font-size="17">Output projection</text>
+<text x="985.0" y="361" text-anchor="middle" fill="#c7b9dc" font-family="system-ui" font-size="13">next-token logits</text>
+<text x="565.0" y="552" text-anchor="middle" fill="#c9b9e6" font-family="system-ui" font-size="20">Architecture blueprint, not an implemented network</text></svg>
+</div>
+  <div class="detail-grid">
+    <section class="panel"><h3>Neuron inspector</h3>
+      <p class="selection muted">Click a visible node to highlight its connections. Scroll to zoom; drag to pan.</p>
+      <p class="micro muted">Structural information only. Live weights, activations and gradients require checkpoint/snapshot data.</p>
+    </section>
+    <section class="panel"><h3>Model metadata</h3><div class="metric-list"><div class="metric"><span>Architecture</span><strong>gru</strong></div>
+<div class="metric"><span>Context</span><strong>Undecided</strong></div>
+<div class="metric"><span>Vocabulary</span><strong>Undecided</strong></div>
+<div class="metric"><span>Embedding width</span><strong>Undecided</strong></div>
+<div class="metric"><span>Parameter count</span><strong>Not specified</strong></div>
+</div></section>
+    <section class="panel"><h3>Parameter breakdown</h3><p class="muted">Not determined. No checkpoint or implemented parameter tensors yet.</p></section>
+    <section class="panel"><h3>Training history</h3><p class="muted">No training-loss history recorded for this version.</p></section>
+    <section class="panel wide"><h3>Generation history</h3><p class="muted">No text generated yet. This version is a proposal, not a trained model.</p></section>
+    <section class="panel wide"><h3>Research notes</h3><p class="muted">Concept only. Dimensions and parameter count have not been decided.</p></section>
+  </div>
+</article></template>
+<template id="template-syntheris-0.4"><article class="model-profile" data-model-id="syntheris-0.4">
+  <div class="profile-heading">
+    <div><div class="eyebrow">ARCHITECTURE VIEW</div>
+      <h2>Syntheris-0.4</h2>
+      <p>Planned decoder-only Transformer with causal attention and feed-forward blocks.</p></div>
+    <span class="status-pill concept">CONCEPT</span>
+  </div>
+  <div class="diagram-wrap"><svg xmlns="http://www.w3.org/2000/svg" class="network-svg" viewBox="0 0 1130 700" role="img" aria-label="Syntheris-0.4 conceptual architecture">
+<rect width="1130" height="700" fill="#100d1b"/>
+<text x="565.0" y="78" fill="#dab5ff" font-family="system-ui,sans-serif" text-anchor="middle" font-size="34" font-weight="800">Syntheris-0.4</text>
+<text x="565.0" y="120" fill="#a9a2bc" font-family="system-ui,sans-serif" text-anchor="middle" font-size="18">Concept only · dimensions not finalized · no trained checkpoint</text>
+<rect x="30.0" y="260" width="190" height="170" rx="20" fill="#4e3f67" stroke="#8c71b6"/>
+<text x="125.0" y="324" text-anchor="middle" fill="#f4eaff" font-family="system-ui" font-weight="700" font-size="17">Token context</text>
+<text x="125.0" y="361" text-anchor="middle" fill="#c7b9dc" font-family="system-ui" font-size="13">causal sequence</text>
+<path d="M 223.0 345 h 21" stroke="#d7b3ff" stroke-width="3" fill="none"/>
+<path d="M 240.0 339 l 9 6 -9 6" stroke="#d7b3ff" stroke-width="2" fill="none"/>
+<rect x="250.0" y="260" width="190" height="170" rx="20" fill="#2b2741" stroke="#8c71b6"/>
+<text x="345.0" y="324" text-anchor="middle" fill="#f4eaff" font-family="system-ui" font-weight="700" font-size="17">Token + position</text>
+<text x="345.0" y="361" text-anchor="middle" fill="#c7b9dc" font-family="system-ui" font-size="13">vector representations</text>
+<path d="M 443.0 345 h 21" stroke="#d7b3ff" stroke-width="3" fill="none"/>
+<path d="M 460.0 339 l 9 6 -9 6" stroke="#d7b3ff" stroke-width="2" fill="none"/>
+<rect x="470.0" y="260" width="190" height="170" rx="20" fill="#2b2741" stroke="#8c71b6"/>
+<text x="565.0" y="324" text-anchor="middle" fill="#f4eaff" font-family="system-ui" font-weight="700" font-size="17">Causal attention</text>
+<text x="565.0" y="361" text-anchor="middle" fill="#c7b9dc" font-family="system-ui" font-size="13">look backward</text>
+<path d="M 663.0 345 h 21" stroke="#d7b3ff" stroke-width="3" fill="none"/>
+<path d="M 680.0 339 l 9 6 -9 6" stroke="#d7b3ff" stroke-width="2" fill="none"/>
+<rect x="690.0" y="260" width="190" height="170" rx="20" fill="#2b2741" stroke="#8c71b6"/>
+<text x="785.0" y="324" text-anchor="middle" fill="#f4eaff" font-family="system-ui" font-weight="700" font-size="17">Feed-forward + residual</text>
+<text x="785.0" y="361" text-anchor="middle" fill="#c7b9dc" font-family="system-ui" font-size="13">feature transformation</text>
+<path d="M 883.0 345 h 21" stroke="#d7b3ff" stroke-width="3" fill="none"/>
+<path d="M 900.0 339 l 9 6 -9 6" stroke="#d7b3ff" stroke-width="2" fill="none"/>
+<rect x="910.0" y="260" width="190" height="170" rx="20" fill="#673e68" stroke="#8c71b6"/>
+<text x="1005.0" y="324" text-anchor="middle" fill="#f4eaff" font-family="system-ui" font-weight="700" font-size="17">Output logits</text>
+<text x="1005.0" y="361" text-anchor="middle" fill="#c7b9dc" font-family="system-ui" font-size="13">next-token prediction</text>
+<text x="565.0" y="552" text-anchor="middle" fill="#c9b9e6" font-family="system-ui" font-size="20">Architecture blueprint, not an implemented network</text></svg>
+</div>
+  <div class="detail-grid">
+    <section class="panel"><h3>Neuron inspector</h3>
+      <p class="selection muted">Click a visible node to highlight its connections. Scroll to zoom; drag to pan.</p>
+      <p class="micro muted">Structural information only. Live weights, activations and gradients require checkpoint/snapshot data.</p>
+    </section>
+    <section class="panel"><h3>Model metadata</h3><div class="metric-list"><div class="metric"><span>Architecture</span><strong>transformer</strong></div>
+<div class="metric"><span>Context</span><strong>Undecided</strong></div>
+<div class="metric"><span>Vocabulary</span><strong>Undecided</strong></div>
+<div class="metric"><span>Embedding width</span><strong>Undecided</strong></div>
+<div class="metric"><span>Parameter count</span><strong>Not specified</strong></div>
+</div></section>
+    <section class="panel"><h3>Parameter breakdown</h3><p class="muted">Not determined. No checkpoint or implemented parameter tensors yet.</p></section>
+    <section class="panel"><h3>Training history</h3><p class="muted">No training-loss history recorded for this version.</p></section>
+    <section class="panel wide"><h3>Generation history</h3><p class="muted">No text generated yet. This version is a proposal, not a trained model.</p></section>
+    <section class="panel wide"><h3>Research notes</h3><p class="muted">Concept only. Attention-head count, model width and parameter count are not specified.</p></section>
+  </div>
+</article></template>
+
+  </div>
+  <script>
+  (() => {
+    'use strict';
+    const defaultVersion = 'syntheris-0.1';
+    const timeline = document.getElementById('timeline');
+    const primary = document.getElementById('primary-pane');
+    const secondary = document.getElementById('secondary-pane');
+    const views = document.getElementById('views');
+    const compareCheckbox = document.getElementById('compare-toggle');
+    const compareSelect = document.getElementById('compare-select');
+    const edgeCheckbox = document.getElementById('edges-toggle');
+    let currentVersion = defaultVersion;
+
+    function initializeDiagram(pane) {
+      const svg = pane.querySelector('.network-svg');
+      if (!svg) return;
+      svg.dataset.originalView = svg.getAttribute('viewBox');
+      svg.dataset.activeNode = '';
+      svg.querySelectorAll('.edge').forEach(edge => edge.style.display = edgeCheckbox.checked ? '' : 'none');
+      svg.addEventListener('wheel', event => {
+        event.preventDefault();
+        const r = svg.getBoundingClientRect();
+        const v = svg.getAttribute('viewBox').trim().split(/\s+/).map(Number);
+        const fx = (event.clientX-r.left)/r.width;
+        const fy = (event.clientY-r.top)/r.height;
+        const factor = event.deltaY > 0 ? 1.12 : 0.89;
+        const nextW = Math.min(v[2]*factor, v[2]*12);
+        const nextH = Math.min(v[3]*factor, v[3]*12);
+        svg.setAttribute('viewBox', [v[0]+fx*(v[2]-nextW),v[1]+fy*(v[3]-nextH),nextW,nextH].join(' '));
+      }, { passive: false });
+      let drag = null;
+      svg.addEventListener('pointerdown', event => {
+        if (event.target.closest('.node')) return;
+        drag = { x: event.clientX, y: event.clientY };
+        svg.setPointerCapture(event.pointerId);
+      });
+      svg.addEventListener('pointermove', event => {
+        if (!drag) return;
+        const r = svg.getBoundingClientRect();
+        const v = svg.getAttribute('viewBox').trim().split(/\s+/).map(Number);
+        v[0] -= (event.clientX-drag.x)*v[2]/r.width;
+        v[1] -= (event.clientY-drag.y)*v[3]/r.height;
+        svg.setAttribute('viewBox', v.join(' '));
+        drag = { x:event.clientX, y:event.clientY };
+      });
+      for (const eventName of ['pointerup','pointercancel','lostpointercapture']) {
+        svg.addEventListener(eventName, () => drag = null);
+      }
+      svg.querySelectorAll('.node').forEach(node => {
+        node.addEventListener('click', event => {
+          event.stopPropagation();
+          const id = node.dataset.nodeId;
+          const active = svg.dataset.activeNode === id ? '' : id;
+          svg.dataset.activeNode = active;
+          svg.querySelectorAll('.node').forEach(n => n.classList.toggle('selected', n.dataset.nodeId === active));
+          svg.querySelectorAll('.edge').forEach(e => {
+            const touching = e.dataset.source === active || e.dataset.target === active;
+            e.classList.toggle('active', Boolean(active && touching));
+            e.classList.toggle('muted', Boolean(active && !touching));
+          });
+          const message = pane.querySelector('.selection');
+          if (message) message.textContent = active ? node.dataset.detail : 'Click a visible node to highlight its connections. Scroll to zoom; drag to pan.';
+        });
+      });
+    }
+    function renderIn(pane, version) {
+      const template = document.getElementById('template-' + version);
+      if (!template) throw new Error('Unknown model version: ' + version);
+      pane.replaceChildren(template.content.cloneNode(true));
+      initializeDiagram(pane);
+    }
+    function render() {
+      renderIn(primary, currentVersion);
+      const comparing = compareCheckbox.checked;
+      views.classList.toggle('is-comparing', comparing);
+      secondary.hidden = !comparing;
+      compareSelect.disabled = !comparing;
+      if (comparing) renderIn(secondary, compareSelect.value);
+      timeline.querySelectorAll('.timeline-step').forEach(b => {
+        b.setAttribute('aria-pressed', String(b.dataset.version === currentVersion));
+      });
+    }
+    function selectedDiagrams() {
+      return Array.from(views.querySelectorAll('.pane:not([hidden]) .network-svg'));
+    }
+    timeline.addEventListener('click', event => {
+      const b = event.target.closest('.timeline-step');
+      if (b) { currentVersion = b.dataset.version; render(); }
+    });
+    compareCheckbox.addEventListener('change', () => render());
+    compareSelect.addEventListener('change', () => render());
+    edgeCheckbox.addEventListener('change', () => {
+      selectedDiagrams().forEach(svg => svg.querySelectorAll('.edge').forEach(edge => edge.style.display = edgeCheckbox.checked ? '' : 'none'));
+    });
+    document.getElementById('reset-view').addEventListener('click', () => {
+      selectedDiagrams().forEach(svg => {
+        svg.setAttribute('viewBox', svg.dataset.originalView);
+        svg.dataset.activeNode = '';
+        svg.querySelectorAll('.node').forEach(n => n.classList.remove('selected'));
+        svg.querySelectorAll('.edge').forEach(e => e.classList.remove('active','muted'));
+      });
+      views.querySelectorAll('.selection').forEach(s => s.textContent = 'Click a visible node to highlight its connections. Scroll to zoom; drag to pan.');
+    });
+    document.getElementById('save-svg').addEventListener('click', () => {
+      const svg = primary.querySelector('.network-svg');
+      if (!svg) return;
+      const clone = svg.cloneNode(true);
+      clone.setAttribute('xmlns','http://www.w3.org/2000/svg');
+      const data = new XMLSerializer().serializeToString(clone);
+      const blob = new Blob([data], {type:'image/svg+xml;charset=utf-8'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = currentVersion + '.svg';
+      document.body.appendChild(a);
+      a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 0);
+    });
+    compareSelect.value = Array.from(compareSelect.options).some(x => x.value === 'syntheris-0.2') ? 'syntheris-0.2' : compareSelect.options[0]?.value;
+    render();
+  })();
+  </script>
+</body>
+</html>

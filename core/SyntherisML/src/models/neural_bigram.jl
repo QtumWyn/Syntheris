@@ -183,6 +183,80 @@ function model_gradients(
     return (embedding_grads, weight_grads, bias_grads)
 end
 
+function analytical_logit_gradients(
+    logits::AbstractVector{<:AbstractFloat},
+    target_id::Integer
+)::AbstractVector{<:AbstractFloat}
+    probabilities = softmax(logits)
+    target_index = target_id + 1
+    probabilities[target_index] -= 1
+    return probabilities
+end
+
+function analytical_bias_gradients(
+    embeddings::AbstractMatrix{<:AbstractFloat},
+    weights::AbstractMatrix{<:AbstractFloat},
+    bias::AbstractVector{<:AbstractFloat},
+    token_id::Integer,
+    target_id::Integer
+)::AbstractVector{<:AbstractFloat}
+    logits = forward_logits(embeddings, weights, bias, token_id)
+    return analytical_logit_gradients(logits, target_id)
+end
+
+function analytical_weight_gradients(
+    embeddings::AbstractMatrix{<:AbstractFloat},
+    weights::AbstractMatrix{<:AbstractFloat},
+    bias::AbstractVector{<:AbstractFloat},
+    token_id::Integer,
+    target_id::Integer
+)::AbstractMatrix{<:AbstractFloat}
+    logits = forward_logits(embeddings, weights, bias, token_id)
+    gradients = analytical_logit_gradients(logits, target_id)
+    target_embeddings = get_embedding(embeddings, token_id)
+
+    return gradients * target_embeddings'
+end
+
+function analytical_embedding_gradients(
+    embeddings::AbstractMatrix{<:AbstractFloat},
+    weights::AbstractMatrix{<:AbstractFloat},
+    bias::AbstractVector{<:AbstractFloat},
+    token_id::Integer,
+    target_id::Integer
+)::AbstractMatrix{<:AbstractFloat}
+    gradient_matrix = zeros(eltype(embeddings), size(embeddings))
+    logits_gradients = analytical_logit_gradients(
+        forward_logits(embeddings, weights, bias, token_id),
+        target_id
+    )
+    selected_embedding_gradient = weights' * logits_gradients
+    gradient_matrix[token_id + 1, :] .= selected_embedding_gradient
+    return gradient_matrix
+end
+
+function analytical_model_gradients(
+    embeddings::AbstractMatrix{<:AbstractFloat},
+    weights::AbstractMatrix{<:AbstractFloat},
+    bias::AbstractVector{<:AbstractFloat},
+    token_id::Integer,
+    target_id::Integer
+)::Tuple{
+    AbstractMatrix{<:AbstractFloat},
+    AbstractMatrix{<:AbstractFloat},
+    AbstractVector{<:AbstractFloat}
+}
+    logits = forward_logits(embeddings, weights, bias, token_id)
+    bias_grads =  analytical_logit_gradients(logits, target_id)
+
+    selected_embedding = get_embedding(embeddings, token_id)
+    weight_grads = bias_grads * selected_embedding'
+
+    embedding_grads = zeros(eltype(embeddings), size(embeddings))
+    embedding_grads[token_id + 1, :] .= weights' * bias_grads
+    return (embedding_grads, weight_grads, bias_grads)
+end
+
 function sgd_model_step(
     embeddings::AbstractMatrix{<:AbstractFloat},
     weights::AbstractMatrix{<:AbstractFloat},
@@ -201,4 +275,119 @@ function sgd_model_step(
     updated_bias = bias .- learning_rate .* bias_grads
 
     return (updated_embeddings, updated_weights, updated_bias)
+end
+
+function sparse_analytical_gradients(
+    embeddings::AbstractMatrix{<:AbstractFloat},
+    weights::AbstractMatrix{<:AbstractFloat},
+    bias::AbstractVector{<:AbstractFloat},
+    token_id::Integer,
+    target_id::Integer
+)::NamedTuple
+    logits = forward_logits(embeddings, weights, bias, token_id)
+    logit_grads = analytical_logit_gradients(logits, target_id)
+    selected_embedding = get_embedding(embeddings, token_id)
+    weight_grads = logit_grads * selected_embedding'
+    embedding_grad = weights' * logit_grads
+    row_index = token_id + 1
+    return (;
+        row_index,
+        embedding_grad,
+        weight_grads,
+        bias_grads = logit_grads
+    )
+end
+
+function sparse_sgd_model_step(
+    embeddings::AbstractMatrix{<:AbstractFloat},
+    weights::AbstractMatrix{<:AbstractFloat},
+    bias::AbstractVector{<:AbstractFloat},
+    gradients::NamedTuple,
+    learning_rate::Real
+)::Tuple{
+    AbstractMatrix{<:AbstractFloat},
+    AbstractMatrix{<:AbstractFloat},
+    AbstractVector{<:AbstractFloat}
+}
+    updated_embeddings = copy(embeddings)
+    updated_embeddings[gradients.row_index, :] .-= learning_rate .* gradients.embedding_grad
+    updated_weights = weights .- learning_rate .* gradients.weight_grads
+    updated_bias = bias .- learning_rate .* gradients.bias_grads
+    return (updated_embeddings, updated_weights, updated_bias)
+end
+
+function sparse_sgd_model_step!(
+    embeddings::AbstractMatrix{<:AbstractFloat},
+    weights::AbstractMatrix{<:AbstractFloat},
+    bias::AbstractVector{<:AbstractFloat},
+    gradients::NamedTuple,
+    learning_rate::Real
+)::Nothing
+    @views embeddings[gradients.row_index, :] .-= learning_rate .* gradients.embedding_grad
+    weights .-= learning_rate .* gradients.weight_grads
+    bias .-= learning_rate .* gradients.bias_grads
+    return nothing
+end
+
+
+function batch_analytical_gradients(
+    embeddings::AbstractMatrix{<:AbstractFloat},
+    weights::AbstractMatrix{<:AbstractFloat},
+    bias::AbstractVector{<:AbstractFloat},
+    input_tokens::AbstractVector{<:Integer},
+    target_tokens::AbstractVector{<:Integer}
+)::NamedTuple
+
+    isempty(input_tokens) &&
+    throw(ArgumentError("Batch cannot be empty"))
+
+    length(input_tokens) == length(target_tokens) ||
+    throw(ArgumentError("Input and target lengths must match"))
+
+    batch_size = length(input_tokens)
+    embedding_grads = Dict{Int, Vector{Float32}}()
+    weight_grads = zeros(Float32, size(weights))
+    bias_grads = zeros(Float32, size(bias))
+
+    for (input_id, target_id) in zip(input_tokens, target_tokens)
+        gradients = sparse_analytical_gradients(
+            embeddings,
+            weights,
+            bias,
+            input_id,
+            target_id
+        )
+        row_gradient = get!(embedding_grads, gradients.row_index) do
+                zeros(Float32, size(embeddings, 2))
+        end
+
+        row_gradient .+= gradients.embedding_grad
+        weight_grads .+= gradients.weight_grads
+        bias_grads .+= gradients.bias_grads
+    end
+
+    for gradient in values(embedding_grads)
+        gradient ./= batch_size
+    end
+
+    weight_grads ./= batch_size
+    bias_grads ./= batch_size
+
+    return (; embedding_grads, weight_grads, bias_grads)
+end
+
+function batch_sgd_model_step!(
+    embeddings::AbstractMatrix{<:AbstractFloat},
+    weights::AbstractMatrix{<:AbstractFloat},
+    bias::AbstractVector{<:AbstractFloat},
+    gradients::NamedTuple,
+    learning_rate::Real
+)::Nothing
+    for (row_index, row_gradient) in gradients.embedding_grads
+        @views embeddings[row_index, :] .-= learning_rate .* row_gradient
+    end
+
+    weights .-= learning_rate .* gradients.weight_grads
+    bias .-= learning_rate .* gradients.bias_grads
+    return nothing
 end

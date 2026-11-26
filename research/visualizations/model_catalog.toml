@@ -1,0 +1,83 @@
+# Syntheris Neural Observatory model catalog
+# Recorded releases are historical data; previews are architecture proposals.
+# The exporter can replace a model entry with dimensions read from actual arrays.
+
+[[models]]
+id = "syntheris-0.0"
+version = "0.0"
+name = "Syntheris-0.0"
+status = "archived"
+architecture = "statistical_bigram"
+description = "Original empirical character-bigram baseline. No gradient-trained neural parameters."
+context_size = 1
+vocab_size = 45
+corpus = "Galactic evolution literature-review abstract"
+corpus_path = "research/experiments/first_bigram.jl"
+parameter_count = 0
+sample_type = "first recorded statistical generation"
+sample = '''Whinje
+torm el-f thest nifof stheve.
+ond
+thes f tifitheve Eve a trest g be l paroe. o gaieconde sel. conaram?
+ct, okeve obed iese pr att f gexples ts ing ccucow an mofont geracthed
+gers owirion, er tho'''
+notes = "The original bigram sample is historical and its random seed was not recorded."
+
+[[models]]
+id = "syntheris-0.1"
+version = "0.1"
+name = "Syntheris-0.1"
+status = "trained"
+architecture = "neural_bigram"
+description = "Neural character bigram with embedding lookup, learned output projection and SGD."
+context_size = 1
+vocab_size = 45
+embedding_dim = 16
+parameter_count = 1485
+corpus = "Galactic evolution literature-review abstract"
+corpus_path = "research/experiments/first_bigram.jl"
+training_examples = 1087
+epochs = 5
+learning_rate = 0.01
+optimizer = "Online SGD"
+initialization_seed = 42
+sampling_seed = 43
+initial_corpus_loss = 9.629697307491917
+final_corpus_loss = 2.7264271493120376
+online_epoch_losses = [6.2395745426992155, 3.8763946523991, 3.286030054750416, 3.0155338326395382, 2.856427576307211]
+sample_type = "first trained neural generation"
+sample = '''WE cther thif e, terervuqhogaWhy a, ienbot)E tans, m olgjr E bhe laun uthecor iy upy fir.rThwmThecΛ
+-ul rcor hesiMs erup)benxipereCns.tens iroD, anpucteo putowDs theron at onde?y o
+the .m Tgng aldineom'''
+notes = "Losses are on the training corpus, not a held-out validation set. Epoch means are online pre-update losses."
+
+[[models]]
+id = "syntheris-0.2"
+version = "0.2"
+name = "Syntheris-0.2"
+status = "planned"
+architecture = "mlp_ngram"
+description = "Proposed eight-token-context MLP, with concatenated embeddings and one nonlinear hidden layer."
+context_size = 8
+vocab_size = 45
+embedding_dim = 16
+hidden_layers = [128]
+notes = "Illustrative design using the existing 45-character vocabulary. Not implemented or trained."
+
+[[models]]
+id = "syntheris-0.3"
+version = "0.3"
+name = "Syntheris-0.3"
+status = "concept"
+architecture = "gru"
+description = "Optional recurrent-network learning milestone with a hidden state over time."
+notes = "Concept only. Dimensions and parameter count have not been decided."
+
+[[models]]
+id = "syntheris-0.4"
+version = "0.4"
+name = "Syntheris-0.4"
+status = "concept"
+architecture = "transformer"
+description = "Planned decoder-only Transformer with causal attention and feed-forward blocks."
+notes = "Concept only. Attention-head count, model width and parameter count are not specified."

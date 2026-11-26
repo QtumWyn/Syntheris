@@ -1,39 +1,116 @@
+
+# ==========================================
 # Python
+# ==========================================
 __pycache__/
 *.py[cod]
 .venv/
+venv/
 .pytest_cache/
 .ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
 
-# Rust / D
+# ==========================================
+# Julia
+# ==========================================
+.julia/
+*.jl.cov
+*.jl.*.cov
+*.jl.mem
+*.jl.*.mem
+
+# Keep Project.toml and intentionally
+# version-controlled Manifest.toml files.
+
+# ==========================================
+# Rust
+# ==========================================
 target/
-.dub/
-dub.selections.json
+*.rs.bk
 
-# Java
+# Keep Cargo.lock for reproducible builds.
+
+# ==========================================
+# D / DUB
+# ==========================================
+.dub/
+
+# Keep dub.selections.json as the dependency lock file.
+
+# ==========================================
+# Java / Gradle
+# ==========================================
 .gradle/
 **/build/
 *.class
 
+# ==========================================
 # Svelte / Node
+# ==========================================
 node_modules/
 .svelte-kit/
 dist/
+coverage/
+.npm/
+.pnpm-store/
 
-# Local configuration
+# ==========================================
+# Local configuration / secrets
+# ==========================================
 .env
 .env.*
 !.env.example
 
-# Data and model weights
-/datasets/**
-!/datasets/.gitkeep
+# ==========================================
+# Datasets
+# ==========================================
+
+# Ignore downloaded and bulky raw corpora.
+/datasets/raw/**
+
+# Preserve directory placeholders.
+/datasets/raw/.gitkeep
+
+# Preserve the original research corpus.
+!/datasets/raw/physics/
+!/datasets/raw/physics/galactic_evolution.txt
+
+# Ignore generated processed datasets.
+/datasets/processed/**
+!/datasets/processed/.gitkeep
+
+# Keep datasets/manifests/ and split metadata
+# under version control.
+
+# ==========================================
+# Model checkpoints / weights
+# ==========================================
 /checkpoints/**
 !/checkpoints/.gitkeep
+
 *.safetensors
 *.pt
 *.pth
+*.ckpt
+*.onnx
+*.gguf
 
+# ==========================================
+# Temporary files
+# ==========================================
+*.tmp
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ==========================================
 # Editors
+# ==========================================
 .idea/
 .vscode/
+.fleet/
