@@ -20,7 +20,7 @@ Syntheris is an artificial intelligence engineering and research project.
 
 ## Project Modules
 
-- `core/ml` - Neural-network implementation
+- `core/SyntherisML` - Julia neural-network architectures, training, and numerical optimization
 - `native/tokenizer` - Rust tokenizer
 - `native/inference` - Rust inference engine
 - `native/data-tools` - D data utilities
