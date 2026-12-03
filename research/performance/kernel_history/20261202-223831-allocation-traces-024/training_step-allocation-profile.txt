@@ -1,0 +1,3 @@
+Operation: training_step
+Repetitions: 10
+Julia version: 1.13.4

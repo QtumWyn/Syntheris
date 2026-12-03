@@ -90,7 +90,25 @@
     @media(max-width:900px) { #views.is-comparing { grid-template-columns:1fr; } .detail-grid { grid-template-columns:1fr; } .panel.wide { grid-column:1; } }
     @media(max-width:650px) { .container { padding:12px; } .header { padding:14px; } .identity h1 { font-size:18px; } .metric-list { grid-template-columns:1fr 1fr; } .network-svg { height:430px; min-height:330px; } }
     @media(prefers-reduced-motion:reduce) { * { transition:none!important; } }
-  </style>
+
+
+
+  __NEURAL_WEB_STYLES__
+  
+/* Map-style workspace: the canvas is the viewport, not a card. */
+html,body{height:100%;overflow:hidden} .container{padding:0;max-width:none;height:100dvh} 
+.header{position:fixed;z-index:20;top:12px;left:12px;right:12px;padding:10px 14px;background:#171320ed;border:1px solid #574274;border-radius:14px;box-shadow:0 8px 30px #0005;backdrop-filter:blur(12px)}
+.workspace-nav{position:fixed;top:90px;left:12px;right:12px;z-index:19;background:#171320e8;border:1px solid #574274;border-radius:12px;padding:10px;backdrop-filter:blur(12px)}
+.workspace-nav .timeline{margin:0;gap:6px;padding-bottom:4px}.workspace-nav .timeline-step{min-height:64px;flex:1 0 130px;padding:7px 10px;gap:2px}.workspace-nav .timeline-step strong{font-size:12px}.workspace-nav .timeline-arch{display:none}.workspace-nav .comparison-tools{margin:6px 0 0}.workspace-nav .help-note{display:none}
+#views{position:fixed;inset:0;gap:0;grid-template-columns:minmax(0,1fr)}#views.is-comparing{grid-template-columns:repeat(2,minmax(0,1fr))}.pane{position:relative;overflow:hidden;min-height:0}.pane[hidden]{display:none}.is-comparing .pane+.pane{border-left:1px solid #795aa0}
+.model-profile{position:absolute;inset:0}.model-profile>.web-panel{position:absolute;inset:0;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}.web-panel .web-stage,#views.is-comparing .web-stage{position:absolute;inset:0;height:100%;border:0;border-radius:0}.web-panel .web-heading,.web-panel .web-legend,.web-panel .web-note{display:none}
+.web-controls{position:absolute;z-index:5;left:14px;bottom:74px;right:14px;max-width:max-content;background:#171320ed;border:1px solid #574274;border-radius:12px;padding:10px;box-shadow:0 6px 25px #0006;backdrop-filter:blur(12px);margin:0}.web-footer{position:absolute;z-index:4;bottom:12px;left:14px;right:14px;margin:0;padding:8px 10px;background:#171320df;border:1px solid #574274;border-radius:10px;pointer-events:none}.web-mode{font-size:11px}.web-hud{top:var(--map-top,200px);left:14px}.web-tip{top:calc(var(--map-top,200px) + 38px);right:14px}.web-hint{display:none}
+.profile-heading{position:absolute;z-index:4;top:var(--map-top,200px);left:14px;max-width:calc(100% - 28px);padding:8px 12px;background:#171320dc;border:1px solid #574274;border-radius:10px;pointer-events:none}.parameter-web~.profile-heading{display:none}.profile-heading h2{font-size:16px;margin:0}.profile-heading p,.profile-heading .eyebrow{display:none}.model-profile:has(.parameter-web)>.profile-heading{top:auto;bottom:155px}.model-profile>.diagram-wrap{position:absolute;inset:0;border:0;border-radius:0;display:grid;align-items:center}.model-profile>.diagram-wrap .network-svg{height:100%;max-height:100%;min-height:0}.model-profile>.web-empty{display:none}
+.research-drawer{position:absolute;z-index:8;top:calc(var(--map-top,200px) + 40px);right:12px;bottom:160px;width:min(440px,calc(100% - 24px));background:#171320f5;border:1px solid #795aa0;border-radius:14px;overflow:auto;padding:12px;box-shadow:0 12px 42px #0008;backdrop-filter:blur(14px)}.research-drawer[hidden]{display:none}.research-drawer .detail-grid{grid-template-columns:1fr;margin-top:10px}.research-drawer .panel.wide{grid-column:1}.research-drawer .architecture-details .network-svg{height:310px;min-height:0}.drawer-title{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:0;background:#171320;z-index:2;padding:5px 0}.drawer-toggle{position:absolute;z-index:7;top:var(--map-top,200px);right:12px}.footer{display:none}
+body.clean-map .header,body.clean-map .workspace-nav,body.clean-map .drawer-toggle,body.clean-map .research-drawer,body.clean-map .web-controls,body.clean-map .web-footer,body.clean-map .profile-heading,body.clean-map .web-hud,body.clean-map .web-tip{display:none!important}.map-restore{position:fixed;z-index:30;top:12px;right:12px;display:none}body.clean-map .map-restore{display:block}
+@media(max-width:900px){#views.is-comparing{grid-template-columns:1fr;grid-template-rows:repeat(2,minmax(0,1fr))}.is-comparing .pane+.pane{border-left:0;border-top:1px solid #795aa0}.is-comparing .pane:nth-child(2){--map-top:8px}.header .subtitle{display:none}.header .actions{gap:5px}.header .actions button,.header .actions a{font-size:11px;padding:6px}.web-controls{bottom:68px;padding:6px;gap:5px}.web-controls select{min-width:110px;max-width:145px}.web-controls input[type=range]{width:80px}.web-controls button{font-size:11px;padding:6px}.web-controls label{font-size:10px}.web-footer{font-size:10px}.research-drawer{bottom:12px}.model-profile:has(.parameter-web)>.profile-heading{display:none}}
+
+</style>
 </head>
 <body>
   <header class="header">
@@ -99,28 +117,32 @@
       <div class="subtitle">Architecture evolution · recorded runs · future blueprints</div>
     </div></div>
     <div class="actions">
-      <label><input type="checkbox" id="edges-toggle" checked> Connections</label>
+      <a class="action" style="text-decoration:none" href="../../performance/dashboard/index.html">Performance Observatory</a>
+      <label><input type="checkbox" id="edges-toggle" checked> SVG connections</label>
+      <button class="action" type="button" id="clean-map">Hide overlays</button>
       <button class="action" type="button" id="reset-view">Reset view</button>
       <button class="action" type="button" id="save-svg">Save SVG</button>
     </div>
   </header>
-  <main class="container">
+  <button class="action map-restore" id="map-restore" type="button">Show overlays</button>
+  <main class="container"><div class="workspace-nav">
     <div class="section-label">MODEL EVOLUTION TIMELINE</div>
     <nav class="timeline" id="timeline" aria-label="Model versions">
       __TIMELINE__
     </nav>
-    <p class="help-note">Versions marked <strong>planned</strong> or <strong>concept</strong> are architectural previews, not trained models. Sizes and results for the trained 0.1 release come from the model catalog; future runs can update that catalog from actual parameter arrays.</p>
+    <p class="help-note">Versions marked <strong>planned</strong> or <strong>concept</strong> are architectural previews, not trained models. Sizes and recorded results for trained 0.1 and 0.2 runs come from the model catalog; future runs can update that catalog from actual parameter arrays.</p>
     <div class="comparison-tools">
       <label><input type="checkbox" id="compare-toggle"> Compare two versions</label>
       <select id="compare-select" aria-label="Version to compare" disabled>
         __COMPARE_OPTIONS__
       </select>
     </div>
+    </div>
     <div id="views">
       <div class="pane" id="primary-pane"></div>
       <div class="pane" id="secondary-pane" hidden></div>
     </div>
-    <div class="footer">Standalone offline explorer · Click nodes to inspect structural connections · No live model tensors are loaded</div>
+    <div class="footer">Standalone offline explorer · Every trainable parameter rendered as a connection · Flow animation is illustrative</div>
   </main>
   <div id="model-templates" hidden>
     __MODEL_TEMPLATES__
@@ -194,7 +216,20 @@
       const template = document.getElementById('template-' + version);
       if (!template) throw new Error('Unknown model version: ' + version);
       pane.replaceChildren(template.content.cloneNode(true));
+      const profile = pane.querySelector('.model-profile');
+      const drawer = document.createElement('aside');
+      drawer.className = 'research-drawer'; drawer.hidden = true;
+      const title = document.createElement('div'); title.className = 'drawer-title';
+      const heading = document.createElement('strong'); heading.textContent = 'Research details';
+      const close = document.createElement('button'); close.className = 'action'; close.textContent = 'Close'; close.type = 'button';
+      title.append(heading, close); drawer.append(title);
+      for (const el of profile.querySelectorAll(':scope > .architecture-details, :scope > .detail-grid')) drawer.append(el);
+      const toggle = document.createElement('button'); toggle.className = 'action drawer-toggle'; toggle.type = 'button'; toggle.textContent = 'Research details'; toggle.setAttribute('aria-expanded','false');
+      const setDrawer = open => { drawer.hidden = !open; toggle.setAttribute('aria-expanded',String(open)); };
+      toggle.addEventListener('click',()=>setDrawer(drawer.hidden)); close.addEventListener('click',()=>setDrawer(false));
+      profile.append(toggle,drawer);
       initializeDiagram(pane);
+      if (window.SyntherisNeuralWeb) window.SyntherisNeuralWeb.init(pane);
     }
     function render() {
       renderIn(primary, currentVersion);
@@ -220,6 +255,7 @@
       selectedDiagrams().forEach(svg => svg.querySelectorAll('.edge').forEach(edge => edge.style.display = edgeCheckbox.checked ? '' : 'none'));
     });
     document.getElementById('reset-view').addEventListener('click', () => {
+      views.querySelectorAll('.web-fit').forEach(b=>b.click());
       selectedDiagrams().forEach(svg => {
         svg.setAttribute('viewBox', svg.dataset.originalView);
         svg.dataset.activeNode = '';
@@ -243,9 +279,20 @@
       a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 0);
     });
-    compareSelect.value = Array.from(compareSelect.options).some(x => x.value === 'syntheris-0.2') ? 'syntheris-0.2' : compareSelect.options[0]?.value;
+    const nav = document.querySelector('.workspace-nav'), header = document.querySelector('.header');
+    function layoutOverlays(){nav.style.top = (header.getBoundingClientRect().bottom+8)+'px'; document.documentElement.style.setProperty('--map-top',(nav.getBoundingClientRect().bottom+10)+'px');}
+    const overlayObserver = new ResizeObserver(layoutOverlays); overlayObserver.observe(header); overlayObserver.observe(nav); layoutOverlays();
+    const setClean = clean => {document.body.classList.toggle('clean-map',clean); if(!clean)layoutOverlays();};
+    document.getElementById('clean-map').addEventListener('click',()=>setClean(true));
+    document.getElementById('map-restore').addEventListener('click',()=>setClean(false));
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'){setClean(false);document.querySelectorAll('.research-drawer').forEach(d=>d.hidden=true);document.querySelectorAll('.drawer-toggle').forEach(b=>b.setAttribute('aria-expanded','false'));}});
+    compareSelect.value = Array.from(compareSelect.options).some(x => x.value === 'syntheris-0.2-essay') ? 'syntheris-0.2-essay' : compareSelect.options[0]?.value;
     render();
   })();
   </script>
+
+<script>
+__NEURAL_WEB_SCRIPT__
+</script>
 </body>
 </html>

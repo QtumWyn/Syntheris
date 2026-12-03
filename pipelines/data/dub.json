@@ -1,0 +1,17 @@
+{
+    "name": "syntheris-data",
+    "description": "Data engineering for Syntheris",
+    "targetType": "library",
+    "configurations": [
+        {
+            "name": "library",
+            "sourcePaths": ["source"],
+            "importPaths": ["source"]
+        },
+        {
+            "name": "unittest",
+            "sourcePaths": ["source", "tests"],
+            "importPaths": ["source", "tests"]
+        }
+    ]
+}

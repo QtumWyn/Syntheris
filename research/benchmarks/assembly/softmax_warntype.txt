@@ -1,0 +1,327 @@
+MethodInstance for SyntherisML.fused_softmax_cross_entropy!(::Matrix{Float32}, ::Matrix{Float32}, ::Vector{Int32})
+  from fused_softmax_cross_entropy!(gradient_buffer::AbstractMatrix{T}, logits::AbstractMatrix{T}, targets::AbstractVector{I}) where {T<:AbstractFloat, I<:Integer} @ SyntherisML ~/Syntheris/core/SyntherisML/src/kernels/softmax.jl:1
+Static Parameters
+  T = Float32
+  I = Int32
+Arguments
+  #self#::Core.Const(SyntherisML.fused_softmax_cross_entropy!)
+  gradient_buffer::Matrix{Float32}
+  logits::Matrix{Float32}
+  targets::Vector{Int32}
+Locals
+  @_5::UNION{NOTHING, TUPLE{INT64, INT64}}
+  val::Nothing
+  #26::SyntherisML.var"#fused_softmax_cross_entropy!##0#fused_softmax_cross_entropy!##1"{Int64}
+  @_8::Int64
+  total_loss::Float64
+  B::Int64
+  V::Int64
+  @_12::UNION{NOTHING, TUPLE{INT64, INT64}}
+  @_13::UNION{NOTHING, TUPLE{INT64, INT64}}
+  b::Int64
+  inverse_sum::Float32
+  loss::Float32
+  target_row::Int64
+  column_sum::Float32
+  column_max::Float32
+  v@_20::Int64
+  shifted_exp::Float32
+  v@_22::Int64
+  @_23::UNION{NOTHING, TUPLE{INT64, INT64}}
+  r#286::UnitRange{Int64}
+  i#287::Int64
+  n#288::Int64
+  i#289::Int64
+  v@_28::Int64
+  @_29::Float64
+Body::Float64
+1 ──        Core.NewvarNode(:(@_5))
+│           Core.NewvarNode(:(val))
+│           Core.NewvarNode(:(#26))
+│           Core.NewvarNode(:(total_loss))
+│    %5   = SyntherisML.Float64::Core.Const(Float64)
+│    %6   = SyntherisML.size::Core.Const(size)
+│    %7   = (%6)(logits)::Tuple{Int64, Int64}
+│    %8   = Base.indexed_iterate(%7, 1)::Core.PartialStruct(Tuple{Int64, Int64}, Any[Int64, Core.Const(2)])
+│           (V = Core.getfield(%8, 1))
+│           (@_8 = Core.getfield(%8, 2))
+│    %11  = @_8::Core.Const(2)
+│    %12  = Base.indexed_iterate(%7, 2, %11)::Core.PartialStruct(Tuple{Int64, Int64}, Any[Int64, Core.Const(3)])
+│           (B = Core.getfield(%12, 1))
+│    %14  = SyntherisML.:>::Core.Const(>)
+│    %15  = V::Int64
+│    %16  = (%14)(%15, 0)::Bool
+└───        goto #3 if not %16
+2 ──        goto #4
+3 ── %19  = SyntherisML.throw::Core.Const(throw)
+│    %20  = SyntherisML.ArgumentError::Core.Const(ArgumentError)
+│    %21  = (%20)("Vocabulary must be nonempty")::Core.Const(ArgumentError("Vocabulary must be nonempty"))
+└───        (%19)(%21)
+4 ┄─ %23  = SyntherisML.:>::Core.Const(>)
+│    %24  = B::Int64
+│    %25  = (%23)(%24, 0)::Bool
+└───        goto #6 if not %25
+5 ──        goto #7
+6 ── %28  = SyntherisML.throw::Core.Const(throw)
+│    %29  = SyntherisML.ArgumentError::Core.Const(ArgumentError)
+│    %30  = (%29)("Batch must be nonempty")::Core.Const(ArgumentError("Batch must be nonempty"))
+└───        (%28)(%30)
+7 ┄─ %32  = SyntherisML.:(==)::Core.Const(==)
+│    %33  = SyntherisML.size::Core.Const(size)
+│    %34  = (%33)(gradient_buffer)::Tuple{Int64, Int64}
+│    %35  = V::Int64
+│    %36  = B::Int64
+│    %37  = Core.tuple(%35, %36)::Tuple{Int64, Int64}
+│    %38  = (%32)(%34, %37)::Bool
+└───        goto #9 if not %38
+8 ──        goto #10
+9 ── %41  = SyntherisML.throw::Core.Const(throw)
+│    %42  = SyntherisML.DimensionMismatch::Core.Const(DimensionMismatch)
+│    %43  = (%42)("Gradient buffer must match logits")::Core.Const(DimensionMismatch("Gradient buffer must match logits"))
+└───        (%41)(%43)
+10 ┄ %45  = SyntherisML.:(==)::Core.Const(==)
+│    %46  = SyntherisML.length::Core.Const(length)
+│    %47  = (%46)(targets)::Int64
+│    %48  = B::Int64
+│    %49  = (%45)(%47, %48)::Bool
+└───        goto #12 if not %49
+11 ─        goto #13
+12 ─ %52  = SyntherisML.throw::Core.Const(throw)
+│    %53  = SyntherisML.DimensionMismatch::Core.Const(DimensionMismatch)
+│    %54  = (%53)("Target count must match batch size")::Core.Const(DimensionMismatch("Target count must match batch size"))
+└───        (%52)(%54)
+13 ┄ %56  = SyntherisML.all::Core.Const(all)
+│    %57  = SyntherisML.:(var"#fused_softmax_cross_entropy!##0#fused_softmax_cross_entropy!##1")::Core.Const(SyntherisML.var"#fused_softmax_cross_entropy!##0#fused_softmax_cross_entropy!##1")
+│    %58  = V::Int64
+│    %59  = Core._typeof_captured_variable(%58)::Core.Const(Int64)
+│    %60  = Core.apply_type(%57, %59)::Core.Const(SyntherisML.var"#fused_softmax_cross_entropy!##0#fused_softmax_cross_entropy!##1"{Int64})
+│    %61  = V::Int64
+│           (#26 = %new(%60, %61))
+│    %63  = #26::SyntherisML.var"#fused_softmax_cross_entropy!##0#fused_softmax_cross_entropy!##1"{Int64}
+│    %64  = (%56)(%63, targets)::Bool
+└───        goto #15 if not %64
+14 ─        goto #16
+15 ─ %67  = SyntherisML.throw::Core.Const(throw)
+│    %68  = SyntherisML.ArgumentError::Core.Const(ArgumentError)
+│    %69  = (%68)("Invalid target token ID")::Core.Const(ArgumentError("Invalid target token ID"))
+└───        (%67)(%69)
+16 ┄ %71  = SyntherisML.Base::Core.Const(Base)
+│    %72  = Base.getproperty(%71, :mightalias)::Core.Const(Base.mightalias)
+│    %73  = (%72)(gradient_buffer, logits)::Bool
+└───        goto #18 if not %73
+17 ─ %75  = SyntherisML.throw::Core.Const(throw)
+│    %76  = SyntherisML.ArgumentError::Core.Const(ArgumentError)
+│    %77  = (%76)("Gradient buffer must not alias logits")::Core.Const(ArgumentError("Gradient buffer must not alias logits"))
+│           (%75)(%77)
+└───        Core.Const(:(goto %80))
+18 ┄ %80  = SyntherisML.Base::Core.Const(Base)
+│    %81  = Base.getproperty(%80, :require_one_based_indexing)::Core.Const(Base.require_one_based_indexing)
+│           (%81)(gradient_buffer, logits, targets)
+│    %83  = SyntherisML.all::Core.Const(all)
+│    %84  = SyntherisML.isfinite::Core.Const(isfinite)
+│    %85  = (%83)(%84, logits)::Bool
+└───        goto #20 if not %85
+19 ─        goto #21
+20 ─ %88  = SyntherisML.throw::Core.Const(throw)
+│    %89  = SyntherisML.ArgumentError::Core.Const(ArgumentError)
+│    %90  = (%89)("Logits must be finite")::Core.Const(ArgumentError("Logits must be finite"))
+└───        (%88)(%90)
+21 ┄        (total_loss = 0.0)
+│           nothing
+│    %94  = SyntherisML.:(:)::Core.Const(Colon())
+│    %95  = B::Int64
+│    %96  = (%94)(1, %95)::Core.PartialStruct(UnitRange{Int64}, Any[Core.Const(1), Int64])
+│           (@_5 = Base.iterate(%96))
+│    %98  = @_5::UNION{NOTHING, TUPLE{INT64, INT64}}
+│    %99  = (%98 === nothing)::Bool
+│    %100 = Base.not_int(%99)::Bool
+└───        goto #37 if not %100
+22 ┄        Core.NewvarNode(:(@_12))
+│           Core.NewvarNode(:(inverse_sum))
+│           Core.NewvarNode(:(loss))
+│           Core.NewvarNode(:(target_row))
+│           Core.NewvarNode(:(column_sum))
+│    %107 = @_5::Tuple{Int64, Int64}
+│           (b = Core.getfield(%107, 1))
+│    %109 = Core.getfield(%107, 2)::Int64
+│    %110 = b::Int64
+│           (column_max = Base.getindex(logits, 1, %110))
+│    %112 = SyntherisML.:(:)::Core.Const(Colon())
+│    %113 = V::Int64
+│    %114 = (%112)(2, %113)::Core.PartialStruct(UnitRange{Int64}, Any[Core.Const(2), Int64])
+│           (@_13 = Base.iterate(%114))
+│    %116 = @_13::UNION{NOTHING, TUPLE{INT64, INT64}}
+│    %117 = (%116 === nothing)::Bool
+│    %118 = Base.not_int(%117)::Bool
+└───        goto #25 if not %118
+23 ┄ %120 = @_13::Tuple{Int64, Int64}
+│           (v@_20 = Core.getfield(%120, 1))
+│    %122 = Core.getfield(%120, 2)::Int64
+│    %123 = SyntherisML.max::Core.Const(max)
+│    %124 = v@_20::Int64
+│    %125 = b::Int64
+│    %126 = Base.getindex(logits, %124, %125)::Float32
+│    %127 = column_max::Float32
+│           (column_max = (%123)(%126, %127))
+│           (@_13 = Base.iterate(%114, %122))
+│    %130 = @_13::UNION{NOTHING, TUPLE{INT64, INT64}}
+│    %131 = (%130 === nothing)::Bool
+│    %132 = Base.not_int(%131)::Bool
+└───        goto #25 if not %132
+24 ─        goto #23
+25 ┄ %135 = SyntherisML.zero::Core.Const(zero)
+│    %136 = $(Expr(:static_parameter, 1))::Core.Const(Float32)
+│           (column_sum = (%135)(%136))
+│    %138 = SyntherisML.:+::Core.Const(+)
+│    %139 = b::Int64
+│    %140 = Base.getindex(targets, %139)::Int32
+│           (target_row = (%138)(%140, 1))
+│    %142 = SyntherisML.:(:)::Core.Const(Colon())
+│    %143 = V::Int64
+│    %144 = (%142)(1, %143)::Core.PartialStruct(UnitRange{Int64}, Any[Core.Const(1), Int64])
+│           (@_12 = Base.iterate(%144))
+│    %146 = @_12::UNION{NOTHING, TUPLE{INT64, INT64}}
+│    %147 = (%146 === nothing)::Bool
+│    %148 = Base.not_int(%147)::Bool
+└───        goto #28 if not %148
+26 ┄ %150 = @_12::Tuple{Int64, Int64}
+│           (v@_22 = Core.getfield(%150, 1))
+│    %152 = Core.getfield(%150, 2)::Int64
+│    %153 = SyntherisML.exp::Core.Const(exp)
+│    %154 = SyntherisML.:-::Core.Const(-)
+│    %155 = v@_22::Int64
+│    %156 = b::Int64
+│    %157 = Base.getindex(logits, %155, %156)::Float32
+│    %158 = column_max::Float32
+│    %159 = (%154)(%157, %158)::Float32
+│           (shifted_exp = (%153)(%159))
+│    %161 = shifted_exp::Float32
+│    %162 = v@_22::Int64
+│    %163 = b::Int64
+│           Base.setindex!(gradient_buffer, %161, %162, %163)
+│    %165 = SyntherisML.:+::Core.Const(+)
+│    %166 = column_sum::Float32
+│    %167 = shifted_exp::Float32
+│           (column_sum = (%165)(%166, %167))
+│           (@_12 = Base.iterate(%144, %152))
+│    %170 = @_12::UNION{NOTHING, TUPLE{INT64, INT64}}
+│    %171 = (%170 === nothing)::Bool
+│    %172 = Base.not_int(%171)::Bool
+└───        goto #28 if not %172
+27 ─        goto #26
+28 ┄ %175 = SyntherisML.:-::Core.Const(-)
+│    %176 = SyntherisML.log::Core.Const(log)
+│    %177 = column_sum::Float32
+│    %178 = (%176)(%177)::Float32
+│    %179 = SyntherisML.:-::Core.Const(-)
+│    %180 = target_row::Int64
+│    %181 = b::Int64
+│    %182 = Base.getindex(logits, %180, %181)::Float32
+│    %183 = column_max::Float32
+│    %184 = (%179)(%182, %183)::Float32
+│           (loss = (%175)(%178, %184))
+│    %186 = SyntherisML.:+::Core.Const(+)
+│    %187 = total_loss::Float64
+│    %188 = loss::Float32
+│           (total_loss = (%186)(%187, %188))
+│    %190 = SyntherisML.inv::Core.Const(inv)
+│    %191 = column_sum::Float32
+│           (inverse_sum = (%190)(%191))
+│    %193 = SyntherisML.:(:)::Core.Const(Colon())
+│    %194 = V::Int64
+│    %195 = (%193)(1, %194)::Core.PartialStruct(UnitRange{Int64}, Any[Core.Const(1), Int64])
+│           (r#286 = %195)
+│    %197 = SyntherisML.Base::Core.Const(Base)
+│    %198 = Base.getproperty(%197, :simd_outer_range)::Core.Const(Base.SimdLoop.simd_outer_range)
+│    %199 = r#286::Core.PartialStruct(UnitRange{Int64}, Any[Core.Const(1), Int64])
+│    %200 = (%198)(%199)::Core.Const(0:0)
+│           (@_23 = Base.iterate(%200))
+│    %202 = @_23::Core.Const((0, 0))
+│    %203 = (%202 === nothing)::Core.Const(false)
+│    %204 = Base.not_int(%203)::Core.Const(true)
+└───        goto #35 if not %204
+29 ─ %206 = @_23::Core.Const((0, 0))
+│           (i#287 = Core.getfield(%206, 1))
+│    %208 = Core.getfield(%206, 2)::Core.Const(0)
+│    %209 = SyntherisML.Base::Core.Const(Base)
+│    %210 = Base.getproperty(%209, :simd_inner_length)::Core.Const(Base.SimdLoop.simd_inner_length)
+│    %211 = r#286::Core.PartialStruct(UnitRange{Int64}, Any[Core.Const(1), Int64])
+│    %212 = i#287::Core.Const(0)
+│    %213 = (%210)(%211, %212)::Int64
+│           (n#288 = %213)
+│    %215 = SyntherisML.:<::Core.Const(<)
+│    %216 = SyntherisML.zero::Core.Const(zero)
+│    %217 = n#288::Int64
+│    %218 = (%216)(%217)::Core.Const(0)
+│    %219 = n#288::Int64
+│    %220 = (%215)(%218, %219)::Bool
+└───        goto #33 if not %220
+30 ─ %222 = SyntherisML.zero::Core.Const(zero)
+│    %223 = n#288::Int64
+│    %224 = (%222)(%223)::Core.Const(0)
+└───        (i#289 = %224)
+31 ┄ %226 = SyntherisML.:<::Core.Const(<)
+│    %227 = n#288::Int64
+│    %228 = (%226)(i#289, %227)::Bool
+└───        goto #33 if not %228
+32 ─ %230 = SyntherisML.Base::Core.Const(Base)
+│    %231 = Base.getproperty(%230, :simd_index)::Core.Const(Base.SimdLoop.simd_index)
+│    %232 = r#286::Core.PartialStruct(UnitRange{Int64}, Any[Core.Const(1), Int64])
+│    %233 = i#287::Core.Const(0)
+│    %234 = i#289::Int64
+│           (v@_28 = (%231)(%232, %233, %234))
+│    %236 = SyntherisML.:*::Core.Const(*)
+│    %237 = v@_28::Int64
+│    %238 = b::Int64
+│    %239 = Base.getindex(gradient_buffer, %237, %238)::Float32
+│    %240 = inverse_sum::Float32
+│    %241 = (%236)(%239, %240)::Float32
+│    %242 = v@_28::Int64
+│    %243 = b::Int64
+│           Base.setindex!(gradient_buffer, %241, %242, %243)
+│    %245 = SyntherisML.:+::Core.Const(+)
+│           (i#289 = (%245)(i#289, 1))
+│           $(Expr(:loopinfo, Symbol("julia.simdloop"), nothing))
+└───        goto #31
+33 ┄        (@_23 = Base.iterate(%200, %208))
+│    %250 = @_23::Core.Const(nothing)
+│    %251 = (%250 === nothing)::Core.Const(true)
+│    %252 = Base.not_int(%251)::Core.Const(false)
+└───        goto #35 if not %252
+34 ─        Core.Const(:(goto %206))
+35 ┄        SyntherisML.nothing
+│    %256 = SyntherisML.:-::Core.Const(-)
+│    %257 = target_row::Int64
+│    %258 = b::Int64
+│    %259 = Base.getindex(gradient_buffer, %257, %258)::Float32
+│    %260 = SyntherisML.one::Core.Const(one)
+│    %261 = $(Expr(:static_parameter, 1))::Core.Const(Float32)
+│    %262 = (%260)(%261)::Core.Const(1.0f0)
+│    %263 = (%256)(%259, %262)::Float32
+│    %264 = target_row::Int64
+│    %265 = b::Int64
+│           Base.setindex!(gradient_buffer, %263, %264, %265)
+│           (@_5 = Base.iterate(%96, %109))
+│    %268 = @_5::UNION{NOTHING, TUPLE{INT64, INT64}}
+│    %269 = (%268 === nothing)::Bool
+│    %270 = Base.not_int(%269)::Bool
+└───        goto #37 if not %270
+36 ─        goto #22
+37 ┄        (val = nothing)
+│           nothing
+│           val
+│    %276 = SyntherisML.:/::Core.Const(/)
+│    %277 = total_loss::Float64
+│    %278 = B::Int64
+│    %279 = (%276)(%277, %278)::Float64
+│           (@_29 = %279)
+│    %281 = @_29::Float64
+│    %282 = (%281 isa %5)::Core.Const(true)
+└───        goto #39 if not %282
+38 ─        goto #40
+39 ─        Core.Const(:(@_29))
+│           Core.Const(:(Base.convert(%5, %285)))
+└───        Core.Const(:(@_29 = Core.typeassert(%286, %5)))
+40 ┄ %288 = @_29::Float64
+└───        return %288
+

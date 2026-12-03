@@ -1,0 +1,713 @@
+architecture = "x86_64"
+benchmarktools_version = "1.8.0"
+cpu = "arrowlake-s"
+elapsed_seconds = 23.648044109344482
+evals = 1
+experiment = "026"
+git_dirty = true
+git_revision = "4125a4ae169a34898a250f190b12d3b09082490d"
+julia_threads = 1
+julia_version = "1.13.4"
+model_version = "0.2"
+name = "Embedding layout comparison"
+requested_samples = 100
+seconds_per_trial = 3
+seed = 42
+timestamp = "2026-12-02T23:28:50.675"
+
+[[configurations]]
+batch_size = 32
+context_length = 8
+embedding_dim = 32
+embedding_storage_bytes = 8320
+precision = "Float32"
+vocabulary_size = 65
+
+    [[configurations.trials]]
+    allocations = 0
+    embeddings_per_second = 6.106870229007634e7
+    implementation = "production"
+    median_ns = 4192.0
+    memory_bytes = 0
+    minimum_ns = 4169.0
+    p95_ns = 4534.299999999999
+    samples = 100
+    speedup_vs_production = 1.0
+    [[configurations.trials]]
+    allocations = 1
+    embeddings_per_second = 3.442248218367621e7
+    implementation = "token_first_scalar"
+    median_ns = 7437.0
+    memory_bytes = 16
+    minimum_ns = 7403.0
+    p95_ns = 9720.4
+    samples = 100
+    speedup_vs_production = 0.563668145757698
+    [[configurations.trials]]
+    allocations = 1
+    embeddings_per_second = 3.8826116630014405e7
+    implementation = "token_first_simd"
+    median_ns = 6593.5
+    memory_bytes = 16
+    minimum_ns = 6566.0
+    p95_ns = 8491.050000000001
+    samples = 100
+    speedup_vs_production = 0.6357776598164859
+    [[configurations.trials]]
+    allocations = 1
+    embeddings_per_second = 3.2561689137624014e7
+    implementation = "dimension_first_scalar"
+    median_ns = 7862.0
+    memory_bytes = 16
+    minimum_ns = 7539.0
+    p95_ns = 9386.35
+    samples = 100
+    speedup_vs_production = 0.5331976596285932
+    [[configurations.trials]]
+    allocations = 1
+    embeddings_per_second = 5.350611349148291e7
+    implementation = "dimension_first_simd"
+    median_ns = 4784.5
+    memory_bytes = 16
+    minimum_ns = 3883.0
+    p95_ns = 4876.099999999999
+    samples = 100
+    speedup_vs_production = 0.8761626084230327
+[[configurations]]
+batch_size = 256
+context_length = 8
+embedding_dim = 32
+embedding_storage_bytes = 8320
+precision = "Float32"
+vocabulary_size = 65
+
+    [[configurations.trials]]
+    allocations = 0
+    embeddings_per_second = 5.997247357170049e7
+    implementation = "production"
+    median_ns = 34149.0
+    memory_bytes = 0
+    minimum_ns = 33866.0
+    p95_ns = 37908.549999999996
+    samples = 100
+    speedup_vs_production = 1.0
+    [[configurations.trials]]
+    allocations = 1
+    embeddings_per_second = 3.455198825772274e7
+    implementation = "token_first_scalar"
+    median_ns = 59273.0
+    memory_bytes = 16
+    minimum_ns = 58245.0
+    p95_ns = 64135.049999999996
+    samples = 100
+    speedup_vs_production = 0.5761307846743037
+    [[configurations.trials]]
+    allocations = 1
+    embeddings_per_second = 3.874751679122127e7
+    implementation = "token_first_simd"
+    median_ns = 52855.0
+    memory_bytes = 16
+    minimum_ns = 52144.0
+    p95_ns = 56029.699999999975
+    samples = 100
+    speedup_vs_production = 0.6460883549333081
+    [[configurations.trials]]
+    allocations = 1
+    embeddings_per_second = 3.228018189125929e7
+    implementation = "dimension_first_scalar"
+    median_ns = 63444.5
+    memory_bytes = 16
+    minimum_ns = 60259.0
+    p95_ns = 83858.65
+    samples = 100
+    speedup_vs_production = 0.538249966506159
+    [[configurations.trials]]
+    allocations = 1
+    embeddings_per_second = 6.212932485931409e7
+    implementation = "dimension_first_simd"
+    median_ns = 32963.5
+    memory_bytes = 16
+    minimum_ns = 32435.0
+    p95_ns = 44298.8
+    samples = 100
+    speedup_vs_production = 1.035964020810897
+[[configurations]]
+batch_size = 256
+context_length = 8
+embedding_dim = 32
+embedding_storage_bytes = 524288
+precision = "Float32"
+vocabulary_size = 4096
+
+    [[configurations.trials]]
+    allocations = 0
+    embeddings_per_second = 2.4983683751456264e7
+    implementation = "production"
+    median_ns = 81973.5
+    memory_bytes = 0
+    minimum_ns = 80156.0
+    p95_ns = 84835.8
+    samples = 100
+    speedup_vs_production = 1.0
+    [[configurations.trials]]
+    allocations = 1782
+    embeddings_per_second = 1.702318661086475e7
+    implementation = "token_first_scalar"
+    median_ns = 120306.5
+    memory_bytes = 28512
+    minimum_ns = 117832.0
+    p95_ns = 124792.8
+    samples = 100
+    speedup_vs_production = 0.6813721619363875
+    [[configurations.trials]]
+    allocations = 1782
+    embeddings_per_second = 1.8029835504161917e7
+    implementation = "token_first_simd"
+    median_ns = 113589.5
+    memory_bytes = 28512
+    minimum_ns = 111282.0
+    p95_ns = 119605.05
+    samples = 100
+    speedup_vs_production = 0.7216644144045005
+    [[configurations.trials]]
+    allocations = 1782
+    embeddings_per_second = 2.471534511576267e7
+    implementation = "dimension_first_scalar"
+    median_ns = 82863.5
+    memory_bytes = 28512
+    minimum_ns = 78237.0
+    p95_ns = 98809.9
+    samples = 100
+    speedup_vs_production = 0.9892594447494977
+    [[configurations.trials]]
+    allocations = 1782
+    embeddings_per_second = 4.310399259150127e7
+    implementation = "dimension_first_simd"
+    median_ns = 47513.0
+    memory_bytes = 28512
+    minimum_ns = 46576.0
+    p95_ns = 51734.79999999999
+    samples = 100
+    speedup_vs_production = 1.7252857112790183
+[[configurations]]
+batch_size = 256
+context_length = 8
+embedding_dim = 32
+embedding_storage_bytes = 4194304
+precision = "Float32"
+vocabulary_size = 32768
+
+    [[configurations.trials]]
+    allocations = 0
+    embeddings_per_second = 1.83071270861454e7
+    implementation = "production"
+    median_ns = 111869.0
+    memory_bytes = 0
+    minimum_ns = 109802.0
+    p95_ns = 117417.25
+    samples = 100
+    speedup_vs_production = 1.0
+    [[configurations.trials]]
+    allocations = 2012
+    embeddings_per_second = 1.3583739308940528e7
+    implementation = "token_first_scalar"
+    median_ns = 150768.5
+    memory_bytes = 32192
+    minimum_ns = 144551.0
+    p95_ns = 157058.55
+    samples = 100
+    speedup_vs_production = 0.741991861695248
+    [[configurations.trials]]
+    allocations = 2012
+    embeddings_per_second = 1.4780387119123569e7
+    implementation = "token_first_simd"
+    median_ns = 138562.0
+    memory_bytes = 32192
+    minimum_ns = 135258.0
+    p95_ns = 144617.35
+    samples = 100
+    speedup_vs_production = 0.807356995424431
+    [[configurations.trials]]
+    allocations = 2012
+    embeddings_per_second = 2.465969500484645e7
+    implementation = "dimension_first_scalar"
+    median_ns = 83050.5
+    memory_bytes = 32192
+    minimum_ns = 77717.0
+    p95_ns = 87225.05
+    samples = 100
+    speedup_vs_production = 1.3469997170396326
+    [[configurations.trials]]
+    allocations = 2012
+    embeddings_per_second = 4.527868055094957e7
+    implementation = "dimension_first_simd"
+    median_ns = 45231.0
+    memory_bytes = 32192
+    minimum_ns = 44846.0
+    p95_ns = 53606.05
+    samples = 100
+    speedup_vs_production = 2.473281598903407
+[[configurations]]
+batch_size = 256
+context_length = 8
+embedding_dim = 128
+embedding_storage_bytes = 16777216
+precision = "Float32"
+vocabulary_size = 32768
+
+    [[configurations.trials]]
+    allocations = 0
+    embeddings_per_second = 1.9888303094631615e6
+    implementation = "production"
+    median_ns = 1.029751e6
+    memory_bytes = 0
+    minimum_ns = 1.008428e6
+    p95_ns = 1.0698359e6
+    samples = 100
+    speedup_vs_production = 1.0
+    [[configurations.trials]]
+    allocations = 2023
+    embeddings_per_second = 1.918263072733361e6
+    implementation = "token_first_scalar"
+    median_ns = 1.0676325e6
+    memory_bytes = 32368
+    minimum_ns = 1.052674e6
+    p95_ns = 1.13760385e6
+    samples = 100
+    speedup_vs_production = 0.9645182213917242
+    [[configurations.trials]]
+    allocations = 2023
+    embeddings_per_second = 1.9546824810150987e6
+    implementation = "token_first_simd"
+    median_ns = 1.0477405e6
+    memory_bytes = 32368
+    minimum_ns = 1.034118e6
+    p95_ns = 1.11139205e6
+    samples = 100
+    speedup_vs_production = 0.9828301950721576
+    [[configurations.trials]]
+    allocations = 2023
+    embeddings_per_second = 1.818109184203401e7
+    implementation = "dimension_first_scalar"
+    median_ns = 112644.5
+    memory_bytes = 32368
+    minimum_ns = 107142.0
+    p95_ns = 118343.9
+    samples = 100
+    speedup_vs_production = 9.141600344446466
+    [[configurations.trials]]
+    allocations = 2023
+    embeddings_per_second = 2.5744329145270675e7
+    implementation = "dimension_first_simd"
+    median_ns = 79551.5
+    memory_bytes = 32368
+    minimum_ns = 76229.0
+    p95_ns = 87335.94999999998
+    samples = 100
+    speedup_vs_production = 12.944457364097472
+[[configurations]]
+batch_size = 256
+context_length = 8
+embedding_dim = 256
+embedding_storage_bytes = 67108864
+precision = "Float32"
+vocabulary_size = 65536
+
+    [[configurations.trials]]
+    allocations = 0
+    embeddings_per_second = 737647.8649902707
+    implementation = "production"
+    median_ns = 2.7763925e6
+    memory_bytes = 0
+    minimum_ns = 2.619713e6
+    p95_ns = 3.1282751999999993e6
+    samples = 100
+    speedup_vs_production = 1.0
+    [[configurations.trials]]
+    allocations = 2035
+    embeddings_per_second = 423183.2950873854
+    implementation = "token_first_scalar"
+    median_ns = 4.8395105e6
+    memory_bytes = 32560
+    minimum_ns = 2.898635e6
+    p95_ns = 6.26777725e6
+    samples = 100
+    speedup_vs_production = 0.5736928352567889
+    [[configurations.trials]]
+    allocations = 2035
+    embeddings_per_second = 418777.72319262807
+    implementation = "token_first_simd"
+    median_ns = 4.8904225e6
+    memory_bytes = 32560
+    minimum_ns = 2.752016e6
+    p95_ns = 6.267895e6
+    samples = 100
+    speedup_vs_production = 0.5677203758979924
+    [[configurations.trials]]
+    allocations = 2035
+    embeddings_per_second = 9.805658362818936e6
+    implementation = "dimension_first_scalar"
+    median_ns = 208859.0
+    memory_bytes = 32560
+    minimum_ns = 200344.0
+    p95_ns = 222818.6
+    samples = 100
+    speedup_vs_production = 13.293142742232797
+    [[configurations.trials]]
+    allocations = 2035
+    embeddings_per_second = 9.53607107352972e6
+    implementation = "dimension_first_simd"
+    median_ns = 214763.5
+    memory_bytes = 32560
+    minimum_ns = 199842.0
+    p95_ns = 229792.09999999998
+    samples = 100
+    speedup_vs_production = 12.927673929694757
+[[configurations]]
+batch_size = 32
+context_length = 8
+embedding_dim = 32
+embedding_storage_bytes = 16640
+precision = "Float64"
+vocabulary_size = 65
+
+    [[configurations.trials]]
+    allocations = 0
+    embeddings_per_second = 6.2576387191395745e7
+    implementation = "production"
+    median_ns = 4091.0
+    memory_bytes = 0
+    minimum_ns = 4045.0
+    p95_ns = 5066.15
+    samples = 100
+    speedup_vs_production = 1.0
+    [[configurations.trials]]
+    allocations = 1
+    embeddings_per_second = 3.437395099026519e7
+    implementation = "token_first_scalar"
+    median_ns = 7447.5
+    memory_bytes = 16
+    minimum_ns = 7347.0
+    p95_ns = 10106.95
+    samples = 100
+    speedup_vs_production = 0.5493118496139644
+    [[configurations.trials]]
+    allocations = 1
+    embeddings_per_second = 3.951836986724298e7
+    implementation = "token_first_simd"
+    median_ns = 6478.0
+    memory_bytes = 16
+    minimum_ns = 6427.0
+    p95_ns = 8671.5
+    samples = 100
+    speedup_vs_production = 0.631522074714418
+    [[configurations.trials]]
+    allocations = 1
+    embeddings_per_second = 3.807257584770969e7
+    implementation = "dimension_first_scalar"
+    median_ns = 6724.0
+    memory_bytes = 16
+    minimum_ns = 6635.0
+    p95_ns = 7992.4
+    samples = 100
+    speedup_vs_production = 0.6084176085663295
+    [[configurations.trials]]
+    allocations = 1
+    embeddings_per_second = 4.770778978755125e7
+    implementation = "dimension_first_simd"
+    median_ns = 5366.0
+    memory_bytes = 16
+    minimum_ns = 4416.0
+    p95_ns = 9103.649999999998
+    samples = 100
+    speedup_vs_production = 0.7623928438315318
+[[configurations]]
+batch_size = 256
+context_length = 8
+embedding_dim = 32
+embedding_storage_bytes = 16640
+precision = "Float64"
+vocabulary_size = 65
+
+    [[configurations.trials]]
+    allocations = 0
+    embeddings_per_second = 6.316308906982482e7
+    implementation = "production"
+    median_ns = 32424.0
+    memory_bytes = 0
+    minimum_ns = 32265.0
+    p95_ns = 43574.7
+    samples = 100
+    speedup_vs_production = 1.0
+    [[configurations.trials]]
+    allocations = 1
+    embeddings_per_second = 3.454849103392433e7
+    implementation = "token_first_scalar"
+    median_ns = 59279.0
+    memory_bytes = 16
+    minimum_ns = 58498.0
+    p95_ns = 63448.25
+    samples = 100
+    speedup_vs_production = 0.5469727896894347
+    [[configurations.trials]]
+    allocations = 1
+    embeddings_per_second = 3.992163819066091e7
+    implementation = "token_first_simd"
+    median_ns = 51300.5
+    memory_bytes = 16
+    minimum_ns = 50323.0
+    p95_ns = 64186.899999999994
+    samples = 100
+    speedup_vs_production = 0.632040623385737
+    [[configurations.trials]]
+    allocations = 1
+    embeddings_per_second = 3.807753091010505e7
+    implementation = "dimension_first_scalar"
+    median_ns = 53785.0
+    memory_bytes = 16
+    minimum_ns = 53142.0
+    p95_ns = 58307.4
+    samples = 100
+    speedup_vs_production = 0.602844659291624
+    [[configurations.trials]]
+    allocations = 1
+    embeddings_per_second = 5.228424452074903e7
+    implementation = "dimension_first_simd"
+    median_ns = 39170.5
+    memory_bytes = 16
+    minimum_ns = 38791.0
+    p95_ns = 46197.7
+    samples = 100
+    speedup_vs_production = 0.82776579313514
+[[configurations]]
+batch_size = 256
+context_length = 8
+embedding_dim = 32
+embedding_storage_bytes = 1048576
+precision = "Float64"
+vocabulary_size = 4096
+
+    [[configurations.trials]]
+    allocations = 0
+    embeddings_per_second = 2.29510217575238e7
+    implementation = "production"
+    median_ns = 89233.5
+    memory_bytes = 0
+    minimum_ns = 88168.0
+    p95_ns = 93683.2
+    samples = 100
+    speedup_vs_production = 1.0
+    [[configurations.trials]]
+    allocations = 1777
+    embeddings_per_second = 1.5442210467978902e7
+    implementation = "token_first_scalar"
+    median_ns = 132623.5
+    memory_bytes = 28432
+    minimum_ns = 130977.0
+    p95_ns = 136769.1
+    samples = 100
+    speedup_vs_production = 0.6728332459933571
+    [[configurations.trials]]
+    allocations = 1777
+    embeddings_per_second = 1.629911421317777e7
+    implementation = "token_first_simd"
+    median_ns = 125651.0
+    memory_bytes = 28432
+    minimum_ns = 123540.0
+    p95_ns = 155441.34999999998
+    samples = 100
+    speedup_vs_production = 0.71016943756914
+    [[configurations.trials]]
+    allocations = 1777
+    embeddings_per_second = 2.841386008116264e7
+    implementation = "dimension_first_scalar"
+    median_ns = 72077.5
+    memory_bytes = 28432
+    minimum_ns = 70128.0
+    p95_ns = 89888.54999999999
+    samples = 100
+    speedup_vs_production = 1.238021574000208
+    [[configurations.trials]]
+    allocations = 1777
+    embeddings_per_second = 3.656228799942871e7
+    implementation = "dimension_first_simd"
+    median_ns = 56014.0
+    memory_bytes = 28432
+    minimum_ns = 54196.0
+    p95_ns = 60678.54999999998
+    samples = 100
+    speedup_vs_production = 1.5930570928696397
+[[configurations]]
+batch_size = 256
+context_length = 8
+embedding_dim = 32
+embedding_storage_bytes = 8388608
+precision = "Float64"
+vocabulary_size = 32768
+
+    [[configurations.trials]]
+    allocations = 0
+    embeddings_per_second = 1.415547522446243e7
+    implementation = "production"
+    median_ns = 144679.0
+    memory_bytes = 0
+    minimum_ns = 142874.0
+    p95_ns = 154749.35
+    samples = 100
+    speedup_vs_production = 1.0
+    [[configurations.trials]]
+    allocations = 2021
+    embeddings_per_second = 1.0659421591053996e7
+    implementation = "token_first_scalar"
+    median_ns = 192130.5
+    memory_bytes = 32336
+    minimum_ns = 185871.0
+    p95_ns = 204957.8
+    samples = 100
+    speedup_vs_production = 0.7530246369004401
+    [[configurations.trials]]
+    allocations = 2021
+    embeddings_per_second = 1.1270426960974496e7
+    implementation = "token_first_simd"
+    median_ns = 181714.5
+    memory_bytes = 32336
+    minimum_ns = 173120.0
+    p95_ns = 195688.9
+    samples = 100
+    speedup_vs_production = 0.7961885265072407
+    [[configurations.trials]]
+    allocations = 2021
+    embeddings_per_second = 2.7661097529680304e7
+    implementation = "dimension_first_scalar"
+    median_ns = 74039.0
+    memory_bytes = 32336
+    minimum_ns = 71790.0
+    p95_ns = 85295.49999999997
+    samples = 100
+    speedup_vs_production = 1.9540917624495198
+    [[configurations.trials]]
+    allocations = 2021
+    embeddings_per_second = 3.7806555228399225e7
+    implementation = "dimension_first_simd"
+    median_ns = 54170.5
+    memory_bytes = 32336
+    minimum_ns = 51890.0
+    p95_ns = 59330.24999999999
+    samples = 100
+    speedup_vs_production = 2.6708079120554546
+[[configurations]]
+batch_size = 256
+context_length = 8
+embedding_dim = 128
+embedding_storage_bytes = 33554432
+precision = "Float64"
+vocabulary_size = 32768
+
+    [[configurations.trials]]
+    allocations = 0
+    embeddings_per_second = 1.8233951029198805e6
+    implementation = "production"
+    median_ns = 1.1231795e6
+    memory_bytes = 0
+    minimum_ns = 1.107237e6
+    p95_ns = 1.21145005e6
+    samples = 100
+    speedup_vs_production = 1.0
+    [[configurations.trials]]
+    allocations = 2021
+    embeddings_per_second = 1.7192220016764093e6
+    implementation = "token_first_scalar"
+    median_ns = 1.1912365e6
+    memory_bytes = 32336
+    minimum_ns = 1.14692e6
+    p95_ns = 1.27529765e6
+    samples = 100
+    speedup_vs_production = 0.9428686075351116
+    [[configurations.trials]]
+    allocations = 2021
+    embeddings_per_second = 1.7172441752679106e6
+    implementation = "token_first_simd"
+    median_ns = 1.1926085e6
+    memory_bytes = 32336
+    minimum_ns = 1.138765e6
+    p95_ns = 1.26743475e6
+    samples = 100
+    speedup_vs_production = 0.9417839131617795
+    [[configurations.trials]]
+    allocations = 2021
+    embeddings_per_second = 1.0228007661017457e7
+    implementation = "dimension_first_scalar"
+    median_ns = 200234.5
+    memory_bytes = 32336
+    minimum_ns = 192115.0
+    p95_ns = 220914.15
+    samples = 100
+    speedup_vs_production = 5.609320571629764
+    [[configurations.trials]]
+    allocations = 2021
+    embeddings_per_second = 1.0483800787308868e7
+    implementation = "dimension_first_simd"
+    median_ns = 195349.0
+    memory_bytes = 32336
+    minimum_ns = 191804.0
+    p95_ns = 231037.05000000002
+    samples = 100
+    speedup_vs_production = 5.749604553900967
+[[configurations]]
+batch_size = 256
+context_length = 8
+embedding_dim = 256
+embedding_storage_bytes = 134217728
+precision = "Float64"
+vocabulary_size = 65536
+
+    [[configurations.trials]]
+    allocations = 0
+    embeddings_per_second = 253989.01026261944
+    implementation = "production"
+    median_ns = 8.063341e6
+    memory_bytes = 0
+    minimum_ns = 3.791165e6
+    p95_ns = 8.262230350000001e6
+    samples = 100
+    speedup_vs_production = 1.0
+    [[configurations.trials]]
+    allocations = 2029
+    embeddings_per_second = 250024.4927557906
+    implementation = "token_first_scalar"
+    median_ns = 8.1911975e6
+    memory_bytes = 32464
+    minimum_ns = 4.42838e6
+    p95_ns = 8.43027145e6
+    samples = 100
+    speedup_vs_production = 0.984390988008774
+    [[configurations.trials]]
+    allocations = 2029
+    embeddings_per_second = 248740.23636881035
+    implementation = "token_first_simd"
+    median_ns = 8.233489e6
+    memory_bytes = 32464
+    minimum_ns = 4.610145e6
+    p95_ns = 8.4013748e6
+    samples = 100
+    speedup_vs_production = 0.9793346417296482
+    [[configurations.trials]]
+    allocations = 2029
+    embeddings_per_second = 4.984150741355917e6
+    implementation = "dimension_first_scalar"
+    median_ns = 410902.5
+    memory_bytes = 32464
+    minimum_ns = 399613.0
+    p95_ns = 470456.6
+    samples = 100
+    speedup_vs_production = 19.623489757302522
+    [[configurations.trials]]
+    allocations = 2029
+    embeddings_per_second = 4.986529309859961e6
+    implementation = "dimension_first_simd"
+    median_ns = 410706.5
+    memory_bytes = 32464
+    minimum_ns = 403634.0
+    p95_ns = 448979.25
+    samples = 100
+    speedup_vs_production = 19.632854605417737

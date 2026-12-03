@@ -84,8 +84,8 @@ function architecture_layers(model)::Vector{LayerSpec}
                 "$(ctx) token embeddings × $d dimensions = $(ctx*d) features")
         ]
         for (i, h) in enumerate(model["hidden_layers"])
-            push!(layers, LayerSpec("Hidden $i + GELU", Int(h), :dense,
-                "Proposed nonlinear hidden layer $i"))
+            push!(layers, LayerSpec("Hidden $i + $(get(model, "activation", "GELU"))", Int(h), :dense,
+                "Nonlinear hidden layer $i"))
         end
         push!(layers, LayerSpec("Output logits", v, :output, "One logit per token"))
         return layers
@@ -305,6 +305,31 @@ function render_svg(model)::String
 end
 
 function render_loss_chart(model)::String
+    if haskey(model, "training_eval_losses")
+        train = Float64.(model["training_eval_losses"])
+        val = Float64.(model["validation_losses"])
+        length(train) == length(val) == Int(model["epochs"]) || throw(DimensionMismatch("Epoch history mismatch"))
+        all(isfinite, train) && all(isfinite, val) || throw(ArgumentError("Nonfinite loss history"))
+        top = max(maximum(train), maximum(val), 1e-6) * 1.08
+        x(i) = 42 + (i-1)*550/max(1,length(train)-1)
+        y(v) = 160 - 120*v/top
+        points(a) = join(["$(x(i)),$(y(v))" for (i,v) in enumerate(a)], " ")
+        best = Int(model["best_epoch"])
+        1 <= best <= length(val) || throw(ArgumentError("Invalid best epoch"))
+        return """<div class="loss-chart" role="img" aria-label="Fixed-parameter training and validation loss by epoch; best epoch $best">
+        <svg viewBox="0 0 640 200">
+        <path d="M42 35 V160 H592" fill="none" stroke="#625570"/>
+        <polyline points="$(points(train))" fill="none" stroke="#ad91ff" stroke-width="3"/>
+        <polyline points="$(points(val))" fill="none" stroke="#74dbc8" stroke-width="3"/>
+        <path d="M$(x(best)) 35 V160" stroke="#edba61" stroke-dasharray="4 4"/>
+        <circle cx="$(x(best))" cy="$(y(val[best]))" r="5" fill="#edba61"><title>Best epoch $best: $(val[best])</title></circle>
+        <text x="42" y="22" fill="#ad91ff" font-size="13">Training</text>
+        <text x="145" y="22" fill="#74dbc8" font-size="13">Validation</text>
+        <text x="270" y="22" fill="#edba61" font-size="13">Selected epoch $best</text>
+        <text x="42" y="185" fill="#aaa1bc" font-size="13">Epoch 1</text>
+        <text x="592" y="185" text-anchor="end" fill="#aaa1bc" font-size="13">Epoch $(length(train))</text>
+        </svg></div>"""
+    end
     history = get(model, "online_epoch_losses", Any[])
     isempty(history) && return ""
     vals = Float64.(history)
@@ -328,6 +353,70 @@ end
 
 function metric(label, value)::String
     return "<div class=\"metric\"><span>$(escape_xml(label))</span><strong>$(escape_xml(value))</strong></div>"
+end
+
+# An exact, non-sampled inventory of parameter tensor *positions*.
+# The Parameter Atlas renders each position with Canvas and only reports
+# numerical values when the user explicitly imports a weight snapshot.
+function parameter_tensors(model)
+    arch = model["architecture"]
+    arch in ("neural_bigram", "mlp_ngram") || return Pair{String,Vector{Int}}[]
+    v = Int(model["vocab_size"])
+    d = Int(model["embedding_dim"])
+    tensors = Pair{String,Vector{Int}}["Embedding table" => [v, d]]
+    input_width = d
+    if arch == "mlp_ngram"
+        input_width *= Int(model["context_size"])
+        for (i, size) in enumerate(model["hidden_layers"])
+            n = Int(size)
+            push!(tensors, "Hidden $i weights" => [n, input_width])
+            push!(tensors, "Hidden $i bias" => [n])
+            input_width = n
+        end
+    end
+    push!(tensors, "Output projection weights" => [v, input_width])
+    push!(tensors, "Output projection bias" => [v])
+    return tensors
+end
+
+function web_html(model)::String
+    tensors = parameter_tensors(model)
+    total = sum(prod(last(item)) for item in tensors; init=0)
+    declared_total = model_total(model)
+    if declared_total === nothing
+        return "<section class=\"web-empty\"><h3>Neural Web</h3><p>Concept architecture: tensor dimensions have not been finalized. No parameter connections are invented.</p></section>"
+    elseif total == 0
+        return "<section class=\"web-empty\"><h3>Neural Web</h3><p>Statistical transition frequencies, not SGD-trained neural parameters. No trainable weight web is applicable.</p></section>"
+    end
+    total == declared_total || throw(ArgumentError("Web tensor inventory differs from model parameter count"))
+    specs = join(["<span class=\"web-tensor-spec\" data-name=\"$(escape_xml(first(item)))\" data-shape=\"$(join(last(item), ","))\" data-count=\"$(prod(last(item)))\"></span>" for item in tensors], "")
+    label = is_measured(model) ? "trainable parameter connections" : "proposed parameter connections"
+    arch = escape_xml(model["architecture"])
+    hidden = join(get(model, "hidden_layers", Int[]), ",")
+    return """<section class="web-panel parameter-web" data-model-id="$(escape_xml(model["id"]))" data-arch="$arch" data-total="$total" data-vocab="$(model["vocab_size"])" data-dim="$(model["embedding_dim"])" data-context="$(model["context_size"])" data-hidden="$hidden">
+       <div class="web-heading"><div><div class="eyebrow">NEURAL WEB · ALL PARAMETER CONNECTIONS</div>
+        <h3>Every strand of <span>Whinje's brain.</span></h3>
+        <p>$total $(label) · $(length(tensors)) tensors · each trainable weight and bias is represented</p></div>
+        <div class="web-count">$total<small>weight + bias connections</small></div></div>
+       <div class="web-controls">
+         <label>Explore tensor <select class="web-group"><option value="all">Entire neural web</option></select></label>
+         <button class="action web-fit" type="button">Fit network</button>
+         <button class="action web-animate" type="button">Pause pulses</button>
+         <label>Zoom <input class="web-zoom" type="range" min="0" max="100" value="0" aria-label="Neural web zoom"></label>
+         <label>Parameter # <input class="web-jump" type="number" min="1" max="$total" value="1" aria-label="Global parameter index"></label>
+         <button class="action web-go" type="button">Inspect #</button>
+         <label class="web-upload-label">Load real weights <input type="file" class="web-upload" accept="application/json,.json"></label>
+       </div>
+       <div class="web-stage"><canvas class="web-canvas" role="img" aria-label="Animated neural network with all $total parameter connections"></canvas>
+         <div class="web-hud"><div class="web-pill"><span class="live-dot"></span>FULL WEB · $total EDGES</div></div>
+         <div class="web-tip" hidden></div><div class="web-hint">Drag to pan · wheel to zoom · hover a connection · click to pin · inspect by global index</div>
+       </div>
+       <div class="web-footer"><span class="web-inspector">Every parameter has a unique connection. Hover or jump to inspect one.</span>
+         <span class="web-mode">Structural diagram · no numerical weight snapshot loaded</span></div>
+       <div class="web-legend"><span><i class="web-dot" style="background:#bba0ff"></i> Embedding connections</span><span><i class="web-dot" style="background:#6edbdb"></i> Dense weights</span><span><i class="web-dot" style="background:#fab37a"></i> Bias links</span></div>
+       <p class="web-note">All parameter connections are rendered, not a 16-node sample. Moving pulses are illustrative, not recorded activations; a learned weight value is shown only after importing its real Julia snapshot. Proposed architectures are structural previews, not trained models. Dashed context routing is non-parametric and is excluded from totals.</p>
+       <div class="web-tensor-data" hidden>$specs</div>
+     </section>"""
 end
 
 function render_model_profile(model, svg)::String
@@ -357,6 +446,15 @@ function render_model_profile(model, svg)::String
         println(metrics, metric("Final training-corpus loss", round(model["final_corpus_loss"];digits=5)))
     end
 
+    for (key, label) in [
+        ("corpus", "Corpus"), ("activation", "Activation"), ("batch_size", "Batch size"),
+        ("best_epoch", "Selected epoch"), ("validation_examples", "Validation examples"),
+        ("validation_loss", "Selected validation loss"), ("validation_perplexity", "Validation perplexity"),
+        ("validation_accuracy", "Validation accuracy (%)"), ("training_examples_per_second", "Training examples/sec"),
+        ("end_to_end_examples_per_second", "End-to-end examples/sec"), ("checkpoint_kib", "Checkpoint KiB")]
+        haskey(model, key) && println(metrics, metric(label, model[key]))
+    end
+
     breakdown = parameter_breakdown(model)
     breakdown_html = if isempty(breakdown)
         if model["architecture"] == "statistical_bigram"
@@ -382,6 +480,11 @@ function render_model_profile(model, svg)::String
     end
     sample_label = get(model, "sample_type", "Generation history")
     notes = get(model, "notes", "")
+    main_visual = if totals !== nothing && totals > 0
+        web_html(model) * """<details class="architecture-details"><summary>Show simplified neuron architecture (sampled nodes)</summary><div class="diagram-wrap">$svg</div></details>"""
+    else
+        """<div class="diagram-wrap">$svg</div>""" * web_html(model)
+    end
     return """<article class="model-profile" data-model-id="$(escape_xml(id))">
       <div class="profile-heading">
         <div><div class="eyebrow">ARCHITECTURE VIEW</div>
@@ -389,7 +492,7 @@ function render_model_profile(model, svg)::String
           <p>$(escape_xml(model["description"]))</p></div>
         <span class="status-pill $status">$(uppercase(escape_xml(status)))</span>
       </div>
-      <div class="diagram-wrap">$svg</div>
+      $main_visual
       <div class="detail-grid">
         <section class="panel"><h3>Neuron inspector</h3>
           <p class="selection muted">Click a visible node to highlight its connections. Scroll to zoom; drag to pan.</p>
@@ -452,7 +555,11 @@ function main()
     trained = findall(m -> get(m,"status","") == "trained", models)
     default_id = isempty(trained) ? String(models[1]["id"]) : String(models[last(trained)]["id"])
     template = read(joinpath(@__DIR__, "viewer_template.html"), String)
+    neural_web_css = read(joinpath(@__DIR__, "assets", "neural_web.css"), String)
+    neural_web_js = read(joinpath(@__DIR__, "assets", "neural_web.js"), String)
     html = replace(template,
+        "__NEURAL_WEB_STYLES__" => neural_web_css,
+        "__NEURAL_WEB_SCRIPT__" => neural_web_js,
         "__TIMELINE__" => timeline_html(models),
         "__MODEL_TEMPLATES__" => String(take!(profiles)),
         "__COMPARE_OPTIONS__" => compare_options_html(models),

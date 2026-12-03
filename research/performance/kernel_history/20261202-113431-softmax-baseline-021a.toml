@@ -1,0 +1,498 @@
+description = "Pre-optimization softmax and context model baseline"
+experiment = "021A"
+model_version = "0.2"
+schema_version = 1
+
+[[kernel_benchmarks]]
+allocated_bytes_reduction = 0.9813258636788048
+batch_size = 32
+buffered_speedup = 1.4055754247030272
+elements = 2080
+input_bytes = 8320
+loss_error = 0.0
+maximum_gradient_error = 0.0
+precision = "Float32"
+vocab_size = 65
+
+    [kernel_benchmarks.allocating]
+    allocated_bytes = 25704
+    allocations = 15
+    elements_per_second = 9.450893972783242e7
+    examples_per_second = 1.4539836881204988e6
+    maximum_ns = 54158.0
+    median_gc_ns = 0.0
+    median_ns = 22008.5
+    minimum_ns = 16977.0
+    p95_ns = 28424.399999999998
+    samples = 100
+
+    [kernel_benchmarks.buffered]
+    allocated_bytes = 480
+    allocations = 6
+    elements_per_second = 1.3283944309618086e8
+    examples_per_second = 2.0436837399412438e6
+    maximum_ns = 43631.0
+    median_gc_ns = 0.0
+    median_ns = 15658.0
+    minimum_ns = 15192.0
+    p95_ns = 28445.049999999992
+    samples = 100
+[[kernel_benchmarks]]
+allocated_bytes_reduction = 0.988451651176587
+batch_size = 256
+buffered_speedup = 1.5327186830110928
+elements = 16640
+input_bytes = 66560
+loss_error = 0.0
+maximum_gradient_error = 0.0
+precision = "Float32"
+vocab_size = 65
+
+    [kernel_benchmarks.allocating]
+    allocated_bytes = 202280
+    allocations = 15
+    elements_per_second = 9.037878705584583e7
+    examples_per_second = 1.3904428777822435e6
+    maximum_ns = 273023.0
+    median_gc_ns = 0.0
+    median_ns = 184114.0
+    minimum_ns = 119089.0
+    p95_ns = 217511.24999999994
+    samples = 100
+
+    [kernel_benchmarks.buffered]
+    allocated_bytes = 2336
+    allocations = 6
+    elements_per_second = 1.3852525546837604e8
+    examples_per_second = 2.1311577764365543e6
+    maximum_ns = 161426.0
+    median_gc_ns = 0.0
+    median_ns = 120122.5
+    minimum_ns = 119666.0
+    p95_ns = 124604.8
+    samples = 100
+[[kernel_benchmarks]]
+allocated_bytes_reduction = 0.9972512843399279
+batch_size = 512
+buffered_speedup = 1.569480557462542
+elements = 131072
+input_bytes = 524288
+loss_error = 0.0
+maximum_gradient_error = 0.0
+precision = "Float32"
+vocab_size = 256
+
+    [kernel_benchmarks.allocating]
+    allocated_bytes = 1577464
+    allocations = 17
+    elements_per_second = 1.0283931670605366e8
+    examples_per_second = 401716.0808830221
+    maximum_ns = 2.123514e6
+    median_gc_ns = 0.0
+    median_ns = 1.274532e6
+    minimum_ns = 747270.0
+    p95_ns = 1.38660435e6
+    samples = 100
+
+    [kernel_benchmarks.buffered]
+    allocated_bytes = 4336
+    allocations = 8
+    elements_per_second = 1.61404308112884e8
+    examples_per_second = 630485.5785659532
+    maximum_ns = 969602.0
+    median_gc_ns = 0.0
+    median_ns = 812072.5
+    minimum_ns = 805334.0
+    p95_ns = 845751.2999999999
+    samples = 100
+[[kernel_benchmarks]]
+allocated_bytes_reduction = 0.9998143897522802
+batch_size = 256
+buffered_speedup = 0.9630364879208646
+elements = 1048576
+input_bytes = 4194304
+loss_error = 0.0
+maximum_gradient_error = 0.0
+precision = "Float32"
+vocab_size = 4096
+
+    [kernel_benchmarks.allocating]
+    allocated_bytes = 12585512
+    allocations = 15
+    elements_per_second = 1.6837409063907105e8
+    examples_per_second = 41106.955722429455
+    maximum_ns = 3.17840562e8
+    median_gc_ns = 0.0
+    median_ns = 6.2276565e6
+    minimum_ns = 5.840282e6
+    p95_ns = 1.069219515e7
+    samples = 100
+
+    [kernel_benchmarks.buffered]
+    allocated_bytes = 2336
+    allocations = 6
+    elements_per_second = 1.621503929059203e8
+    examples_per_second = 39587.49826804695
+    maximum_ns = 6.903122e6
+    median_gc_ns = 0.0
+    median_ns = 6.466688e6
+    minimum_ns = 6.407147e6
+    p95_ns = 6.590941050000001e6
+    samples = 100
+[[kernel_benchmarks]]
+allocated_bytes_reduction = 0.9999752052126272
+batch_size = 128
+buffered_speedup = 0.9951170936956384
+elements = 4194304
+input_bytes = 16777216
+loss_error = 0.0
+maximum_gradient_error = 0.0
+precision = "Float32"
+vocab_size = 32768
+
+    [kernel_benchmarks.allocating]
+    allocated_bytes = 50333160
+    allocations = 15
+    elements_per_second = 1.6142885821646434e8
+    examples_per_second = 4926.417792250499
+    maximum_ns = 3.43904963e8
+    median_gc_ns = 0.0
+    median_ns = 2.5982368e7
+    minimum_ns = 2.3460521e7
+    p95_ns = 8.260218674999997e7
+    samples = 42
+
+    [kernel_benchmarks.buffered]
+    allocated_bytes = 1248
+    allocations = 6
+    elements_per_second = 1.6064061622697327e8
+    examples_per_second = 4902.362555754799
+    maximum_ns = 2.7452927e7
+    median_gc_ns = 0.0
+    median_ns = 2.610986e7
+    minimum_ns = 2.5665525e7
+    p95_ns = 2.65240106e7
+    samples = 77
+[[kernel_benchmarks]]
+allocated_bytes_reduction = 0.9999876039037214
+batch_size = 128
+buffered_speedup = 1.6154662698658218
+elements = 8388608
+input_bytes = 33554432
+loss_error = 0.0
+maximum_gradient_error = 0.0
+precision = "Float32"
+vocab_size = 65536
+
+    [kernel_benchmarks.allocating]
+    allocated_bytes = 100676856
+    allocations = 15
+    elements_per_second = 9.962007457900862e7
+    examples_per_second = 1520.081704391611
+    maximum_ns = 4.10284347e8
+    median_gc_ns = 0.0
+    median_ns = 8.4206e7
+    minimum_ns = 8.2489863e7
+    p95_ns = 1.6474712279999942e8
+    samples = 19
+
+    [kernel_benchmarks.buffered]
+    allocated_bytes = 1248
+    allocations = 6
+    elements_per_second = 1.60932870283906e8
+    examples_per_second = 2455.6407208847963
+    maximum_ns = 5.3134326e7
+    median_gc_ns = 0.0
+    median_ns = 5.2124889e7
+    minimum_ns = 5.1008781e7
+    p95_ns = 5.29051308e7
+    samples = 39
+[[kernel_benchmarks]]
+allocated_bytes_reduction = 0.9855459544383346
+batch_size = 32
+buffered_speedup = 1.0060347318075307
+elements = 2080
+input_bytes = 16640
+loss_error = 0.0
+maximum_gradient_error = 0.0
+precision = "Float64"
+vocab_size = 65
+
+    [kernel_benchmarks.allocating]
+    allocated_bytes = 50920
+    allocations = 15
+    elements_per_second = 1.3273348010593154e8
+    examples_per_second = 2.0420535400912545e6
+    maximum_ns = 57989.0
+    median_gc_ns = 0.0
+    median_ns = 15670.5
+    minimum_ns = 14746.0
+    p95_ns = 21208.8
+    samples = 100
+
+    [kernel_benchmarks.buffered]
+    allocated_bytes = 736
+    allocations = 6
+    elements_per_second = 1.3353449106025103e8
+    examples_per_second = 2.0543767855423235e6
+    maximum_ns = 171978.0
+    median_gc_ns = 0.0
+    median_ns = 15576.5
+    minimum_ns = 15350.0
+    p95_ns = 20392.199999999997
+    samples = 100
+[[kernel_benchmarks]]
+allocated_bytes_reduction = 0.9892662639865333
+batch_size = 256
+buffered_speedup = 2.13440267040052
+elements = 16640
+input_bytes = 133120
+loss_error = 0.0
+maximum_gradient_error = 0.0
+precision = "Float64"
+vocab_size = 65
+
+    [kernel_benchmarks.allocating]
+    allocated_bytes = 403960
+    allocations = 17
+    elements_per_second = 6.255615580392555e7
+    examples_per_second = 962402.3969834701
+    maximum_ns = 494511.0
+    median_gc_ns = 0.0
+    median_ns = 266001.0
+    minimum_ns = 162305.0
+    p95_ns = 357837.25
+    samples = 100
+
+    [kernel_benchmarks.buffered]
+    allocated_bytes = 4336
+    allocations = 8
+    elements_per_second = 1.335200259978897e8
+    examples_per_second = 2.0541542461213798e6
+    maximum_ns = 177403.0
+    median_gc_ns = 0.0
+    median_ns = 124625.5
+    minimum_ns = 123581.0
+    p95_ns = 132827.55
+    samples = 100
+[[kernel_benchmarks]]
+allocated_bytes_reduction = 0.9973269287831946
+batch_size = 512
+buffered_speedup = 1.7259308797538586
+elements = 131072
+input_bytes = 1048576
+loss_error = 0.0
+maximum_gradient_error = 0.0
+precision = "Float64"
+vocab_size = 256
+
+    [kernel_benchmarks.allocating]
+    allocated_bytes = 3154424
+    allocations = 17
+    elements_per_second = 8.380860062489429e7
+    examples_per_second = 327377.3461909933
+    maximum_ns = 2.988211e6
+    median_gc_ns = 0.0
+    median_ns = 1.5639445e6
+    minimum_ns = 799141.0
+    p95_ns = 2.1442456e6
+    samples = 100
+
+    [kernel_benchmarks.buffered]
+    allocated_bytes = 8432
+    allocations = 8
+    elements_per_second = 1.446478518074636e8
+    examples_per_second = 565030.6711229046
+    maximum_ns = 1.076088e6
+    median_gc_ns = 0.0
+    median_ns = 906145.5
+    minimum_ns = 901471.0
+    p95_ns = 941973.2999999999
+    samples = 100
+[[kernel_benchmarks]]
+allocated_bytes_reduction = 0.999827734328194
+batch_size = 256
+buffered_speedup = 0.8800603100553792
+elements = 1048576
+input_bytes = 8388608
+loss_error = 0.0
+maximum_gradient_error = 0.0
+precision = "Float64"
+vocab_size = 4096
+
+    [kernel_benchmarks.allocating]
+    allocated_bytes = 25170424
+    allocations = 17
+    elements_per_second = 1.505075907885409e8
+    examples_per_second = 36745.01728235862
+    maximum_ns = 3.33370301e8
+    median_gc_ns = 0.0
+    median_ns = 6.966931e6
+    minimum_ns = 6.807326e6
+    p95_ns = 1.6915146599999998e7
+    samples = 100
+
+    [kernel_benchmarks.buffered]
+    allocated_bytes = 4336
+    allocations = 8
+    elements_per_second = 1.3245575701505144e8
+    examples_per_second = 32337.831302502793
+    maximum_ns = 8.735186e6
+    median_gc_ns = 0.0
+    median_ns = 7.9164245e6
+    minimum_ns = 7.840225e6
+    p95_ns = 8.29219275e6
+    samples = 100
+[[kernel_benchmarks]]
+allocated_bytes_reduction = 0.9999767973013036
+batch_size = 128
+buffered_speedup = 2.1607370936261177
+elements = 4194304
+input_bytes = 33554432
+loss_error = 0.0
+maximum_gradient_error = 0.0
+precision = "Float64"
+vocab_size = 32768
+
+    [kernel_benchmarks.allocating]
+    allocated_bytes = 100677944
+    allocations = 15
+    elements_per_second = 6.175666574691144e7
+    examples_per_second = 1884.6638716708812
+    maximum_ns = 3.99874929e8
+    median_gc_ns = 0.0
+    median_ns = 6.791662e7
+    minimum_ns = 6.4895716e7
+    p95_ns = 3.93839542e8
+    samples = 21
+
+    [kernel_benchmarks.buffered]
+    allocated_bytes = 2336
+    allocations = 6
+    elements_per_second = 1.3343991845802103e8
+    examples_per_second = 4072.2631365362863
+    maximum_ns = 3.250878e7
+    median_gc_ns = 0.0
+    median_ns = 3.14321535e7
+    minimum_ns = 3.0764279e7
+    p95_ns = 3.2164281849999998e7
+    samples = 64
+[[kernel_benchmarks]]
+allocated_bytes_reduction = 0.9999883978066292
+batch_size = 128
+buffered_speedup = 2.293053373672156
+elements = 8388608
+input_bytes = 67108864
+loss_error = 0.0
+maximum_gradient_error = 0.0
+precision = "Float64"
+vocab_size = 65536
+
+    [kernel_benchmarks.allocating]
+    allocated_bytes = 201341240
+    allocations = 15
+    elements_per_second = 5.723742734787765e7
+    examples_per_second = 873.3738303814339
+    maximum_ns = 4.84826729e8
+    median_gc_ns = 7.8937955e6
+    median_ns = 1.465580895e8
+    minimum_ns = 1.36794563e8
+    p95_ns = 4.8455552885e8
+    samples = 10
+
+    [kernel_benchmarks.buffered]
+    allocated_bytes = 2336
+    allocations = 6
+    elements_per_second = 1.3124847588036577e8
+    examples_per_second = 2002.6928082331203
+    maximum_ns = 6.7615496e7
+    median_gc_ns = 0.0
+    median_ns = 6.3913946e7
+    minimum_ns = 6.1446619e7
+    p95_ns = 6.731129825e7
+    samples = 32
+
+[[model_benchmarks]]
+architecture = "context_mlp"
+batch_size = 32
+context_length = 8
+embedding_dim = 32
+hidden_units = 128
+learning_rate = 0.10000000149011612
+parameter_count = 43361
+precision = "Float32"
+vocab_size = 65
+
+    [model_benchmarks.backward]
+    allocated_bytes = 407400
+    allocations = 75
+    elements_per_second = 6.00661304994441e6
+    examples_per_second = 92409.4315376063
+    maximum_ns = 2.329205e6
+    median_gc_ns = 0.0
+    median_ns = 346285.0
+    minimum_ns = 292901.0
+    p95_ns = 1.07173765e6
+    samples = 100
+
+    [model_benchmarks.training]
+    allocated_bytes = 408264
+    allocations = 89
+    elements_per_second = 5.443708002643338e6
+    examples_per_second = 83749.3538868206
+    maximum_ns = 634796.0
+    median_gc_ns = 0.0
+    median_ns = 382092.5
+    minimum_ns = 337203.0
+    p95_ns = 511532.2
+    samples = 100
+[[model_benchmarks]]
+architecture = "context_mlp"
+batch_size = 256
+context_length = 8
+embedding_dim = 32
+hidden_units = 128
+learning_rate = 0.10000000149011612
+parameter_count = 43361
+precision = "Float32"
+vocab_size = 65
+
+    [model_benchmarks.backward]
+    allocated_bytes = 1793672
+    allocations = 75
+    elements_per_second = 1.4923278296271019e7
+    examples_per_second = 229588.896865708
+    maximum_ns = 2.30591e6
+    median_gc_ns = 0.0
+    median_ns = 1.1150365e6
+    minimum_ns = 843647.0
+    p95_ns = 1.8103963499999999e6
+    samples = 100
+
+    [model_benchmarks.training]
+    allocated_bytes = 1794536
+    allocations = 89
+    elements_per_second = 1.529503141272227e7
+    examples_per_second = 235308.1755803426
+    maximum_ns = 2.443798e6
+    median_gc_ns = 0.0
+    median_ns = 1.087935e6
+    minimum_ns = 850259.0
+    p95_ns = 1.7072411500000001e6
+    samples = 100
+
+[system]
+architecture = "x86_64"
+benchmarktools_version = "1.8.0"
+blas_threads = 10
+blas_vendor = "lbt"
+cpu = "arrowlake-s"
+cpu_threads = 20
+git_dirty = true
+git_revision = "4125a4ae169a34898a250f190b12d3b09082490d"
+julia_threads = 1
+julia_version = "1.12.6"
+operating_system = "Linux"
+random_seed = 42
+system_memory_bytes = 32805457920
+timestamp = "2026-12-02T11:33:23.648"

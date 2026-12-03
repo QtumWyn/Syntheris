@@ -1,0 +1,1 @@
+kate-wildcard(*.d;*.di): indent-mode cstyle; indent-width 4; tab-width 4; replace-tabs on; auto-brackets on; backspace-indents on;

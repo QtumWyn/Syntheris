@@ -1,0 +1,114 @@
+schema_version = 1
+run_id = "20261125-fused-softmax"
+recorded_on = "2026-11-25"
+origin = "user_reported"
+source = "User-reported BenchmarkTools sequential vs fused-softmax vectorized; 12 samples"
+notes = "Fused softmax+cross entropy. Reference for subsequent workspace optimization."
+
+[workload]
+model = "Syntheris-0.1 neural bigram"
+dataset = "galactic_evolution.txt"
+dataset_sha256 = "0344a821fe7307bbe95fd67d34da861d37426530b24ba2d6cc319ee2986a494e"
+train_examples = 7175
+vocab_size = 65
+embedding_dim = 16
+epochs = 5
+learning_rate = 0.01
+sample_count = 12
+
+[environment]
+julia_version = "unknown"
+threads = 1
+cpu = "unknown"
+os = "unknown"
+git_commit = "unknown"
+
+[[measurements]]
+engine = "sequential"
+batch_size = 1
+median_ms = 154.992
+allocated_mib = 437.38
+allocations = 1435003
+final_loss = 2.5124
+parity_passed = true
+
+[[measurements]]
+engine = "fused_vectorized"
+batch_size = 1
+median_ms = 161.864
+allocated_mib = 422.6
+allocations = 1578503
+final_loss = 2.5124
+parity_passed = true
+
+[[measurements]]
+engine = "sequential"
+batch_size = 8
+median_ms = 96.321
+allocated_mib = 286.54
+allocations = 1141353
+final_loss = 3.113829
+parity_passed = true
+
+[[measurements]]
+engine = "fused_vectorized"
+batch_size = 8
+median_ms = 47.26
+allocated_mib = 104.06
+allocations = 271383
+final_loss = 3.113829
+parity_passed = true
+
+[[measurements]]
+engine = "sequential"
+batch_size = 32
+median_ms = 89.396
+allocated_mib = 270.22
+allocations = 1089633
+final_loss = 4.777214
+parity_passed = true
+
+[[measurements]]
+engine = "fused_vectorized"
+batch_size = 32
+median_ms = 33.135
+allocated_mib = 68.78
+allocations = 96463
+final_loss = 4.777214
+parity_passed = true
+
+[[measurements]]
+engine = "sequential"
+batch_size = 128
+median_ms = 85.978
+allocated_mib = 263.98
+allocations = 1058663
+final_loss = 7.11368
+parity_passed = true
+
+[[measurements]]
+engine = "fused_vectorized"
+batch_size = 128
+median_ms = 28.054
+allocated_mib = 57.94
+allocations = 30213
+final_loss = 7.11368
+parity_passed = true
+
+[[measurements]]
+engine = "sequential"
+batch_size = 256
+median_ms = 86.892
+allocated_mib = 262.78
+allocations = 1050953
+final_loss = 8.006598
+parity_passed = true
+
+[[measurements]]
+engine = "fused_vectorized"
+batch_size = 256
+median_ms = 27.026
+allocated_mib = 55.98
+allocations = 16763
+final_loss = 8.006598
+parity_passed = true

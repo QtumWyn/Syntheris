@@ -56,7 +56,6 @@ function analytical_train_step(
     return (updated_embeddings, updated_weights, updated_bias, loss)
 end
 
-
 function sparse_analytical_train_step(
     embeddings::AbstractMatrix{<:AbstractFloat},
     weights::AbstractMatrix{<:AbstractFloat},
@@ -100,7 +99,6 @@ function sparse_analytical_train_step!(
     return loss
 end
 
-
 function batch_analytical_train_step!(
     embeddings::AbstractMatrix{<:AbstractFloat},
     weights::AbstractMatrix{<:AbstractFloat},
@@ -128,7 +126,6 @@ function batch_analytical_train_step!(
     return mean_loss
 end
 
-
 function vectorized_batch_train_step!(
     embeddings::AbstractMatrix{<:AbstractFloat},
     weights::AbstractMatrix{<:AbstractFloat},
@@ -146,4 +143,55 @@ function vectorized_batch_train_step!(
     )
     batch_sgd_model_step!(embeddings, weights, bias, results, learning_rate)
     return results.loss
+end
+
+function workspace_batch_train_step!(
+    workspace::TrainingWorkspace{T},
+    embeddings::AbstractMatrix{T},
+    weights::AbstractMatrix{T},
+    bias::AbstractVector{T},
+    input_tokens::AbstractVector{<:Integer},
+    target_tokens::AbstractVector{<:Integer},
+    learning_rate::Real
+)::Float64 where {T<:AbstractFloat}
+    batch_size = length(input_tokens)
+    capacity = size(workspace.logits, 2)
+
+    batch_size > 0 || throw(ArgumentError("Batch must be positive"))
+    length(input_tokens) == length(target_tokens) || throw(ArgumentError("Input and Target lengths must be equal"))
+    batch_size <= capacity || throw(ArgumentError("Batch size must be less than or equal to capacity"))
+
+    # Create active buffer views.
+    H = @view workspace.batch_embeddings[:, 1:batch_size]
+    Z = @view workspace.logits[:, 1:batch_size]
+    G = @view workspace.logit_grads[:, 1:batch_size]
+    dH = @view workspace.embedding_columns[:, 1:batch_size]
+
+    # Calculate forward logits into Z.
+    # Use your six-argument batch_forward_logits!()
+    batch_forward_logits!(Z, H, embeddings, weights, bias, input_tokens)
+
+    # Calculate mean pre-update loss from Z.
+    loss = batch_softmax_loss_and_gradients!(
+        G, Z, target_tokens
+    )
+
+    # Calculate output gradients into:
+    # workspace.weight_grads
+    # workspace.bias_grads
+    batch_output_gradients!(workspace.weight_grads, workspace.bias_grads, G, H)
+
+    # Calculate embedding columns into dH.
+    batch_embedding_gradient_columns!(dH, weights, G)
+
+    # Scatter dH into workspace.embedding_grads.
+    scatter_embedding_gradients!(workspace.embedding_grads, dH, input_tokens)
+
+    # Update embeddings, weights, and bias
+    # directly in place using their buffers.
+    embeddings .-= learning_rate .* workspace.embedding_grads
+    weights .-= learning_rate .* workspace.weight_grads
+    bias .-= learning_rate .* workspace.bias_grads
+
+    return loss
 end

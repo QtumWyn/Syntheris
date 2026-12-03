@@ -1,0 +1,1498 @@
+elapsed_seconds = 30.88561987876892
+experiment = "025"
+model_version = "0.2"
+name = "Zero Heap Certification"
+timestamp = "2026-12-02T22:47:02.823"
+
+[certification]
+all_zero_heap = true
+certified_cases = 48
+total_cases = 48
+
+[environment]
+architecture = "x86_64"
+benchmarktools_version = "1.8.0"
+blas_config = "LBTConfig([ILP64] libopenblas64_.so)"
+blas_threads = 8
+cpu = "arrowlake-s"
+julia_threads = 1
+julia_version = "1.13.4"
+
+[git]
+dirty = true
+revision = "4125a4ae169a34898a250f190b12d3b09082490d"
+
+[[multi_epoch]]
+batch_size = 256
+epochs = 3
+examples = 4103
+final_batch_size = 7
+memory_reduction_percent = 99.99247889259381
+precision = "Float32"
+reference_examples_per_second = 319272.9385603467
+reference_history = [4.175056457519531, 4.174143314361572, 4.173309326171875]
+shuffle = false
+speedup = 1.0449502484639397
+total_updates = 51
+workspace_amortized_bytes_per_update = 113.56862745098039
+workspace_examples_per_second = 333624.3364764465
+workspace_history = [4.175056457519531, 4.174143314361572, 4.173309326171875]
+
+    [multi_epoch.reference]
+    allocations = 2903
+    median_ns = 3.85532205e7
+    memory_bytes = 77009936
+    minimum_ns = 3.3322179e7
+    p95_ns = 5.167020439999999e7
+    samples = 10
+
+    [multi_epoch.workspace]
+    allocations = 104
+    median_ns = 3.68947905e7
+    memory_bytes = 5792
+    minimum_ns = 3.3561062e7
+    p95_ns = 3.926954015e7
+    samples = 10
+[[multi_epoch]]
+batch_size = 256
+epochs = 3
+examples = 4103
+final_batch_size = 7
+memory_reduction_percent = 99.9268394746526
+precision = "Float32"
+reference_examples_per_second = 353794.41492013907
+reference_history = [4.175078392028809, 4.174251556396484, 4.173387050628662]
+shuffle = true
+speedup = 0.946021901801579
+total_updates = 51
+workspace_amortized_bytes_per_update = 1104.9411764705883
+workspace_examples_per_second = 334697.2652495269
+workspace_history = [4.175078392028809, 4.174251556396484, 4.173387050628662]
+
+    [multi_epoch.reference]
+    allocations = 2905
+    median_ns = 3.47913915e7
+    memory_bytes = 77025144
+    minimum_ns = 2.8898284e7
+    p95_ns = 5.632590455e7
+    samples = 10
+
+    [multi_epoch.workspace]
+    allocations = 109
+    median_ns = 3.6776518e7
+    memory_bytes = 56352
+    minimum_ns = 3.53581e7
+    p95_ns = 3.837669955e7
+    samples = 10
+[[multi_epoch]]
+batch_size = 256
+epochs = 3
+examples = 4103
+final_batch_size = 7
+memory_reduction_percent = 99.99623619341911
+precision = "Float64"
+reference_examples_per_second = 222935.5229227624
+reference_history = [4.174845509068896, 4.173918059619507, 4.173073126213238]
+shuffle = false
+speedup = 1.1792436440966207
+total_updates = 51
+workspace_amortized_bytes_per_update = 113.56862745098039
+workspace_examples_per_second = 262895.2984500241
+workspace_history = [4.174845509068896, 4.173918059619507, 4.173073126213238]
+
+    [multi_epoch.reference]
+    allocations = 2912
+    median_ns = 5.52132735e7
+    memory_bytes = 153886760
+    minimum_ns = 4.9358402e7
+    p95_ns = 5.781155965e7
+    samples = 10
+
+    [multi_epoch.workspace]
+    allocations = 104
+    median_ns = 4.6820921e7
+    memory_bytes = 5792
+    minimum_ns = 4.4315102e7
+    p95_ns = 4.761725365e7
+    samples = 10
+[[multi_epoch]]
+batch_size = 256
+epochs = 3
+examples = 4103
+final_batch_size = 7
+memory_reduction_percent = 99.96338448381634
+precision = "Float64"
+reference_examples_per_second = 228161.19969676007
+reference_history = [4.17486705320807, 4.174018844300218, 4.17313790684266]
+shuffle = true
+speedup = 1.1764502328402693
+total_updates = 51
+workspace_amortized_bytes_per_update = 1104.9411764705883
+workspace_examples_per_second = 268420.29650836857
+workspace_history = [4.17486705320807, 4.174018844300218, 4.17313790684266]
+
+    [multi_epoch.reference]
+    allocations = 2914
+    median_ns = 5.39486995e7
+    memory_bytes = 153901968
+    minimum_ns = 4.8895048e7
+    p95_ns = 5.67357785e7
+    samples = 10
+
+    [multi_epoch.workspace]
+    allocations = 109
+    median_ns = 4.5857188e7
+    memory_bytes = 56352
+    minimum_ns = 4.4635873e7
+    p95_ns = 4.794394175e7
+    samples = 10
+
+[settings]
+evals = 1
+requested_samples = 100
+seed = 42
+
+[[single_step_cases]]
+batch_size = 32
+capacity = 32
+context_type = "Matrix{Int32}"
+name = "dense"
+precision = "Float32"
+target_type = "Vector{Int32}"
+zero_heap = true
+
+    [single_step_cases.backward]
+    allocations = 0
+    median_ns = 205047.5
+    memory_bytes = 0
+    minimum_ns = 191403.0
+    p95_ns = 223089.0
+    samples = 100
+
+    [single_step_cases.parity]
+    loss_absolute_error = 0.0
+    maximum_gradient_absolute_error = 0.0
+
+    [single_step_cases.training_step]
+    allocations = 0
+    median_ns = 276196.0
+    memory_bytes = 0
+    minimum_ns = 257216.0
+    p95_ns = 304747.39999999997
+    samples = 100
+[[single_step_cases]]
+batch_size = 32
+capacity = 32
+includes_view_construction = true
+index_type = "UnitRange{Int64}"
+name = "contiguous_view"
+precision = "Float32"
+zero_heap = true
+
+    [single_step_cases.backward]
+    allocations = 0
+    median_ns = 200212.0
+    memory_bytes = 0
+    minimum_ns = 190708.0
+    p95_ns = 216285.8
+    samples = 100
+
+    [single_step_cases.parity]
+    loss_absolute_error = 0.0
+    maximum_gradient_absolute_error = 0.0
+
+    [single_step_cases.training_step]
+    allocations = 0
+    median_ns = 230445.0
+    memory_bytes = 0
+    minimum_ns = 217762.0
+    p95_ns = 284496.35
+    samples = 100
+[[single_step_cases]]
+batch_size = 32
+capacity = 32
+includes_view_construction = true
+index_type = "SubArray{Int64, 1, Vector{Int64}, Tuple{UnitRange{Int64}}, true}"
+name = "shuffled_view"
+precision = "Float32"
+zero_heap = true
+
+    [single_step_cases.backward]
+    allocations = 0
+    median_ns = 158822.0
+    memory_bytes = 0
+    minimum_ns = 152828.0
+    p95_ns = 167717.8
+    samples = 100
+
+    [single_step_cases.parity]
+    loss_absolute_error = 0.0
+    maximum_gradient_absolute_error = 0.0
+
+    [single_step_cases.training_step]
+    allocations = 0
+    median_ns = 225087.5
+    memory_bytes = 0
+    minimum_ns = 215580.0
+    p95_ns = 232714.19999999998
+    samples = 100
+[[single_step_cases]]
+batch_size = 31
+capacity = 32
+context_type = "Matrix{Int32}"
+name = "dense"
+precision = "Float32"
+target_type = "Vector{Int32}"
+zero_heap = true
+
+    [single_step_cases.backward]
+    allocations = 0
+    median_ns = 184869.0
+    memory_bytes = 0
+    minimum_ns = 178899.0
+    p95_ns = 229903.09999999998
+    samples = 100
+
+    [single_step_cases.parity]
+    loss_absolute_error = 0.0
+    maximum_gradient_absolute_error = 7.450580596923828e-9
+
+    [single_step_cases.training_step]
+    allocations = 0
+    median_ns = 247775.5
+    memory_bytes = 0
+    minimum_ns = 239818.0
+    p95_ns = 271156.1
+    samples = 100
+[[single_step_cases]]
+batch_size = 31
+capacity = 32
+includes_view_construction = true
+index_type = "UnitRange{Int64}"
+name = "contiguous_view"
+precision = "Float32"
+zero_heap = true
+
+    [single_step_cases.backward]
+    allocations = 0
+    median_ns = 185068.5
+    memory_bytes = 0
+    minimum_ns = 181878.0
+    p95_ns = 193349.59999999998
+    samples = 100
+
+    [single_step_cases.parity]
+    loss_absolute_error = 0.0
+    maximum_gradient_absolute_error = 3.725290298461914e-9
+
+    [single_step_cases.training_step]
+    allocations = 0
+    median_ns = 252870.0
+    memory_bytes = 0
+    minimum_ns = 244441.0
+    p95_ns = 281094.05
+    samples = 100
+[[single_step_cases]]
+batch_size = 31
+capacity = 32
+includes_view_construction = true
+index_type = "SubArray{Int64, 1, Vector{Int64}, Tuple{UnitRange{Int64}}, true}"
+name = "shuffled_view"
+precision = "Float32"
+zero_heap = true
+
+    [single_step_cases.backward]
+    allocations = 0
+    median_ns = 184774.5
+    memory_bytes = 0
+    minimum_ns = 180760.0
+    p95_ns = 198477.49999999997
+    samples = 100
+
+    [single_step_cases.parity]
+    loss_absolute_error = 0.0
+    maximum_gradient_absolute_error = 3.725290298461914e-9
+
+    [single_step_cases.training_step]
+    allocations = 0
+    median_ns = 250753.0
+    memory_bytes = 0
+    minimum_ns = 241341.0
+    p95_ns = 271390.69999999995
+    samples = 100
+[[single_step_cases]]
+batch_size = 7
+capacity = 32
+context_type = "Matrix{Int32}"
+name = "dense"
+precision = "Float32"
+target_type = "Vector{Int32}"
+zero_heap = true
+
+    [single_step_cases.backward]
+    allocations = 0
+    median_ns = 95658.0
+    memory_bytes = 0
+    minimum_ns = 93902.0
+    p95_ns = 98625.95
+    samples = 100
+
+    [single_step_cases.parity]
+    loss_absolute_error = 0.0
+    maximum_gradient_absolute_error = 1.4901161193847656e-8
+
+    [single_step_cases.training_step]
+    allocations = 0
+    median_ns = 130009.0
+    memory_bytes = 0
+    minimum_ns = 127650.0
+    p95_ns = 136057.05
+    samples = 100
+[[single_step_cases]]
+batch_size = 7
+capacity = 32
+includes_view_construction = true
+index_type = "UnitRange{Int64}"
+name = "contiguous_view"
+precision = "Float32"
+zero_heap = true
+
+    [single_step_cases.backward]
+    allocations = 0
+    median_ns = 95826.0
+    memory_bytes = 0
+    minimum_ns = 93776.0
+    p95_ns = 98737.6
+    samples = 100
+
+    [single_step_cases.parity]
+    loss_absolute_error = 0.0
+    maximum_gradient_absolute_error = 1.4901161193847656e-8
+
+    [single_step_cases.training_step]
+    allocations = 0
+    median_ns = 130326.5
+    memory_bytes = 0
+    minimum_ns = 128510.0
+    p95_ns = 134799.8
+    samples = 100
+[[single_step_cases]]
+batch_size = 7
+capacity = 32
+includes_view_construction = true
+index_type = "SubArray{Int64, 1, Vector{Int64}, Tuple{UnitRange{Int64}}, true}"
+name = "shuffled_view"
+precision = "Float32"
+zero_heap = true
+
+    [single_step_cases.backward]
+    allocations = 0
+    median_ns = 97313.0
+    memory_bytes = 0
+    minimum_ns = 95426.0
+    p95_ns = 100454.7
+    samples = 100
+
+    [single_step_cases.parity]
+    loss_absolute_error = 0.0
+    maximum_gradient_absolute_error = 1.4901161193847656e-8
+
+    [single_step_cases.training_step]
+    allocations = 0
+    median_ns = 130381.5
+    memory_bytes = 0
+    minimum_ns = 128275.0
+    p95_ns = 145487.0
+    samples = 100
+[[single_step_cases]]
+batch_size = 1
+capacity = 32
+context_type = "Matrix{Int32}"
+name = "dense"
+precision = "Float32"
+target_type = "Vector{Int32}"
+zero_heap = true
+
+    [single_step_cases.backward]
+    allocations = 0
+    median_ns = 63234.5
+    memory_bytes = 0
+    minimum_ns = 61446.0
+    p95_ns = 65687.05
+    samples = 100
+
+    [single_step_cases.parity]
+    loss_absolute_error = 0.0
+    maximum_gradient_absolute_error = 0.0
+
+    [single_step_cases.training_step]
+    allocations = 0
+    median_ns = 97128.0
+    memory_bytes = 0
+    minimum_ns = 95239.0
+    p95_ns = 101610.15
+    samples = 100
+[[single_step_cases]]
+batch_size = 1
+capacity = 32
+includes_view_construction = true
+index_type = "UnitRange{Int64}"
+name = "contiguous_view"
+precision = "Float32"
+zero_heap = true
+
+    [single_step_cases.backward]
+    allocations = 0
+    median_ns = 63097.5
+    memory_bytes = 0
+    minimum_ns = 61118.0
+    p95_ns = 64970.649999999994
+    samples = 100
+
+    [single_step_cases.parity]
+    loss_absolute_error = 0.0
+    maximum_gradient_absolute_error = 0.0
+
+    [single_step_cases.training_step]
+    allocations = 0
+    median_ns = 97331.0
+    memory_bytes = 0
+    minimum_ns = 95124.0
+    p95_ns = 104341.65
+    samples = 100
+[[single_step_cases]]
+batch_size = 1
+capacity = 32
+includes_view_construction = true
+index_type = "SubArray{Int64, 1, Vector{Int64}, Tuple{UnitRange{Int64}}, true}"
+name = "shuffled_view"
+precision = "Float32"
+zero_heap = true
+
+    [single_step_cases.backward]
+    allocations = 0
+    median_ns = 64336.5
+    memory_bytes = 0
+    minimum_ns = 62429.0
+    p95_ns = 67277.55
+    samples = 100
+
+    [single_step_cases.parity]
+    loss_absolute_error = 0.0
+    maximum_gradient_absolute_error = 0.0
+
+    [single_step_cases.training_step]
+    allocations = 0
+    median_ns = 97209.5
+    memory_bytes = 0
+    minimum_ns = 95471.0
+    p95_ns = 100840.05
+    samples = 100
+[[single_step_cases]]
+batch_size = 256
+capacity = 256
+context_type = "Matrix{Int32}"
+name = "dense"
+precision = "Float32"
+target_type = "Vector{Int32}"
+zero_heap = true
+
+    [single_step_cases.backward]
+    allocations = 0
+    median_ns = 812396.5
+    memory_bytes = 0
+    minimum_ns = 710365.0
+    p95_ns = 1.0480948999999999e6
+    samples = 100
+
+    [single_step_cases.parity]
+    loss_absolute_error = 0.0
+    maximum_gradient_absolute_error = 0.0
+
+    [single_step_cases.training_step]
+    allocations = 0
+    median_ns = 782356.5
+    memory_bytes = 0
+    minimum_ns = 659120.0
+    p95_ns = 873617.6
+    samples = 100
+[[single_step_cases]]
+batch_size = 256
+capacity = 256
+includes_view_construction = true
+index_type = "UnitRange{Int64}"
+name = "contiguous_view"
+precision = "Float32"
+zero_heap = true
+
+    [single_step_cases.backward]
+    allocations = 0
+    median_ns = 641337.5
+    memory_bytes = 0
+    minimum_ns = 611043.0
+    p95_ns = 962033.2999999995
+    samples = 100
+
+    [single_step_cases.parity]
+    loss_absolute_error = 0.0
+    maximum_gradient_absolute_error = 0.0
+
+    [single_step_cases.training_step]
+    allocations = 0
+    median_ns = 727408.5
+    memory_bytes = 0
+    minimum_ns = 697332.0
+    p95_ns = 790698.1499999999
+    samples = 100
+[[single_step_cases]]
+batch_size = 256
+capacity = 256
+includes_view_construction = true
+index_type = "SubArray{Int64, 1, Vector{Int64}, Tuple{UnitRange{Int64}}, true}"
+name = "shuffled_view"
+precision = "Float32"
+zero_heap = true
+
+    [single_step_cases.backward]
+    allocations = 0
+    median_ns = 621671.0
+    memory_bytes = 0
+    minimum_ns = 590451.0
+    p95_ns = 877355.4499999993
+    samples = 100
+
+    [single_step_cases.parity]
+    loss_absolute_error = 0.0
+    maximum_gradient_absolute_error = 0.0
+
+    [single_step_cases.training_step]
+    allocations = 0
+    median_ns = 720381.0
+    memory_bytes = 0
+    minimum_ns = 666689.0
+    p95_ns = 827519.8999999999
+    samples = 100
+[[single_step_cases]]
+batch_size = 255
+capacity = 256
+context_type = "Matrix{Int32}"
+name = "dense"
+precision = "Float32"
+target_type = "Vector{Int32}"
+zero_heap = true
+
+    [single_step_cases.backward]
+    allocations = 0
+    median_ns = 639092.5
+    memory_bytes = 0
+    minimum_ns = 600565.0
+    p95_ns = 858082.0999999999
+    samples = 100
+
+    [single_step_cases.parity]
+    loss_absolute_error = 0.0
+    maximum_gradient_absolute_error = 1.862645149230957e-9
+
+    [single_step_cases.training_step]
+    allocations = 0
+    median_ns = 685496.0
+    memory_bytes = 0
+    minimum_ns = 657956.0
+    p95_ns = 835250.5499999999
+    samples = 100
+[[single_step_cases]]
+batch_size = 255
+capacity = 256
+includes_view_construction = true
+index_type = "UnitRange{Int64}"
+name = "contiguous_view"
+precision = "Float32"
+zero_heap = true
+
+    [single_step_cases.backward]
+    allocations = 0
+    median_ns = 610584.5
+    memory_bytes = 0
+    minimum_ns = 594611.0
+    p95_ns = 1.0305519499999998e6
+    samples = 100
+
+    [single_step_cases.parity]
+    loss_absolute_error = 0.0
+    maximum_gradient_absolute_error = 1.862645149230957e-9
+
+    [single_step_cases.training_step]
+    allocations = 0
+    median_ns = 717923.5
+    memory_bytes = 0
+    minimum_ns = 671603.0
+    p95_ns = 799885.3500000001
+    samples = 100
+[[single_step_cases]]
+batch_size = 255
+capacity = 256
+includes_view_construction = true
+index_type = "SubArray{Int64, 1, Vector{Int64}, Tuple{UnitRange{Int64}}, true}"
+name = "shuffled_view"
+precision = "Float32"
+zero_heap = true
+
+    [single_step_cases.backward]
+    allocations = 0
+    median_ns = 612765.5
+    memory_bytes = 0
+    minimum_ns = 590299.0
+    p95_ns = 1.0617010999999999e6
+    samples = 100
+
+    [single_step_cases.parity]
+    loss_absolute_error = 0.0
+    maximum_gradient_absolute_error = 2.7939677238464355e-9
+
+    [single_step_cases.training_step]
+    allocations = 0
+    median_ns = 705613.0
+    memory_bytes = 0
+    minimum_ns = 669591.0
+    p95_ns = 790707.1999999997
+    samples = 100
+[[single_step_cases]]
+batch_size = 7
+capacity = 256
+context_type = "Matrix{Int32}"
+name = "dense"
+precision = "Float32"
+target_type = "Vector{Int32}"
+zero_heap = true
+
+    [single_step_cases.backward]
+    allocations = 0
+    median_ns = 95848.0
+    memory_bytes = 0
+    minimum_ns = 94023.0
+    p95_ns = 101636.15
+    samples = 100
+
+    [single_step_cases.parity]
+    loss_absolute_error = 0.0
+    maximum_gradient_absolute_error = 2.9802322387695312e-8
+
+    [single_step_cases.training_step]
+    allocations = 0
+    median_ns = 129434.0
+    memory_bytes = 0
+    minimum_ns = 127645.0
+    p95_ns = 134054.8
+    samples = 100
+[[single_step_cases]]
+batch_size = 7
+capacity = 256
+includes_view_construction = true
+index_type = "UnitRange{Int64}"
+name = "contiguous_view"
+precision = "Float32"
+zero_heap = true
+
+    [single_step_cases.backward]
+    allocations = 0
+    median_ns = 95825.0
+    memory_bytes = 0
+    minimum_ns = 94076.0
+    p95_ns = 101088.5
+    samples = 100
+
+    [single_step_cases.parity]
+    loss_absolute_error = 0.0
+    maximum_gradient_absolute_error = 1.4901161193847656e-8
+
+    [single_step_cases.training_step]
+    allocations = 0
+    median_ns = 129832.5
+    memory_bytes = 0
+    minimum_ns = 128284.0
+    p95_ns = 133745.7
+    samples = 100
+[[single_step_cases]]
+batch_size = 7
+capacity = 256
+includes_view_construction = true
+index_type = "SubArray{Int64, 1, Vector{Int64}, Tuple{UnitRange{Int64}}, true}"
+name = "shuffled_view"
+precision = "Float32"
+zero_heap = true
+
+    [single_step_cases.backward]
+    allocations = 0
+    median_ns = 97262.0
+    memory_bytes = 0
+    minimum_ns = 95224.0
+    p95_ns = 101215.25
+    samples = 100
+
+    [single_step_cases.parity]
+    loss_absolute_error = 0.0
+    maximum_gradient_absolute_error = 1.4901161193847656e-8
+
+    [single_step_cases.training_step]
+    allocations = 0
+    median_ns = 130570.5
+    memory_bytes = 0
+    minimum_ns = 128361.0
+    p95_ns = 148600.75
+    samples = 100
+[[single_step_cases]]
+batch_size = 1
+capacity = 256
+context_type = "Matrix{Int32}"
+name = "dense"
+precision = "Float32"
+target_type = "Vector{Int32}"
+zero_heap = true
+
+    [single_step_cases.backward]
+    allocations = 0
+    median_ns = 63774.0
+    memory_bytes = 0
+    minimum_ns = 61576.0
+    p95_ns = 68087.90000000001
+    samples = 100
+
+    [single_step_cases.parity]
+    loss_absolute_error = 0.0
+    maximum_gradient_absolute_error = 0.0
+
+    [single_step_cases.training_step]
+    allocations = 0
+    median_ns = 97657.0
+    memory_bytes = 0
+    minimum_ns = 95099.0
+    p95_ns = 108730.65
+    samples = 100
+[[single_step_cases]]
+batch_size = 1
+capacity = 256
+includes_view_construction = true
+index_type = "UnitRange{Int64}"
+name = "contiguous_view"
+precision = "Float32"
+zero_heap = true
+
+    [single_step_cases.backward]
+    allocations = 0
+    median_ns = 63481.0
+    memory_bytes = 0
+    minimum_ns = 61063.0
+    p95_ns = 69036.8
+    samples = 100
+
+    [single_step_cases.parity]
+    loss_absolute_error = 0.0
+    maximum_gradient_absolute_error = 0.0
+
+    [single_step_cases.training_step]
+    allocations = 0
+    median_ns = 97268.5
+    memory_bytes = 0
+    minimum_ns = 95427.0
+    p95_ns = 103218.34999999998
+    samples = 100
+[[single_step_cases]]
+batch_size = 1
+capacity = 256
+includes_view_construction = true
+index_type = "SubArray{Int64, 1, Vector{Int64}, Tuple{UnitRange{Int64}}, true}"
+name = "shuffled_view"
+precision = "Float32"
+zero_heap = true
+
+    [single_step_cases.backward]
+    allocations = 0
+    median_ns = 64745.0
+    memory_bytes = 0
+    minimum_ns = 62885.0
+    p95_ns = 68429.40000000001
+    samples = 100
+
+    [single_step_cases.parity]
+    loss_absolute_error = 0.0
+    maximum_gradient_absolute_error = 0.0
+
+    [single_step_cases.training_step]
+    allocations = 0
+    median_ns = 97496.0
+    memory_bytes = 0
+    minimum_ns = 95715.0
+    p95_ns = 102571.8
+    samples = 100
+[[single_step_cases]]
+batch_size = 32
+capacity = 32
+context_type = "Matrix{Int32}"
+name = "dense"
+precision = "Float64"
+target_type = "Vector{Int32}"
+zero_heap = true
+
+    [single_step_cases.backward]
+    allocations = 0
+    median_ns = 247591.0
+    memory_bytes = 0
+    minimum_ns = 239906.0
+    p95_ns = 269578.4
+    samples = 100
+
+    [single_step_cases.parity]
+    loss_absolute_error = 0.0
+    maximum_gradient_absolute_error = 0.0
+
+    [single_step_cases.training_step]
+    allocations = 0
+    median_ns = 334049.5
+    memory_bytes = 0
+    minimum_ns = 325773.0
+    p95_ns = 348310.65
+    samples = 100
+[[single_step_cases]]
+batch_size = 32
+capacity = 32
+includes_view_construction = true
+index_type = "UnitRange{Int64}"
+name = "contiguous_view"
+precision = "Float64"
+zero_heap = true
+
+    [single_step_cases.backward]
+    allocations = 0
+    median_ns = 247245.0
+    memory_bytes = 0
+    minimum_ns = 240389.0
+    p95_ns = 258385.8
+    samples = 100
+
+    [single_step_cases.parity]
+    loss_absolute_error = 0.0
+    maximum_gradient_absolute_error = 0.0
+
+    [single_step_cases.training_step]
+    allocations = 0
+    median_ns = 349343.0
+    memory_bytes = 0
+    minimum_ns = 333515.0
+    p95_ns = 380926.2
+    samples = 100
+[[single_step_cases]]
+batch_size = 32
+capacity = 32
+includes_view_construction = true
+index_type = "SubArray{Int64, 1, Vector{Int64}, Tuple{UnitRange{Int64}}, true}"
+name = "shuffled_view"
+precision = "Float64"
+zero_heap = true
+
+    [single_step_cases.backward]
+    allocations = 0
+    median_ns = 212361.5
+    memory_bytes = 0
+    minimum_ns = 209265.0
+    p95_ns = 215753.0
+    samples = 100
+
+    [single_step_cases.parity]
+    loss_absolute_error = 0.0
+    maximum_gradient_absolute_error = 0.0
+
+    [single_step_cases.training_step]
+    allocations = 0
+    median_ns = 333955.0
+    memory_bytes = 0
+    minimum_ns = 294502.0
+    p95_ns = 348741.3
+    samples = 100
+[[single_step_cases]]
+batch_size = 31
+capacity = 32
+context_type = "Matrix{Int32}"
+name = "dense"
+precision = "Float64"
+target_type = "Vector{Int32}"
+zero_heap = true
+
+    [single_step_cases.backward]
+    allocations = 0
+    median_ns = 277973.0
+    memory_bytes = 0
+    minimum_ns = 272411.0
+    p95_ns = 305045.35
+    samples = 100
+
+    [single_step_cases.parity]
+    loss_absolute_error = 0.0
+    maximum_gradient_absolute_error = 6.938893903907228e-18
+
+    [single_step_cases.training_step]
+    allocations = 0
+    median_ns = 361990.5
+    memory_bytes = 0
+    minimum_ns = 327109.0
+    p95_ns = 390477.55
+    samples = 100
+[[single_step_cases]]
+batch_size = 31
+capacity = 32
+includes_view_construction = true
+index_type = "UnitRange{Int64}"
+name = "contiguous_view"
+precision = "Float64"
+zero_heap = true
+
+    [single_step_cases.backward]
+    allocations = 0
+    median_ns = 280278.5
+    memory_bytes = 0
+    minimum_ns = 272915.0
+    p95_ns = 288047.69999999995
+    samples = 100
+
+    [single_step_cases.parity]
+    loss_absolute_error = 0.0
+    maximum_gradient_absolute_error = 6.938893903907228e-18
+
+    [single_step_cases.training_step]
+    allocations = 0
+    median_ns = 366522.5
+    memory_bytes = 0
+    minimum_ns = 357464.0
+    p95_ns = 389573.80000000005
+    samples = 100
+[[single_step_cases]]
+batch_size = 31
+capacity = 32
+includes_view_construction = true
+index_type = "SubArray{Int64, 1, Vector{Int64}, Tuple{UnitRange{Int64}}, true}"
+name = "shuffled_view"
+precision = "Float64"
+zero_heap = true
+
+    [single_step_cases.backward]
+    allocations = 0
+    median_ns = 278360.5
+    memory_bytes = 0
+    minimum_ns = 272357.0
+    p95_ns = 290664.05
+    samples = 100
+
+    [single_step_cases.parity]
+    loss_absolute_error = 0.0
+    maximum_gradient_absolute_error = 6.938893903907228e-18
+
+    [single_step_cases.training_step]
+    allocations = 0
+    median_ns = 365958.5
+    memory_bytes = 0
+    minimum_ns = 358102.0
+    p95_ns = 397098.15
+    samples = 100
+[[single_step_cases]]
+batch_size = 7
+capacity = 32
+context_type = "Matrix{Int32}"
+name = "dense"
+precision = "Float64"
+target_type = "Vector{Int32}"
+zero_heap = true
+
+    [single_step_cases.backward]
+    allocations = 0
+    median_ns = 140929.0
+    memory_bytes = 0
+    minimum_ns = 138104.0
+    p95_ns = 144000.75
+    samples = 100
+
+    [single_step_cases.parity]
+    loss_absolute_error = 0.0
+    maximum_gradient_absolute_error = 2.7755575615628914e-17
+
+    [single_step_cases.training_step]
+    allocations = 0
+    median_ns = 180057.5
+    memory_bytes = 0
+    minimum_ns = 177175.0
+    p95_ns = 185452.09999999998
+    samples = 100
+[[single_step_cases]]
+batch_size = 7
+capacity = 32
+includes_view_construction = true
+index_type = "UnitRange{Int64}"
+name = "contiguous_view"
+precision = "Float64"
+zero_heap = true
+
+    [single_step_cases.backward]
+    allocations = 0
+    median_ns = 142086.5
+    memory_bytes = 0
+    minimum_ns = 137794.0
+    p95_ns = 146505.25
+    samples = 100
+
+    [single_step_cases.parity]
+    loss_absolute_error = 0.0
+    maximum_gradient_absolute_error = 2.7755575615628914e-17
+
+    [single_step_cases.training_step]
+    allocations = 0
+    median_ns = 179992.0
+    memory_bytes = 0
+    minimum_ns = 176656.0
+    p95_ns = 183979.35
+    samples = 100
+[[single_step_cases]]
+batch_size = 7
+capacity = 32
+includes_view_construction = true
+index_type = "SubArray{Int64, 1, Vector{Int64}, Tuple{UnitRange{Int64}}, true}"
+name = "shuffled_view"
+precision = "Float64"
+zero_heap = true
+
+    [single_step_cases.backward]
+    allocations = 0
+    median_ns = 141929.0
+    memory_bytes = 0
+    minimum_ns = 138756.0
+    p95_ns = 163825.5
+    samples = 100
+
+    [single_step_cases.parity]
+    loss_absolute_error = 0.0
+    maximum_gradient_absolute_error = 2.7755575615628914e-17
+
+    [single_step_cases.training_step]
+    allocations = 0
+    median_ns = 180712.0
+    memory_bytes = 0
+    minimum_ns = 176922.0
+    p95_ns = 208581.1
+    samples = 100
+[[single_step_cases]]
+batch_size = 1
+capacity = 32
+context_type = "Matrix{Int32}"
+name = "dense"
+precision = "Float64"
+target_type = "Vector{Int32}"
+zero_heap = true
+
+    [single_step_cases.backward]
+    allocations = 0
+    median_ns = 67378.5
+    memory_bytes = 0
+    minimum_ns = 65693.0
+    p95_ns = 69868.65
+    samples = 100
+
+    [single_step_cases.parity]
+    loss_absolute_error = 0.0
+    maximum_gradient_absolute_error = 0.0
+
+    [single_step_cases.training_step]
+    allocations = 0
+    median_ns = 105093.0
+    memory_bytes = 0
+    minimum_ns = 102674.0
+    p95_ns = 112697.0
+    samples = 100
+[[single_step_cases]]
+batch_size = 1
+capacity = 32
+includes_view_construction = true
+index_type = "UnitRange{Int64}"
+name = "contiguous_view"
+precision = "Float64"
+zero_heap = true
+
+    [single_step_cases.backward]
+    allocations = 0
+    median_ns = 67076.5
+    memory_bytes = 0
+    minimum_ns = 62697.0
+    p95_ns = 72282.79999999999
+    samples = 100
+
+    [single_step_cases.parity]
+    loss_absolute_error = 0.0
+    maximum_gradient_absolute_error = 0.0
+
+    [single_step_cases.training_step]
+    allocations = 0
+    median_ns = 104894.0
+    memory_bytes = 0
+    minimum_ns = 102657.0
+    p95_ns = 109506.8
+    samples = 100
+[[single_step_cases]]
+batch_size = 1
+capacity = 32
+includes_view_construction = true
+index_type = "SubArray{Int64, 1, Vector{Int64}, Tuple{UnitRange{Int64}}, true}"
+name = "shuffled_view"
+precision = "Float64"
+zero_heap = true
+
+    [single_step_cases.backward]
+    allocations = 0
+    median_ns = 67547.0
+    memory_bytes = 0
+    minimum_ns = 63323.0
+    p95_ns = 69658.55
+    samples = 100
+
+    [single_step_cases.parity]
+    loss_absolute_error = 0.0
+    maximum_gradient_absolute_error = 0.0
+
+    [single_step_cases.training_step]
+    allocations = 0
+    median_ns = 105237.5
+    memory_bytes = 0
+    minimum_ns = 102502.0
+    p95_ns = 110164.55
+    samples = 100
+[[single_step_cases]]
+batch_size = 256
+capacity = 256
+context_type = "Matrix{Int32}"
+name = "dense"
+precision = "Float64"
+target_type = "Vector{Int32}"
+zero_heap = true
+
+    [single_step_cases.backward]
+    allocations = 0
+    median_ns = 902731.0
+    memory_bytes = 0
+    minimum_ns = 879899.0
+    p95_ns = 1.07655415e6
+    samples = 100
+
+    [single_step_cases.parity]
+    loss_absolute_error = 0.0
+    maximum_gradient_absolute_error = 0.0
+
+    [single_step_cases.training_step]
+    allocations = 0
+    median_ns = 1.0094375e6
+    memory_bytes = 0
+    minimum_ns = 985819.0
+    p95_ns = 1.0823233499999999e6
+    samples = 100
+[[single_step_cases]]
+batch_size = 256
+capacity = 256
+includes_view_construction = true
+index_type = "UnitRange{Int64}"
+name = "contiguous_view"
+precision = "Float64"
+zero_heap = true
+
+    [single_step_cases.backward]
+    allocations = 0
+    median_ns = 934028.0
+    memory_bytes = 0
+    minimum_ns = 895510.0
+    p95_ns = 1.04142695e6
+    samples = 100
+
+    [single_step_cases.parity]
+    loss_absolute_error = 0.0
+    maximum_gradient_absolute_error = 0.0
+
+    [single_step_cases.training_step]
+    allocations = 0
+    median_ns = 1.08756e6
+    memory_bytes = 0
+    minimum_ns = 1.005522e6
+    p95_ns = 1.17218845e6
+    samples = 100
+[[single_step_cases]]
+batch_size = 256
+capacity = 256
+includes_view_construction = true
+index_type = "SubArray{Int64, 1, Vector{Int64}, Tuple{UnitRange{Int64}}, true}"
+name = "shuffled_view"
+precision = "Float64"
+zero_heap = true
+
+    [single_step_cases.backward]
+    allocations = 0
+    median_ns = 929068.5
+    memory_bytes = 0
+    minimum_ns = 898913.0
+    p95_ns = 1.0857005e6
+    samples = 100
+
+    [single_step_cases.parity]
+    loss_absolute_error = 0.0
+    maximum_gradient_absolute_error = 0.0
+
+    [single_step_cases.training_step]
+    allocations = 0
+    median_ns = 1.029916e6
+    memory_bytes = 0
+    minimum_ns = 1.003692e6
+    p95_ns = 1.10528015e6
+    samples = 100
+[[single_step_cases]]
+batch_size = 255
+capacity = 256
+context_type = "Matrix{Int32}"
+name = "dense"
+precision = "Float64"
+target_type = "Vector{Int32}"
+zero_heap = true
+
+    [single_step_cases.backward]
+    allocations = 0
+    median_ns = 964967.0
+    memory_bytes = 0
+    minimum_ns = 891379.0
+    p95_ns = 1.0475764499999997e6
+    samples = 100
+
+    [single_step_cases.parity]
+    loss_absolute_error = 0.0
+    maximum_gradient_absolute_error = 3.469446951953614e-18
+
+    [single_step_cases.training_step]
+    allocations = 0
+    median_ns = 1.0271785e6
+    memory_bytes = 0
+    minimum_ns = 996784.0
+    p95_ns = 1.1586053e6
+    samples = 100
+[[single_step_cases]]
+batch_size = 255
+capacity = 256
+includes_view_construction = true
+index_type = "UnitRange{Int64}"
+name = "contiguous_view"
+precision = "Float64"
+zero_heap = true
+
+    [single_step_cases.backward]
+    allocations = 0
+    median_ns = 938553.0
+    memory_bytes = 0
+    minimum_ns = 899593.0
+    p95_ns = 1.0075777e6
+    samples = 100
+
+    [single_step_cases.parity]
+    loss_absolute_error = 0.0
+    maximum_gradient_absolute_error = 3.0357660829594124e-18
+
+    [single_step_cases.training_step]
+    allocations = 0
+    median_ns = 1.0259835e6
+    memory_bytes = 0
+    minimum_ns = 1.007047e6
+    p95_ns = 1.10831975e6
+    samples = 100
+[[single_step_cases]]
+batch_size = 255
+capacity = 256
+includes_view_construction = true
+index_type = "SubArray{Int64, 1, Vector{Int64}, Tuple{UnitRange{Int64}}, true}"
+name = "shuffled_view"
+precision = "Float64"
+zero_heap = true
+
+    [single_step_cases.backward]
+    allocations = 0
+    median_ns = 968962.0
+    memory_bytes = 0
+    minimum_ns = 916023.0
+    p95_ns = 1.4007212e6
+    samples = 100
+
+    [single_step_cases.parity]
+    loss_absolute_error = 0.0
+    maximum_gradient_absolute_error = 3.469446951953614e-18
+
+    [single_step_cases.training_step]
+    allocations = 0
+    median_ns = 1.092312e6
+    memory_bytes = 0
+    minimum_ns = 996416.0
+    p95_ns = 1.53931545e6
+    samples = 100
+[[single_step_cases]]
+batch_size = 7
+capacity = 256
+context_type = "Matrix{Int32}"
+name = "dense"
+precision = "Float64"
+target_type = "Vector{Int32}"
+zero_heap = true
+
+    [single_step_cases.backward]
+    allocations = 0
+    median_ns = 140290.5
+    memory_bytes = 0
+    minimum_ns = 137034.0
+    p95_ns = 145614.55
+    samples = 100
+
+    [single_step_cases.parity]
+    loss_absolute_error = 0.0
+    maximum_gradient_absolute_error = 2.7755575615628914e-17
+
+    [single_step_cases.training_step]
+    allocations = 0
+    median_ns = 178976.0
+    memory_bytes = 0
+    minimum_ns = 176598.0
+    p95_ns = 183695.15
+    samples = 100
+[[single_step_cases]]
+batch_size = 7
+capacity = 256
+includes_view_construction = true
+index_type = "UnitRange{Int64}"
+name = "contiguous_view"
+precision = "Float64"
+zero_heap = true
+
+    [single_step_cases.backward]
+    allocations = 0
+    median_ns = 141654.5
+    memory_bytes = 0
+    minimum_ns = 137149.0
+    p95_ns = 144942.34999999998
+    samples = 100
+
+    [single_step_cases.parity]
+    loss_absolute_error = 0.0
+    maximum_gradient_absolute_error = 2.7755575615628914e-17
+
+    [single_step_cases.training_step]
+    allocations = 0
+    median_ns = 182570.0
+    memory_bytes = 0
+    minimum_ns = 177707.0
+    p95_ns = 210417.0
+    samples = 100
+[[single_step_cases]]
+batch_size = 7
+capacity = 256
+includes_view_construction = true
+index_type = "SubArray{Int64, 1, Vector{Int64}, Tuple{UnitRange{Int64}}, true}"
+name = "shuffled_view"
+precision = "Float64"
+zero_heap = true
+
+    [single_step_cases.backward]
+    allocations = 0
+    median_ns = 141901.0
+    memory_bytes = 0
+    minimum_ns = 137943.0
+    p95_ns = 151621.59999999998
+    samples = 100
+
+    [single_step_cases.parity]
+    loss_absolute_error = 0.0
+    maximum_gradient_absolute_error = 5.551115123125783e-17
+
+    [single_step_cases.training_step]
+    allocations = 0
+    median_ns = 179771.0
+    memory_bytes = 0
+    minimum_ns = 176505.0
+    p95_ns = 190751.9
+    samples = 100
+[[single_step_cases]]
+batch_size = 1
+capacity = 256
+context_type = "Matrix{Int32}"
+name = "dense"
+precision = "Float64"
+target_type = "Vector{Int32}"
+zero_heap = true
+
+    [single_step_cases.backward]
+    allocations = 0
+    median_ns = 67411.0
+    memory_bytes = 0
+    minimum_ns = 64358.0
+    p95_ns = 69517.35
+    samples = 100
+
+    [single_step_cases.parity]
+    loss_absolute_error = 0.0
+    maximum_gradient_absolute_error = 0.0
+
+    [single_step_cases.training_step]
+    allocations = 0
+    median_ns = 104805.0
+    memory_bytes = 0
+    minimum_ns = 102433.0
+    p95_ns = 110721.35
+    samples = 100
+[[single_step_cases]]
+batch_size = 1
+capacity = 256
+includes_view_construction = true
+index_type = "UnitRange{Int64}"
+name = "contiguous_view"
+precision = "Float64"
+zero_heap = true
+
+    [single_step_cases.backward]
+    allocations = 0
+    median_ns = 67300.5
+    memory_bytes = 0
+    minimum_ns = 63296.0
+    p95_ns = 68930.15
+    samples = 100
+
+    [single_step_cases.parity]
+    loss_absolute_error = 0.0
+    maximum_gradient_absolute_error = 0.0
+
+    [single_step_cases.training_step]
+    allocations = 0
+    median_ns = 105089.0
+    memory_bytes = 0
+    minimum_ns = 102083.0
+    p95_ns = 111470.85
+    samples = 100
+[[single_step_cases]]
+batch_size = 1
+capacity = 256
+includes_view_construction = true
+index_type = "SubArray{Int64, 1, Vector{Int64}, Tuple{UnitRange{Int64}}, true}"
+name = "shuffled_view"
+precision = "Float64"
+zero_heap = true
+
+    [single_step_cases.backward]
+    allocations = 0
+    median_ns = 66931.0
+    memory_bytes = 0
+    minimum_ns = 62346.0
+    p95_ns = 68557.7
+    samples = 100
+
+    [single_step_cases.parity]
+    loss_absolute_error = 0.0
+    maximum_gradient_absolute_error = 0.0
+
+    [single_step_cases.training_step]
+    allocations = 0
+    median_ns = 105168.5
+    memory_bytes = 0
+    minimum_ns = 102738.0
+    p95_ns = 109520.7
+    samples = 100

@@ -1,0 +1,960 @@
+hardware_threads = 20
+experiment_name = "softmax-comparison"
+cpu = "arrowlake-s"
+elapsed_seconds = 209.926
+blas_threads = 10
+started_at = "2026-12-02T13:46:00.996"
+blas_vendor = "lbt"
+seconds_per_trial = 10.0
+operating_system = "Linux"
+model_version = "0.2"
+kernel = "fused_softmax_cross_entropy!"
+kernel_sha256 = "b2e095453254137f70f43d0d39025dc8cf08649ba15936dcf0534cdba20de54f"
+experiment_id = "021B"
+requested_samples = 1000
+julia_version = "1.12.6"
+architecture = "x86_64"
+evaluations_per_sample = 1
+git_revision = "4125a4ae169a34898a250f190b12d3b09082490d"
+git_dirty = true
+julia_threads = 1
+benchmarktools_version = "1.8.0"
+seed = 42
+completed_at = "2026-12-02T13:49:30.922"
+
+[[configurations]]
+elements = 2080
+vocabulary_size = 65
+batch_size = 32
+matrix_bytes = 8320
+speedup_vs_allocating = 5.960791925465839
+precision = "Float32"
+execution_order = ["allocating", "buffered", "optimized"]
+speedup_vs_buffered = 3.935041407867495
+
+    [configurations.performance.allocating]
+    median_ns = 23032.5
+    maximum_ns = 61361.0
+    minimum_ns = 15005.0
+    mean_ns = 22654.82
+    allocations = 15
+    allocated_bytes = 25704
+    median_gc_ns = 0.0
+    stddev_ns = 2783.603327272045
+    examples_per_second = 1.389341148377293e6
+    samples = 1000
+    elements_per_second = 9.030717464452404e7
+    p95_ns = 26104.3
+
+    [configurations.performance.buffered]
+    median_ns = 15205.0
+    maximum_ns = 32051.0
+    minimum_ns = 15080.0
+    mean_ns = 15360.357
+    allocations = 6
+    allocated_bytes = 480
+    median_gc_ns = 0.0
+    stddev_ns = 723.228715933625
+    examples_per_second = 2.1045708648470896e6
+    samples = 1000
+    elements_per_second = 1.3679710621506083e8
+    p95_ns = 15790.15
+
+    [configurations.performance.optimized]
+    median_ns = 3864.0
+    maximum_ns = 8138.0
+    minimum_ns = 3817.0
+    mean_ns = 3882.334
+    allocations = 0
+    allocated_bytes = 0
+    median_gc_ns = 0.0
+    stddev_ns = 184.71709299358307
+    examples_per_second = 8.281573498964803e6
+    samples = 1000
+    elements_per_second = 5.383022774327122e8
+    p95_ns = 3901.0499999999997
+
+    [configurations.numerical_accuracy.allocating]
+    mean_gradient_error = 1.6002186402642644e-9
+    finite_loss = true
+    absolute_loss_error = 6.916726746908353e-9
+    maximum_gradient_error = 3.01842496552851e-8
+    maximum_conservation_error = 2.1106097847223282e-7
+    loss = 4.6226776689291
+    finite_gradients = true
+
+    [configurations.numerical_accuracy.buffered]
+    mean_gradient_error = 1.6002186402642644e-9
+    finite_loss = true
+    absolute_loss_error = 6.916726746908353e-9
+    maximum_gradient_error = 3.01842496552851e-8
+    maximum_conservation_error = 2.1106097847223282e-7
+    loss = 4.6226776689291
+    finite_gradients = true
+
+    [configurations.numerical_accuracy.optimized]
+    mean_gradient_error = 9.672624284355888e-10
+    finite_loss = true
+    absolute_loss_error = 4.00661726018825e-9
+    maximum_gradient_error = 3.071635035212239e-8
+    maximum_conservation_error = 5.704350769519806e-8
+    loss = 4.6226776660189905
+    finite_gradients = true
+[[configurations]]
+elements = 16640
+vocabulary_size = 65
+batch_size = 256
+matrix_bytes = 66560
+speedup_vs_allocating = 4.042644026292048
+precision = "Float32"
+execution_order = ["buffered", "optimized", "allocating"]
+speedup_vs_buffered = 3.8682175538084804
+
+    [configurations.performance.allocating]
+    median_ns = 125467.5
+    maximum_ns = 1.365641e6
+    minimum_ns = 114154.0
+    mean_ns = 149125.884
+    allocations = 15
+    allocated_bytes = 202280
+    median_gc_ns = 0.0
+    stddev_ns = 50726.291851588605
+    examples_per_second = 2.0403690198657024e6
+    samples = 1000
+    elements_per_second = 1.3262398629127064e8
+    p95_ns = 185990.65000000002
+
+    [configurations.performance.buffered]
+    median_ns = 120054.0
+    maximum_ns = 223565.0
+    minimum_ns = 119468.0
+    mean_ns = 122347.627
+    allocations = 6
+    allocated_bytes = 2336
+    median_gc_ns = 0.0
+    stddev_ns = 8586.87402224296
+    examples_per_second = 2.132373765139021e6
+    samples = 1000
+    elements_per_second = 1.3860429473403636e8
+    p95_ns = 128067.34999999999
+
+    [configurations.performance.optimized]
+    median_ns = 31036.0
+    maximum_ns = 55368.0
+    minimum_ns = 30855.0
+    mean_ns = 31263.736
+    allocations = 0
+    allocated_bytes = 0
+    median_gc_ns = 0.0
+    stddev_ns = 1057.5637646515695
+    examples_per_second = 8.248485629591443e6
+    samples = 1000
+    elements_per_second = 5.3615156592344373e8
+    p95_ns = 32793.25
+
+    [configurations.numerical_accuracy.allocating]
+    mean_gradient_error = 1.7736366426506583e-9
+    finite_loss = true
+    absolute_loss_error = 8.940950202429576e-9
+    maximum_gradient_error = 8.484377855833003e-8
+    maximum_conservation_error = 3.387685865163803e-7
+    loss = 4.653567033819854
+    finite_gradients = true
+
+    [configurations.numerical_accuracy.buffered]
+    mean_gradient_error = 1.7736366426506583e-9
+    finite_loss = true
+    absolute_loss_error = 8.940950202429576e-9
+    maximum_gradient_error = 8.484377855833003e-8
+    maximum_conservation_error = 3.387685865163803e-7
+    loss = 4.653567033819854
+    finite_gradients = true
+
+    [configurations.numerical_accuracy.optimized]
+    mean_gradient_error = 9.240738520617929e-10
+    finite_loss = true
+    absolute_loss_error = 4.8932413676539e-9
+    maximum_gradient_error = 3.063173348305526e-8
+    maximum_conservation_error = 8.085044100880623e-8
+    loss = 4.653567037867563
+    finite_gradients = true
+[[configurations]]
+elements = 131072
+vocabulary_size = 256
+batch_size = 512
+matrix_bytes = 524288
+speedup_vs_allocating = 3.082189004203324
+precision = "Float32"
+execution_order = ["optimized", "allocating", "buffered"]
+speedup_vs_buffered = 3.314661676456678
+
+    [configurations.performance.allocating]
+    median_ns = 752706.0
+    maximum_ns = 5.425028e6
+    minimum_ns = 721294.0
+    mean_ns = 864953.033
+    allocations = 17
+    allocated_bytes = 1577464
+    median_gc_ns = 0.0
+    stddev_ns = 320081.40840664884
+    examples_per_second = 680212.4601105876
+    samples = 1000
+    elements_per_second = 1.7413438978831044e8
+    p95_ns = 1.6921707999999998e6
+
+    [configurations.performance.buffered]
+    median_ns = 809478.5
+    maximum_ns = 986905.0
+    minimum_ns = 798545.0
+    mean_ns = 814123.754
+    allocations = 8
+    allocated_bytes = 4336
+    median_gc_ns = 0.0
+    stddev_ns = 18932.488407219058
+    examples_per_second = 632505.989967615
+    samples = 1000
+    elements_per_second = 1.6192153343170944e8
+    p95_ns = 845769.9
+
+    [configurations.performance.optimized]
+    median_ns = 244211.5
+    maximum_ns = 349529.0
+    minimum_ns = 232805.0
+    mean_ns = 242640.839
+    allocations = 0
+    allocated_bytes = 0
+    median_gc_ns = 0.0
+    stddev_ns = 8167.087821315441
+    examples_per_second = 2.0965433650749454e6
+    samples = 1000
+    elements_per_second = 5.36715101459186e8
+    p95_ns = 250746.5
+
+    [configurations.numerical_accuracy.allocating]
+    mean_gradient_error = 5.05415228120191e-10
+    finite_loss = true
+    absolute_loss_error = 1.3319152003532508e-8
+    maximum_gradient_error = 3.5420397614949195e-8
+    maximum_conservation_error = 4.974936018697917e-7
+    loss = 6.113547952380031
+    finite_gradients = true
+
+    [configurations.numerical_accuracy.buffered]
+    mean_gradient_error = 5.05415228120191e-10
+    finite_loss = true
+    absolute_loss_error = 1.3319152003532508e-8
+    maximum_gradient_error = 3.5420397614949195e-8
+    maximum_conservation_error = 4.974936018697917e-7
+    loss = 6.113547952380031
+    finite_gradients = true
+
+    [configurations.numerical_accuracy.optimized]
+    mean_gradient_error = 2.624098615399204e-10
+    finite_loss = true
+    absolute_loss_error = 7.872928975416471e-10
+    maximum_gradient_error = 2.999648274215616e-8
+    maximum_conservation_error = 7.868948159739375e-8
+    loss = 6.113547966486476
+    finite_gradients = true
+[[configurations]]
+elements = 1048576
+vocabulary_size = 4096
+batch_size = 256
+matrix_bytes = 4194304
+speedup_vs_allocating = 4.6855044115673845
+precision = "Float32"
+execution_order = ["allocating", "buffered", "optimized"]
+speedup_vs_buffered = 5.085460813327526
+
+    [configurations.performance.allocating]
+    median_ns = 5.95384e6
+    maximum_ns = 3.3724179e8
+    minimum_ns = 5.83171e6
+    mean_ns = 1.0631951560699588e7
+    allocations = 15
+    allocated_bytes = 12585512
+    median_gc_ns = 0.0
+    stddev_ns = 3.2459355682438362e7
+    examples_per_second = 42997.460462491435
+    samples = 972
+    elements_per_second = 1.7611759805436492e8
+    p95_ns = 1.0460936649999999e7
+
+    [configurations.performance.buffered]
+    median_ns = 6.462062e6
+    maximum_ns = 7.227271e6
+    minimum_ns = 6.39494e6
+    mean_ns = 6.484880287e6
+    allocations = 6
+    allocated_bytes = 2336
+    median_gc_ns = 0.0
+    stddev_ns = 86356.77264283694
+    examples_per_second = 39615.83779295216
+    samples = 1000
+    elements_per_second = 1.6226647159993204e8
+    p95_ns = 6.64501495e6
+
+    [configurations.performance.optimized]
+    median_ns = 1.2706935e6
+    maximum_ns = 1.519133e6
+    minimum_ns = 1.25803e6
+    mean_ns = 1.276902355e6
+    allocations = 0
+    allocated_bytes = 0
+    median_gc_ns = 0.0
+    stddev_ns = 21685.817674530397
+    examples_per_second = 201464.7906831978
+    samples = 1000
+    elements_per_second = 8.251997826383781e8
+    p95_ns = 1.31361535e6
+
+    [configurations.numerical_accuracy.allocating]
+    mean_gradient_error = 2.6157544019015222e-11
+    finite_loss = true
+    absolute_loss_error = 8.217607927463177e-9
+    maximum_gradient_error = 2.9739551710150636e-8
+    maximum_conservation_error = 2.3345728550339118e-7
+    loss = 8.801370825618505
+    finite_gradients = true
+
+    [configurations.numerical_accuracy.buffered]
+    mean_gradient_error = 2.6157544019015222e-11
+    finite_loss = true
+    absolute_loss_error = 8.217607927463177e-9
+    maximum_gradient_error = 2.9739551710150636e-8
+    maximum_conservation_error = 2.3345728550339118e-7
+    loss = 8.801370825618505
+    finite_gradients = true
+
+    [configurations.numerical_accuracy.optimized]
+    mean_gradient_error = 2.013125203714226e-11
+    finite_loss = true
+    absolute_loss_error = 9.807354928170753e-9
+    maximum_gradient_error = 2.9739551710150636e-8
+    maximum_conservation_error = 7.821927283657715e-8
+    loss = 8.801370843643468
+    finite_gradients = true
+[[configurations]]
+elements = 4194304
+vocabulary_size = 32768
+batch_size = 128
+matrix_bytes = 16777216
+speedup_vs_allocating = 5.773605163146673
+precision = "Float32"
+execution_order = ["buffered", "optimized", "allocating"]
+speedup_vs_buffered = 4.995756876016946
+
+    [configurations.performance.allocating]
+    median_ns = 3.0178894e7
+    maximum_ns = 3.50664983e8
+    minimum_ns = 2.3707033e7
+    mean_ns = 4.458126803555556e7
+    allocations = 15
+    allocated_bytes = 50333160
+    median_gc_ns = 0.0
+    stddev_ns = 6.227112869635173e7
+    examples_per_second = 4241.374783317109
+    samples = 225
+    elements_per_second = 1.3898136889973503e8
+    p95_ns = 7.599759099999991e7
+
+    [configurations.performance.buffered]
+    median_ns = 2.6113046e7
+    maximum_ns = 2.7334149e7
+    minimum_ns = 2.5677691e7
+    mean_ns = 2.6119910942558747e7
+    allocations = 6
+    allocated_bytes = 1248
+    median_gc_ns = 0.0
+    stddev_ns = 252130.43480993801
+    examples_per_second = 4901.764428401038
+    samples = 383
+    elements_per_second = 1.606210167898452e8
+    p95_ns = 2.6557539799999997e7
+
+    [configurations.performance.optimized]
+    median_ns = 5.227045e6
+    maximum_ns = 5.760575e6
+    minimum_ns = 5.011153e6
+    mean_ns = 5.236612222e6
+    allocations = 0
+    allocated_bytes = 0
+    median_gc_ns = 0.0
+    stddev_ns = 115422.3572116196
+    examples_per_second = 24488.02334779976
+    samples = 1000
+    elements_per_second = 8.024235490607026e8
+    p95_ns = 5.419431449999999e6
+
+    [configurations.numerical_accuracy.allocating]
+    mean_gradient_error = 3.1220621910099024e-12
+    finite_loss = true
+    absolute_loss_error = 1.631103963006808e-8
+    maximum_gradient_error = 2.9707113435861743e-8
+    maximum_conservation_error = 1.3561503919845563e-7
+    loss = 10.916158601641655
+    finite_gradients = true
+
+    [configurations.numerical_accuracy.buffered]
+    mean_gradient_error = 3.1220621910099024e-12
+    finite_loss = true
+    absolute_loss_error = 1.631103963006808e-8
+    maximum_gradient_error = 2.9707113435861743e-8
+    maximum_conservation_error = 1.3561503919845563e-7
+    loss = 10.916158601641655
+    finite_gradients = true
+
+    [configurations.numerical_accuracy.optimized]
+    mean_gradient_error = 2.89113805967907e-12
+    finite_loss = true
+    absolute_loss_error = 5.850202100532442e-9
+    maximum_gradient_error = 2.9707113435861743e-8
+    maximum_conservation_error = 6.922496709194093e-8
+    loss = 10.916158623802897
+    finite_gradients = true
+[[configurations]]
+elements = 8388608
+vocabulary_size = 65536
+batch_size = 128
+matrix_bytes = 33554432
+speedup_vs_allocating = 7.581122669663646
+precision = "Float32"
+execution_order = ["optimized", "allocating", "buffered"]
+speedup_vs_buffered = 4.568925530623032
+
+    [configurations.performance.allocating]
+    median_ns = 8.6215097e7
+    maximum_ns = 3.91105181e8
+    minimum_ns = 7.2775153e7
+    mean_ns = 1.11271922e8
+    allocations = 15
+    allocated_bytes = 100672840
+    median_gc_ns = 0.0
+    stddev_ns = 8.135384146592556e7
+    examples_per_second = 1484.6587715374258
+    samples = 90
+    elements_per_second = 9.729859725147673e7
+    p95_ns = 3.8787182654999995e8
+
+    [configurations.performance.buffered]
+    median_ns = 5.195937e7
+    maximum_ns = 5.3784278e7
+    minimum_ns = 5.1017614e7
+    mean_ns = 5.200796023834197e7
+    allocations = 6
+    allocated_bytes = 1248
+    median_gc_ns = 0.0
+    stddev_ns = 460233.03035352525
+    examples_per_second = 2463.463279096725
+    samples = 193
+    elements_per_second = 1.6144552945888296e8
+    p95_ns = 5.28232126e7
+
+    [configurations.performance.optimized]
+    median_ns = 1.1372339e7
+    maximum_ns = 1.2326895e7
+    minimum_ns = 1.1002479e7
+    mean_ns = 1.1385727278725825e7
+    allocations = 0
+    allocated_bytes = 0
+    median_gc_ns = 0.0
+    stddev_ns = 180755.9790718268
+    examples_per_second = 11255.380269617359
+    samples = 879
+    elements_per_second = 7.376326013496432e8
+    p95_ns = 1.16943066e7
+
+    [configurations.numerical_accuracy.allocating]
+    mean_gradient_error = 1.522755946936852e-12
+    finite_loss = true
+    absolute_loss_error = 1.5589055379905403e-8
+    maximum_gradient_error = 2.9420627711829184e-8
+    maximum_conservation_error = 1.332452796987127e-7
+    loss = 11.650750301778316
+    finite_gradients = true
+
+    [configurations.numerical_accuracy.buffered]
+    mean_gradient_error = 1.522755946936852e-12
+    finite_loss = true
+    absolute_loss_error = 1.5589055379905403e-8
+    maximum_gradient_error = 2.9420627711829184e-8
+    maximum_conservation_error = 1.332452796987127e-7
+    loss = 11.650750301778316
+    finite_gradients = true
+
+    [configurations.numerical_accuracy.optimized]
+    mean_gradient_error = 1.4406921839729005e-12
+    finite_loss = true
+    absolute_loss_error = 1.2008912975147723e-8
+    maximum_gradient_error = 2.9420627711829184e-8
+    maximum_conservation_error = 7.67640244703216e-8
+    loss = 11.650750305358459
+    finite_gradients = true
+[[configurations]]
+elements = 2080
+vocabulary_size = 65
+batch_size = 32
+matrix_bytes = 16640
+speedup_vs_allocating = 2.7457577099011363
+precision = "Float64"
+execution_order = ["allocating", "buffered", "optimized"]
+speedup_vs_buffered = 2.338940534159658
+
+    [configurations.performance.allocating]
+    median_ns = 18608.0
+    maximum_ns = 48347.0
+    minimum_ns = 13951.0
+    mean_ns = 22816.301
+    allocations = 15
+    allocated_bytes = 50920
+    median_gc_ns = 0.0
+    stddev_ns = 8369.340648127485
+    examples_per_second = 1.7196904557179708e6
+    samples = 1000
+    elements_per_second = 1.117798796216681e8
+    p95_ns = 34106.15
+
+    [configurations.performance.buffered]
+    median_ns = 15851.0
+    maximum_ns = 36362.0
+    minimum_ns = 15296.0
+    mean_ns = 16252.765
+    allocations = 6
+    allocated_bytes = 736
+    median_gc_ns = 0.0
+    stddev_ns = 1490.8672656460737
+    examples_per_second = 2.0188000757050028e6
+    samples = 1000
+    elements_per_second = 1.3122200492082518e8
+    p95_ns = 18704.399999999998
+
+    [configurations.performance.optimized]
+    median_ns = 6777.0
+    maximum_ns = 15678.0
+    minimum_ns = 6702.0
+    mean_ns = 6850.584
+    allocations = 0
+    allocated_bytes = 0
+    median_gc_ns = 0.0
+    stddev_ns = 538.0129728398749
+    examples_per_second = 4.721853327431017e6
+    samples = 1000
+    elements_per_second = 3.069204662830161e8
+    p95_ns = 7022.05
+
+    [configurations.numerical_accuracy.allocating]
+    mean_gradient_error = 0.0
+    finite_loss = true
+    absolute_loss_error = 0.0
+    maximum_gradient_error = 0.0
+    maximum_conservation_error = 6.279698983036042e-16
+    loss = 4.480665844869606
+    finite_gradients = true
+
+    [configurations.numerical_accuracy.buffered]
+    mean_gradient_error = 0.0
+    finite_loss = true
+    absolute_loss_error = 0.0
+    maximum_gradient_error = 0.0
+    maximum_conservation_error = 6.279698983036042e-16
+    loss = 4.480665844869606
+    finite_gradients = true
+
+    [configurations.numerical_accuracy.optimized]
+    mean_gradient_error = 2.0918586290914433e-18
+    finite_loss = true
+    absolute_loss_error = 0.0
+    maximum_gradient_error = 5.551115123125783e-17
+    maximum_conservation_error = 3.2786273695961654e-16
+    loss = 4.480665844869606
+    finite_gradients = true
+[[configurations]]
+elements = 16640
+vocabulary_size = 65
+batch_size = 256
+matrix_bytes = 133120
+speedup_vs_allocating = 2.151315363032789
+precision = "Float64"
+execution_order = ["buffered", "optimized", "allocating"]
+speedup_vs_buffered = 2.3042512014667618
+
+    [configurations.performance.allocating]
+    median_ns = 116163.5
+    maximum_ns = 1.49566e6
+    minimum_ns = 111195.0
+    mean_ns = 158100.364
+    allocations = 17
+    allocated_bytes = 403960
+    median_gc_ns = 0.0
+    stddev_ns = 92735.88570227548
+    examples_per_second = 2.203790347226108e6
+    samples = 1000
+    elements_per_second = 1.4324637256969702e8
+    p95_ns = 268764.4
+
+    [configurations.performance.buffered]
+    median_ns = 124421.5
+    maximum_ns = 200397.0
+    minimum_ns = 123536.0
+    mean_ns = 126604.069
+    allocations = 8
+    allocated_bytes = 4336
+    median_gc_ns = 0.0
+    stddev_ns = 6002.750058784639
+    examples_per_second = 2.0575222128008422e6
+    samples = 1000
+    elements_per_second = 1.3373894383205475e8
+    p95_ns = 137401.44999999998
+
+    [configurations.performance.optimized]
+    median_ns = 53996.5
+    maximum_ns = 109568.0
+    minimum_ns = 53658.0
+    mean_ns = 54517.558
+    allocations = 0
+    allocated_bytes = 0
+    median_gc_ns = 0.0
+    stddev_ns = 3104.3619403407206
+    examples_per_second = 4.741048030890891e6
+    samples = 1000
+    elements_per_second = 3.081681220079079e8
+    p95_ns = 56720.85
+
+    [configurations.numerical_accuracy.allocating]
+    mean_gradient_error = 0.0
+    finite_loss = true
+    absolute_loss_error = 0.0
+    maximum_gradient_error = 0.0
+    maximum_conservation_error = 8.465450562766819e-16
+    loss = 4.688830256663184
+    finite_gradients = true
+
+    [configurations.numerical_accuracy.buffered]
+    mean_gradient_error = 0.0
+    finite_loss = true
+    absolute_loss_error = 0.0
+    maximum_gradient_error = 0.0
+    maximum_conservation_error = 8.465450562766819e-16
+    loss = 4.688830256663184
+    finite_gradients = true
+
+    [configurations.numerical_accuracy.optimized]
+    mean_gradient_error = 2.2758569899682725e-18
+    finite_loss = true
+    absolute_loss_error = 0.0
+    maximum_gradient_error = 1.1102230246251565e-16
+    maximum_conservation_error = 4.193694003173931e-16
+    loss = 4.688830256663184
+    finite_gradients = true
+[[configurations]]
+elements = 131072
+vocabulary_size = 256
+batch_size = 512
+matrix_bytes = 1048576
+speedup_vs_allocating = 2.036608406644175
+precision = "Float64"
+execution_order = ["optimized", "allocating", "buffered"]
+speedup_vs_buffered = 2.2756976596947713
+
+    [configurations.performance.allocating]
+    median_ns = 812231.0
+    maximum_ns = 3.11940329e8
+    minimum_ns = 768203.0
+    mean_ns = 1.31784225e6
+    allocations = 17
+    allocated_bytes = 3154424
+    median_gc_ns = 0.0
+    stddev_ns = 9.934225665105535e6
+    examples_per_second = 630362.5446455503
+    samples = 1000
+    elements_per_second = 1.6137281142926088e8
+    p95_ns = 2.0276595499999998e6
+
+    [configurations.performance.buffered]
+    median_ns = 907583.5
+    maximum_ns = 1.486326e6
+    minimum_ns = 900309.0
+    mean_ns = 919003.926
+    allocations = 8
+    allocated_bytes = 8432
+    median_gc_ns = 0.0
+    stddev_ns = 29764.34422077066
+    examples_per_second = 564135.4211485775
+    samples = 1000
+    elements_per_second = 1.4441866781403583e8
+    p95_ns = 971960.0
+
+    [configurations.performance.optimized]
+    median_ns = 398815.5
+    maximum_ns = 593432.0
+    minimum_ns = 395437.0
+    mean_ns = 400882.987
+    allocations = 0
+    allocated_bytes = 0
+    median_gc_ns = 0.0
+    stddev_ns = 12250.983124746806
+    examples_per_second = 1.283801657658742e6
+    samples = 1000
+    elements_per_second = 3.2865322436063796e8
+    p95_ns = 412429.3
+
+    [configurations.numerical_accuracy.allocating]
+    mean_gradient_error = 0.0
+    finite_loss = true
+    absolute_loss_error = 0.0
+    maximum_gradient_error = 0.0
+    maximum_conservation_error = 7.37257477290143e-16
+    loss = 6.041812843122436
+    finite_gradients = true
+
+    [configurations.numerical_accuracy.buffered]
+    mean_gradient_error = 0.0
+    finite_loss = true
+    absolute_loss_error = 0.0
+    maximum_gradient_error = 0.0
+    maximum_conservation_error = 7.37257477290143e-16
+    loss = 6.041812843122436
+    finite_gradients = true
+
+    [configurations.numerical_accuracy.optimized]
+    mean_gradient_error = 6.222559732736946e-19
+    finite_loss = true
+    absolute_loss_error = 0.0
+    maximum_gradient_error = 4.163336342344337e-17
+    maximum_conservation_error = 4.527628272299467e-16
+    loss = 6.041812843122436
+    finite_gradients = true
+[[configurations]]
+elements = 1048576
+vocabulary_size = 4096
+batch_size = 256
+matrix_bytes = 8388608
+speedup_vs_allocating = 2.243920597113468
+precision = "Float64"
+execution_order = ["allocating", "buffered", "optimized"]
+speedup_vs_buffered = 2.5538316560455585
+
+    [configurations.performance.allocating]
+    median_ns = 6.872082e6
+    maximum_ns = 3.32252987e8
+    minimum_ns = 6.737286e6
+    mean_ns = 1.849338231608133e7
+    allocations = 17
+    allocated_bytes = 25170424
+    median_gc_ns = 0.0
+    stddev_ns = 5.38959418503735e7
+    examples_per_second = 37252.174813979225
+    samples = 541
+    elements_per_second = 1.525849080380589e8
+    p95_ns = 5.8574996e7
+
+    [configurations.performance.buffered]
+    median_ns = 7.821195e6
+    maximum_ns = 8.762309e6
+    minimum_ns = 7.728424e6
+    mean_ns = 7.839661817e6
+    allocations = 8
+    allocated_bytes = 4336
+    median_gc_ns = 0.0
+    stddev_ns = 94282.17154379458
+    examples_per_second = 32731.571070661197
+    samples = 1000
+    elements_per_second = 1.3406851510542826e8
+    p95_ns = 7.965904149999999e6
+
+    [configurations.performance.optimized]
+    median_ns = 3.0625335e6
+    maximum_ns = 3.615483e6
+    minimum_ns = 3.039696e6
+    mean_ns = 3.077066788e6
+    allocations = 0
+    allocated_bytes = 0
+    median_gc_ns = 0.0
+    stddev_ns = 46374.75049048842
+    examples_per_second = 83590.92235235957
+    samples = 1000
+    elements_per_second = 3.423884179552648e8
+    p95_ns = 3.1544419000000004e6
+
+    [configurations.numerical_accuracy.allocating]
+    mean_gradient_error = 0.0
+    finite_loss = true
+    absolute_loss_error = 0.0
+    maximum_gradient_error = 0.0
+    maximum_conservation_error = 7.771561172376096e-16
+    loss = 8.899575090531478
+    finite_gradients = true
+
+    [configurations.numerical_accuracy.buffered]
+    mean_gradient_error = 0.0
+    finite_loss = true
+    absolute_loss_error = 0.0
+    maximum_gradient_error = 0.0
+    maximum_conservation_error = 7.771561172376096e-16
+    loss = 8.899575090531478
+    finite_gradients = true
+
+    [configurations.numerical_accuracy.optimized]
+    mean_gradient_error = 3.3352048414908715e-20
+    finite_loss = true
+    absolute_loss_error = 0.0
+    maximum_gradient_error = 1.0408340855860843e-17
+    maximum_conservation_error = 8.881784197001252e-16
+    loss = 8.899575090531478
+    finite_gradients = true
+[[configurations]]
+elements = 4194304
+vocabulary_size = 32768
+batch_size = 128
+matrix_bytes = 33554432
+speedup_vs_allocating = 5.119966139325175
+precision = "Float64"
+execution_order = ["buffered", "optimized", "allocating"]
+speedup_vs_buffered = 2.3750679253503506
+
+    [configurations.performance.allocating]
+    median_ns = 6.6948347e7
+    maximum_ns = 4.07656023e8
+    minimum_ns = 4.0997034e7
+    mean_ns = 9.315113295495495e7
+    allocations = 15
+    allocated_bytes = 100669912
+    median_gc_ns = 0.0
+    stddev_ns = 9.142380979239072e7
+    examples_per_second = 1911.9217387099939
+    samples = 111
+    elements_per_second = 6.264985153404908e7
+    p95_ns = 3.706713505e8
+
+    [configurations.performance.buffered]
+    median_ns = 3.1056235e7
+    maximum_ns = 3.2984169e7
+    minimum_ns = 3.0260629e7
+    mean_ns = 3.1074662068322983e7
+    allocations = 6
+    allocated_bytes = 2336
+    median_gc_ns = 0.0
+    stddev_ns = 426084.08032117836
+    examples_per_second = 4121.555623210605
+    samples = 322
+    elements_per_second = 1.350551346613651e8
+    p95_ns = 3.1787799400000002e7
+
+    [configurations.performance.optimized]
+    median_ns = 1.30759355e7
+    maximum_ns = 1.3820873e7
+    minimum_ns = 1.2750676e7
+    mean_ns = 1.309897267408377e7
+    allocations = 0
+    allocated_bytes = 0
+    median_gc_ns = 0.0
+    stddev_ns = 182483.06007034887
+    examples_per_second = 9788.974563234882
+    samples = 764
+    elements_per_second = 3.207651184880806e8
+    p95_ns = 1.344346545e7
+
+    [configurations.numerical_accuracy.allocating]
+    mean_gradient_error = 0.0
+    finite_loss = true
+    absolute_loss_error = 0.0
+    maximum_gradient_error = 0.0
+    maximum_conservation_error = 8.881784197001252e-16
+    loss = 10.783074976724407
+    finite_gradients = true
+
+    [configurations.numerical_accuracy.buffered]
+    mean_gradient_error = 0.0
+    finite_loss = true
+    absolute_loss_error = 0.0
+    maximum_gradient_error = 0.0
+    maximum_conservation_error = 8.881784197001252e-16
+    loss = 10.783074976724407
+    finite_gradients = true
+
+    [configurations.numerical_accuracy.optimized]
+    mean_gradient_error = 8.427839928507523e-21
+    finite_loss = true
+    absolute_loss_error = 0.0
+    maximum_gradient_error = 1.734723475976807e-18
+    maximum_conservation_error = 1.3322676295501878e-15
+    loss = 10.783074976724407
+    finite_gradients = true
+[[configurations]]
+elements = 8388608
+vocabulary_size = 65536
+batch_size = 128
+matrix_bytes = 67108864
+speedup_vs_allocating = 5.242659741362071
+precision = "Float64"
+execution_order = ["optimized", "allocating", "buffered"]
+speedup_vs_buffered = 2.4018027072468833
+
+    [configurations.performance.allocating]
+    median_ns = 1.38306258e8
+    maximum_ns = 5.09877708e8
+    minimum_ns = 1.05594183e8
+    mean_ns = 1.9389914646153846e8
+    allocations = 15
+    allocated_bytes = 201337224
+    median_gc_ns = 6.4712155e6
+    stddev_ns = 1.2535791289036903e8
+    examples_per_second = 925.4823451300374
+    samples = 52
+    elements_per_second = 6.065241097044213e7
+    p95_ns = 4.652623935e8
+
+    [configurations.performance.buffered]
+    median_ns = 6.33617975e7
+    maximum_ns = 6.9648083e7
+    minimum_ns = 6.2080597e7
+    mean_ns = 6.357571694303797e7
+    allocations = 6
+    allocated_bytes = 2336
+    median_gc_ns = 0.0
+    stddev_ns = 1.1714529124264212e6
+    examples_per_second = 2020.144709436313
+    samples = 158
+    elements_per_second = 1.323922036776182e8
+    p95_ns = 6.54437113e7
+
+    [configurations.performance.optimized]
+    median_ns = 2.63809335e7
+    maximum_ns = 3.0081242e7
+    minimum_ns = 2.5714584e7
+    mean_ns = 2.6654570797872342e7
+    allocations = 0
+    allocated_bytes = 0
+    median_gc_ns = 0.0
+    stddev_ns = 852313.2204761193
+    examples_per_second = 4851.989032154605
+    samples = 376
+    elements_per_second = 3.179799532112842e8
+    p95_ns = 2.8248474e7
+
+    [configurations.numerical_accuracy.allocating]
+    mean_gradient_error = 0.0
+    finite_loss = true
+    absolute_loss_error = 0.0
+    maximum_gradient_error = 0.0
+    maximum_conservation_error = 7.216449660063518e-16
+    loss = 11.4624626693926
+    finite_gradients = true
+
+    [configurations.numerical_accuracy.buffered]
+    mean_gradient_error = 0.0
+    finite_loss = true
+    absolute_loss_error = 0.0
+    maximum_gradient_error = 0.0
+    maximum_conservation_error = 7.216449660063518e-16
+    loss = 11.4624626693926
+    finite_gradients = true
+
+    [configurations.numerical_accuracy.optimized]
+    mean_gradient_error = 5.305474234610968e-21
+    finite_loss = true
+    absolute_loss_error = 0.0
+    maximum_gradient_error = 9.75781955236954e-19
+    maximum_conservation_error = 1.3322676295501878e-15
+    loss = 11.4624626693926
+    finite_gradients = true

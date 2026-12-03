@@ -1,0 +1,7 @@
+# Strict regression gate for a PINNED baseline and matching benchmark scenario.
+# Missing / differing hardware or Julia versions cause INCOMPARABLE (exit 2).
+[thresholds]
+time_pct = 8.0
+allocated_pct = 12.0
+allocations_pct = 15.0
+loss_absolute = 0.0001

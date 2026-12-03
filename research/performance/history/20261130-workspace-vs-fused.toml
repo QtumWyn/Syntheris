@@ -1,0 +1,114 @@
+schema_version = 1
+run_id = "20261130-workspace-vs-fused"
+recorded_on = "2026-11-30"
+origin = "user_reported"
+source = "User-reported same-session BenchmarkTools fused vs workspace comparison; 12 samples; Julia 1.12.6, 1 thread"
+notes = "Both engines pass parameter and loss-history numerical parity for every batch size. CPU model is user-reported. Workspace construction excluded from timing. Training corpus only, no held-out set."
+
+[workload]
+model = "Syntheris-0.1 neural bigram"
+dataset = "galactic_evolution.txt"
+dataset_sha256 = "0344a821fe7307bbe95fd67d34da861d37426530b24ba2d6cc319ee2986a494e"
+train_examples = 7175
+vocab_size = 65
+embedding_dim = 16
+epochs = 5
+learning_rate = 0.01
+sample_count = 12
+
+[environment]
+julia_version = "1.12.6"
+threads = 1
+cpu = "Intel Core Ultra 7 265KF (user reported)"
+os = "Kubuntu Linux (user reported)"
+git_commit = "unknown"
+
+[[measurements]]
+engine = "fused_vectorized"
+batch_size = 1
+median_ms = 173.209
+allocated_mib = 422.6
+allocations = 1578503
+final_loss = 2.5124
+parity_passed = true
+
+[[measurements]]
+engine = "workspace"
+batch_size = 1
+median_ms = 169.063
+allocated_mib = 48.17
+allocations = 753378
+final_loss = 2.5124
+parity_passed = true
+
+[[measurements]]
+engine = "fused_vectorized"
+batch_size = 8
+median_ms = 48.567
+allocated_mib = 104.06
+allocations = 271383
+final_loss = 3.113829
+parity_passed = true
+
+[[measurements]]
+engine = "workspace"
+batch_size = 8
+median_ms = 59.597
+allocated_mib = 22.65
+allocations = 103148
+final_loss = 3.113829
+parity_passed = true
+
+[[measurements]]
+engine = "fused_vectorized"
+batch_size = 32
+median_ms = 34.03
+allocated_mib = 68.78
+allocations = 96463
+final_loss = 4.777214
+parity_passed = true
+
+[[measurements]]
+engine = "workspace"
+batch_size = 32
+median_ms = 47.619
+allocated_mib = 19.46
+allocations = 25868
+final_loss = 4.777214
+parity_passed = true
+
+[[measurements]]
+engine = "fused_vectorized"
+batch_size = 128
+median_ms = 29.16
+allocated_mib = 57.94
+allocations = 30213
+final_loss = 7.113681
+parity_passed = true
+
+[[measurements]]
+engine = "workspace"
+batch_size = 128
+median_ms = 44.384
+allocated_mib = 18.72
+allocations = 6548
+final_loss = 7.113681
+parity_passed = true
+
+[[measurements]]
+engine = "fused_vectorized"
+batch_size = 256
+median_ms = 27.552
+allocated_mib = 55.98
+allocations = 16763
+final_loss = 8.006598
+parity_passed = true
+
+[[measurements]]
+engine = "workspace"
+batch_size = 256
+median_ms = 43.336
+allocated_mib = 18.62
+allocations = 3328
+final_loss = 8.006598
+parity_passed = true

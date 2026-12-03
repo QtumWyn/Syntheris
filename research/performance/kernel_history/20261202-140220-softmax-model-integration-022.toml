@@ -1,0 +1,140 @@
+julia_threads = 1
+julia_version = "1.12.6"
+experiment_name = "softmax-model-integration"
+model_version = "0.2"
+cpu = "arrowlake-s"
+architecture = "x86_64"
+seed = 42
+experiment_id = "022"
+completed_at = "2026-12-02T14:02:39.020"
+blas_threads = 10
+started_at = "2026-12-02T14:02:20.504"
+
+[[configurations]]
+embedding_dim = 32
+hidden_units = 128
+trainable_parameters = 43361
+vocabulary_size = 65
+batch_size = 32
+context_length = 8
+backward_speedup = 1.203569959944562
+training_speedup = 1.2258740749727042
+
+    [configurations.performance.optimized_backward]
+    median_ns = 164147.5
+    maximum_ns = 4.03059e6
+    minimum_ns = 128014.0
+    median_gc_ns = 0.0
+    examples_per_second = 194946.61813308153
+    samples = 1000
+    mean_ns = 206346.321
+    allocations = 52
+    allocated_bytes = 381008
+    p95_ns = 310727.9
+
+    [configurations.performance.reference_training]
+    median_ns = 252622.0
+    maximum_ns = 3.774642e6
+    minimum_ns = 211949.0
+    median_gc_ns = 0.0
+    examples_per_second = 126671.46962655667
+    samples = 1000
+    mean_ns = 287645.862
+    allocations = 89
+    allocated_bytes = 408264
+    p95_ns = 408752.95
+
+    [configurations.performance.reference_backward]
+    median_ns = 197563.0
+    maximum_ns = 3.501479e6
+    minimum_ns = 154946.0
+    median_gc_ns = 0.0
+    examples_per_second = 161973.64891199264
+    samples = 1000
+    mean_ns = 269241.796
+    allocations = 75
+    allocated_bytes = 407400
+    p95_ns = 442593.55
+
+    [configurations.performance.optimized_training]
+    median_ns = 206075.0
+    maximum_ns = 2.902922e6
+    minimum_ns = 184862.0
+    median_gc_ns = 0.0
+    examples_per_second = 155283.27065388815
+    samples = 1000
+    mean_ns = 255961.753
+    allocations = 66
+    allocated_bytes = 381872
+    p95_ns = 374368.3
+
+    [configurations.numerical_errors]
+    embedding_grads = 9.313225746154785e-10
+    hidden_bias_grads = 3.725290298461914e-9
+    hidden_weight_grads = 3.4924596548080444e-10
+    output_weight_grads = 4.656612873077393e-10
+    output_bias_grads = 5.587935447692871e-9
+[[configurations]]
+embedding_dim = 32
+hidden_units = 128
+trainable_parameters = 43361
+vocabulary_size = 65
+batch_size = 256
+context_length = 8
+backward_speedup = 1.315646315437084
+training_speedup = 1.2640070774473684
+
+    [configurations.performance.optimized_backward]
+    median_ns = 728858.5
+    maximum_ns = 3.240075e6
+    minimum_ns = 585544.0
+    median_gc_ns = 0.0
+    examples_per_second = 351234.1558752488
+    samples = 1000
+    mean_ns = 781961.604
+    allocations = 52
+    allocated_bytes = 1587920
+    p95_ns = 1.3186523999999997e6
+
+    [configurations.performance.reference_training]
+    median_ns = 995139.5
+    maximum_ns = 3.1430444e8
+    minimum_ns = 853140.0
+    median_gc_ns = 0.0
+    examples_per_second = 257250.3654010317
+    samples = 1000
+    mean_ns = 1.429696753e6
+    allocations = 89
+    allocated_bytes = 1794536
+    p95_ns = 1.7468117e6
+
+    [configurations.performance.reference_backward]
+    median_ns = 958920.0
+    maximum_ns = 3.15822168e8
+    minimum_ns = 835150.0
+    median_gc_ns = 0.0
+    examples_per_second = 266967.00454678177
+    samples = 1000
+    mean_ns = 1.430748921e6
+    allocations = 75
+    allocated_bytes = 1793672
+    p95_ns = 1.69194495e6
+
+    [configurations.performance.optimized_training]
+    median_ns = 787289.5
+    maximum_ns = 3.306236e6
+    minimum_ns = 649973.0
+    median_gc_ns = 0.0
+    examples_per_second = 325166.28254282573
+    samples = 1000
+    mean_ns = 850141.236
+    allocations = 66
+    allocated_bytes = 1588784
+    p95_ns = 1.5096589999999998e6
+
+    [configurations.numerical_errors]
+    embedding_grads = 4.656612873077393e-10
+    hidden_bias_grads = 1.862645149230957e-9
+    hidden_weight_grads = 1.4551915228366852e-10
+    output_weight_grads = 1.4551915228366852e-10
+    output_bias_grads = 3.259629011154175e-9

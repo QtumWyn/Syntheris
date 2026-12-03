@@ -1,0 +1,513 @@
+elapsed_seconds = 12.647331953048706
+experiment = "024"
+model_version = "0.2"
+name = "Context allocation forensics"
+timestamp = "2026-12-02T22:32:02.722"
+
+[allocation_profiles.backward]
+allocations_per_call = 0.0
+bytes_per_call = 0.0
+recorded_allocations = 0
+recorded_bytes = 0
+repetitions = 10
+sources = []
+trace_file = "backward-allocation-profile.txt"
+
+[allocation_profiles.training_step]
+allocations_per_call = 9.0
+bytes_per_call = 480.0
+recorded_allocations = 90
+recorded_bytes = 4800
+repetitions = 10
+trace_file = "training_step-allocation-profile.txt"
+
+    [[allocation_profiles.training_step.sources]]
+    bytes = 3840
+    bytes_per_call = 384.0
+    count = 40
+    count_per_call = 4.0
+    source = "context_update! at context_update.jl:27"
+    type = "Tuple{Tuple{Symbol, Matrix{Float32}}, Tuple{Symbol, Matrix{Float32}}, Tuple{Symbol, Vector{Float32}}, Tuple{Symbol, Matrix{Float32}}, Tuple{Symbol, Vector{Float32}}}"
+    [[allocation_profiles.training_step.sources]]
+    bytes = 320
+    bytes_per_call = 32.0
+    count = 20
+    count_per_call = 2.0
+    source = "context_update! at context_update.jl:27"
+    type = "Tuple{Symbol, Matrix{Float32}}"
+    [[allocation_profiles.training_step.sources]]
+    bytes = 320
+    bytes_per_call = 32.0
+    count = 10
+    count_per_call = 1.0
+    source = "context_update! at context_update.jl:1"
+    type = "Tuple{Symbol, Matrix{Float32}}"
+    [[allocation_profiles.training_step.sources]]
+    bytes = 320
+    bytes_per_call = 32.0
+    count = 20
+    count_per_call = 2.0
+    source = "context_update! at context_update.jl:27"
+    type = "Tuple{Symbol, Vector{Float32}}"
+
+[[blas_threads]]
+batch_size = 32
+blas_threads = 1
+examples_per_second = 143782.42125104187
+requested_threads = 1
+
+    [blas_threads.backward]
+    allocations = 0
+    median_ns = 187962.0
+    memory_bytes = 0
+    minimum_ns = 185830.0
+    p95_ns = 194891.84999999998
+    samples = 100
+
+    [blas_threads.training_step]
+    allocations = 9
+    median_ns = 222558.5
+    memory_bytes = 544
+    minimum_ns = 220357.0
+    p95_ns = 229097.7
+    samples = 100
+[[blas_threads]]
+batch_size = 32
+blas_threads = 2
+examples_per_second = 137050.25033084786
+requested_threads = 2
+
+    [blas_threads.backward]
+    allocations = 0
+    median_ns = 174599.0
+    memory_bytes = 0
+    minimum_ns = 170078.0
+    p95_ns = 196500.34999999998
+    samples = 100
+
+    [blas_threads.training_step]
+    allocations = 9
+    median_ns = 233491.0
+    memory_bytes = 544
+    minimum_ns = 227155.0
+    p95_ns = 296514.99999999994
+    samples = 100
+[[blas_threads]]
+batch_size = 32
+blas_threads = 4
+examples_per_second = 142837.69397470434
+requested_threads = 4
+
+    [blas_threads.backward]
+    allocations = 0
+    median_ns = 156362.0
+    memory_bytes = 0
+    minimum_ns = 150547.0
+    p95_ns = 165889.2
+    samples = 100
+
+    [blas_threads.training_step]
+    allocations = 9
+    median_ns = 224030.5
+    memory_bytes = 544
+    minimum_ns = 217479.0
+    p95_ns = 260934.84999999998
+    samples = 100
+[[blas_threads]]
+batch_size = 32
+blas_threads = 8
+examples_per_second = 143003.01870434795
+requested_threads = 8
+
+    [blas_threads.backward]
+    allocations = 0
+    median_ns = 159620.0
+    memory_bytes = 0
+    minimum_ns = 149943.0
+    p95_ns = 174380.8
+    samples = 100
+
+    [blas_threads.training_step]
+    allocations = 9
+    median_ns = 223771.5
+    memory_bytes = 544
+    minimum_ns = 214564.0
+    p95_ns = 309660.64999999997
+    samples = 100
+[[blas_threads]]
+batch_size = 32
+blas_threads = 10
+examples_per_second = 142741.80238289596
+requested_threads = 10
+
+    [blas_threads.backward]
+    allocations = 0
+    median_ns = 156056.5
+    memory_bytes = 0
+    minimum_ns = 149491.0
+    p95_ns = 223651.0
+    samples = 100
+
+    [blas_threads.training_step]
+    allocations = 9
+    median_ns = 224181.0
+    memory_bytes = 544
+    minimum_ns = 211912.0
+    p95_ns = 290945.3
+    samples = 100
+[[blas_threads]]
+batch_size = 32
+blas_threads = 20
+examples_per_second = 144299.8189488209
+requested_threads = 20
+
+    [blas_threads.backward]
+    allocations = 0
+    median_ns = 159448.0
+    memory_bytes = 0
+    minimum_ns = 154130.0
+    p95_ns = 183696.55
+    samples = 100
+
+    [blas_threads.training_step]
+    allocations = 9
+    median_ns = 221760.5
+    memory_bytes = 544
+    minimum_ns = 213077.0
+    p95_ns = 254170.84999999998
+    samples = 100
+[[blas_threads]]
+batch_size = 256
+blas_threads = 1
+examples_per_second = 213448.86253017778
+requested_threads = 1
+
+    [blas_threads.backward]
+    allocations = 0
+    median_ns = 1.1602765e6
+    memory_bytes = 0
+    minimum_ns = 1.148038e6
+    p95_ns = 1.2027691e6
+    samples = 100
+
+    [blas_threads.training_step]
+    allocations = 9
+    median_ns = 1.1993505e6
+    memory_bytes = 544
+    minimum_ns = 1.185713e6
+    p95_ns = 1.2312934999999998e6
+    samples = 100
+[[blas_threads]]
+batch_size = 256
+blas_threads = 2
+examples_per_second = 278722.579577474
+requested_threads = 2
+
+    [blas_threads.backward]
+    allocations = 0
+    median_ns = 841232.5
+    memory_bytes = 0
+    minimum_ns = 817810.0
+    p95_ns = 963496.25
+    samples = 100
+
+    [blas_threads.training_step]
+    allocations = 9
+    median_ns = 918476.0
+    memory_bytes = 544
+    minimum_ns = 886493.0
+    p95_ns = 993248.9500000001
+    samples = 100
+[[blas_threads]]
+batch_size = 256
+blas_threads = 4
+examples_per_second = 356658.22389777284
+requested_threads = 4
+
+    [blas_threads.backward]
+    allocations = 0
+    median_ns = 656348.5
+    memory_bytes = 0
+    minimum_ns = 633116.0
+    p95_ns = 1.0186528499999995e6
+    samples = 100
+
+    [blas_threads.training_step]
+    allocations = 9
+    median_ns = 717774.0
+    memory_bytes = 544
+    minimum_ns = 700393.0
+    p95_ns = 818750.4500000001
+    samples = 100
+[[blas_threads]]
+batch_size = 256
+blas_threads = 8
+examples_per_second = 360290.625054976
+requested_threads = 8
+
+    [blas_threads.backward]
+    allocations = 0
+    median_ns = 637239.0
+    memory_bytes = 0
+    minimum_ns = 603674.0
+    p95_ns = 1.47450185e6
+    samples = 100
+
+    [blas_threads.training_step]
+    allocations = 9
+    median_ns = 710537.5
+    memory_bytes = 544
+    minimum_ns = 675364.0
+    p95_ns = 1.209946399999999e6
+    samples = 100
+[[blas_threads]]
+batch_size = 256
+blas_threads = 10
+examples_per_second = 291326.3828472488
+requested_threads = 10
+
+    [blas_threads.backward]
+    allocations = 0
+    median_ns = 810774.0
+    memory_bytes = 0
+    minimum_ns = 676787.0
+    p95_ns = 850327.1499999999
+    samples = 100
+
+    [blas_threads.training_step]
+    allocations = 9
+    median_ns = 878739.5
+    memory_bytes = 544
+    minimum_ns = 738277.0
+    p95_ns = 908225.3
+    samples = 100
+[[blas_threads]]
+batch_size = 256
+blas_threads = 20
+examples_per_second = 301412.9911353968
+requested_threads = 20
+
+    [blas_threads.backward]
+    allocations = 0
+    median_ns = 761607.5
+    memory_bytes = 0
+    minimum_ns = 723562.0
+    p95_ns = 3.7479749499999997e6
+    samples = 100
+
+    [blas_threads.training_step]
+    allocations = 9
+    median_ns = 849333.0
+    memory_bytes = 544
+    minimum_ns = 770908.0
+    p95_ns = 1.4087477999999998e6
+    samples = 100
+
+[environment]
+architecture = "x86_64"
+benchmarktools_version = "1.8.0"
+blas_config = "LBTConfig([ILP64] libopenblas64_.so)"
+cpu = "arrowlake-s"
+initial_blas_threads = 10
+julia_threads = 1
+julia_version = "1.13.4"
+
+[primitives.batch_256.complete_backward]
+allocations = 0
+median_ns = 734084.0
+memory_bytes = 0
+minimum_ns = 711064.0
+p95_ns = 844667.1999999998
+samples = 100
+
+[primitives.batch_256.complete_training_step]
+allocations = 9
+median_ns = 904105.0
+memory_bytes = 544
+minimum_ns = 745109.0
+p95_ns = 1.4717809999999998e6
+samples = 100
+
+[primitives.batch_256.embedding_gather]
+allocations = 0
+median_ns = 30030.0
+memory_bytes = 0
+minimum_ns = 29908.0
+p95_ns = 30818.45
+samples = 100
+
+[primitives.batch_256.embedding_gradients]
+allocations = 0
+median_ns = 72247.0
+memory_bytes = 0
+minimum_ns = 72052.0
+p95_ns = 76157.6
+samples = 100
+
+[primitives.batch_256.fused_softmax]
+allocations = 0
+median_ns = 31291.5
+memory_bytes = 0
+minimum_ns = 31071.0
+p95_ns = 31531.499999999996
+samples = 100
+
+[primitives.batch_256.hidden_activations]
+allocations = 0
+median_ns = 221288.5
+memory_bytes = 0
+minimum_ns = 211195.0
+p95_ns = 484721.7999999997
+samples = 100
+
+[primitives.batch_256.hidden_gradients]
+allocations = 0
+median_ns = 76773.5
+memory_bytes = 0
+minimum_ns = 71141.0
+p95_ns = 124367.49999999999
+samples = 100
+
+[primitives.batch_256.hidden_parameter_gradients]
+allocations = 0
+median_ns = 237525.0
+memory_bytes = 0
+minimum_ns = 199111.0
+p95_ns = 315244.0499999999
+samples = 100
+
+[primitives.batch_256.orchestration_difference]
+allocations = 0
+memory_bytes = 0
+
+[primitives.batch_256.output_logits]
+allocations = 0
+median_ns = 87129.5
+memory_bytes = 0
+minimum_ns = 82288.0
+p95_ns = 113834.74999999999
+samples = 100
+
+[primitives.batch_256.output_parameter_gradients]
+allocations = 0
+median_ns = 54833.5
+memory_bytes = 0
+minimum_ns = 53310.0
+p95_ns = 61149.049999999996
+samples = 100
+
+[primitives.batch_256.parameter_update]
+allocations = 9
+median_ns = 34361.5
+memory_bytes = 544
+minimum_ns = 33214.0
+p95_ns = 38760.4
+samples = 100
+
+[primitives.batch_256.primitive_totals]
+allocations = 0
+memory_bytes = 0
+
+[primitives.batch_32.complete_backward]
+allocations = 0
+median_ns = 198105.5
+memory_bytes = 0
+minimum_ns = 192917.0
+p95_ns = 205263.2
+samples = 100
+
+[primitives.batch_32.complete_training_step]
+allocations = 9
+median_ns = 231504.0
+memory_bytes = 544
+minimum_ns = 211458.0
+p95_ns = 264314.99999999994
+samples = 100
+
+[primitives.batch_32.embedding_gather]
+allocations = 0
+median_ns = 3776.5
+memory_bytes = 0
+minimum_ns = 3753.0
+p95_ns = 3903.7999999999997
+samples = 100
+
+[primitives.batch_32.embedding_gradients]
+allocations = 0
+median_ns = 9146.0
+memory_bytes = 0
+minimum_ns = 9101.0
+p95_ns = 16571.55
+samples = 100
+
+[primitives.batch_32.fused_softmax]
+allocations = 0
+median_ns = 3899.0
+memory_bytes = 0
+minimum_ns = 3857.0
+p95_ns = 4037.6999999999994
+samples = 100
+
+[primitives.batch_32.hidden_activations]
+allocations = 0
+median_ns = 75591.5
+memory_bytes = 0
+minimum_ns = 72312.0
+p95_ns = 81188.34999999999
+samples = 100
+
+[primitives.batch_32.hidden_gradients]
+allocations = 0
+median_ns = 12453.5
+memory_bytes = 0
+minimum_ns = 12363.0
+p95_ns = 12981.1
+samples = 100
+
+[primitives.batch_32.hidden_parameter_gradients]
+allocations = 0
+median_ns = 77600.0
+memory_bytes = 0
+minimum_ns = 75047.0
+p95_ns = 101336.59999999999
+samples = 100
+
+[primitives.batch_32.orchestration_difference]
+allocations = 0
+memory_bytes = 0
+
+[primitives.batch_32.output_logits]
+allocations = 0
+median_ns = 14356.5
+memory_bytes = 0
+minimum_ns = 14257.0
+p95_ns = 14957.5
+samples = 100
+
+[primitives.batch_32.output_parameter_gradients]
+allocations = 0
+median_ns = 10282.0
+memory_bytes = 0
+minimum_ns = 10196.0
+p95_ns = 10684.05
+samples = 100
+
+[primitives.batch_32.parameter_update]
+allocations = 9
+median_ns = 34482.0
+memory_bytes = 544
+minimum_ns = 34119.0
+p95_ns = 40764.399999999994
+samples = 100
+
+[primitives.batch_32.primitive_totals]
+allocations = 0
+memory_bytes = 0
+
+[settings]
+evals = 1
+profile_repetitions = 10
+profile_sample_rate = 1.0
+samples = 100
+seconds_per_trial = 2
+seed = 42

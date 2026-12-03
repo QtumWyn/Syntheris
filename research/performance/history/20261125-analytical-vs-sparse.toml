@@ -1,0 +1,42 @@
+schema_version = 1
+run_id = "20261125-analytical-vs-sparse"
+recorded_on = "2026-11-25"
+origin = "user_reported"
+source = "User-reported BenchmarkTools results; same-session dense vs sparse, 20 samples"
+notes = "Single-example SGD, 35,875 updates. Dense and sparse compare within run. Not controlled against subsequent runs."
+
+[workload]
+model = "Syntheris-0.1 neural bigram"
+dataset = "galactic_evolution.txt"
+dataset_sha256 = "0344a821fe7307bbe95fd67d34da861d37426530b24ba2d6cc319ee2986a494e"
+train_examples = 7175
+vocab_size = 65
+embedding_dim = 16
+epochs = 5
+learning_rate = 0.01
+sample_count = 20
+
+[environment]
+julia_version = "unknown"
+threads = 1
+cpu = "unknown"
+os = "unknown"
+git_commit = "unknown"
+
+[[measurements]]
+engine = "dense_analytical"
+batch_size = 1
+median_ms = 121.552
+allocated_mib = 708.35
+allocations = 1435003
+final_loss = 2.5124
+parity_passed = true
+
+[[measurements]]
+engine = "inplace_sparse"
+batch_size = 1
+median_ms = 87.378
+allocated_mib = 261.39
+allocations = 1040378
+final_loss = 2.5124
+parity_passed = true

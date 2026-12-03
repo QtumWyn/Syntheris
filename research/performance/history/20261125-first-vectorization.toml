@@ -1,0 +1,114 @@
+schema_version = 1
+run_id = "20261125-first-vectorization"
+recorded_on = "2026-11-25"
+origin = "user_reported"
+source = "User-reported BenchmarkTools sequential vs initial vectorized benchmark; 12 samples"
+notes = "Comparable pairs only within batch size and same run. Sequential vs vectorized, before shared forward."
+
+[workload]
+model = "Syntheris-0.1 neural bigram"
+dataset = "galactic_evolution.txt"
+dataset_sha256 = "0344a821fe7307bbe95fd67d34da861d37426530b24ba2d6cc319ee2986a494e"
+train_examples = 7175
+vocab_size = 65
+embedding_dim = 16
+epochs = 5
+learning_rate = 0.01
+sample_count = 12
+
+[environment]
+julia_version = "unknown"
+threads = 1
+cpu = "unknown"
+os = "unknown"
+git_commit = "unknown"
+
+[[measurements]]
+engine = "sequential"
+batch_size = 1
+median_ms = 156.411
+allocated_mib = 437.38
+allocations = 1435003
+final_loss = 2.5124
+parity_passed = true
+
+[[measurements]]
+engine = "vectorized_initial"
+batch_size = 1
+median_ms = 195.954
+allocated_mib = 459.28
+allocations = 1865503
+final_loss = 2.5124
+parity_passed = true
+
+[[measurements]]
+engine = "sequential"
+batch_size = 8
+median_ms = 98.701
+allocated_mib = 286.54
+allocations = 1141353
+final_loss = 3.113829
+parity_passed = true
+
+[[measurements]]
+engine = "vectorized_initial"
+batch_size = 8
+median_ms = 75.095
+allocated_mib = 142.82
+allocations = 616683
+final_loss = 3.113829
+parity_passed = true
+
+[[measurements]]
+engine = "sequential"
+batch_size = 32
+median_ms = 91.139
+allocated_mib = 270.22
+allocations = 1089633
+final_loss = 4.777214
+parity_passed = true
+
+[[measurements]]
+engine = "vectorized_initial"
+batch_size = 32
+median_ms = 57.997
+allocated_mib = 107.96
+allocations = 451843
+final_loss = 4.777214
+parity_passed = true
+
+[[measurements]]
+engine = "sequential"
+batch_size = 128
+median_ms = 87.678
+allocated_mib = 263.98
+allocations = 1058663
+final_loss = 7.11368
+parity_passed = true
+
+[[measurements]]
+engine = "vectorized_initial"
+batch_size = 128
+median_ms = 52.721
+allocated_mib = 97.2
+allocations = 388113
+final_loss = 7.11368
+parity_passed = true
+
+[[measurements]]
+engine = "sequential"
+batch_size = 256
+median_ms = 87.109
+allocated_mib = 262.78
+allocations = 1050953
+final_loss = 8.006598
+parity_passed = true
+
+[[measurements]]
+engine = "vectorized_initial"
+batch_size = 256
+median_ms = 51.758
+allocated_mib = 95.25
+allocations = 375083
+final_loss = 8.006598
+parity_passed = true

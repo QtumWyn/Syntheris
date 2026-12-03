@@ -1,12 +1,51 @@
 module SyntherisML
 
+using LinearAlgebra
+using CUDA
+
 # Tokenization
 include("tokenizers/character.jl")
 
+# Kernel utilities
+include("kernels/validation.jl")
+include("kernels/embedding_gather.jl")
+include("kernels/embedding_scatter.jl")
+include("kernels/softmax.jl")
+
 # Language models
-include("models/bigram.jl")
-include("models/neural_bigram.jl")
-include("models/neural_bigram_vectorized.jl")
+# Bigram architectures
+include("models/bigram/bigram.jl")
+include("models/bigram/neural_bigram.jl")
+include("models/bigram/neural_bigram_vectorized.jl")
+include("models/bigram/neural_bigram_gpu.jl")
+
+# Training workspace definitions
+include("training/workspace.jl")
+include("training/context_workspace.jl")
+include("training/context_training_workspace.jl")
+
+# Context-aware architectures
+include("models/context/context_embeddings.jl")
+include("models/context/context_forward.jl")
+include("models/context/context_hidden.jl")
+include("models/context/context_output.jl")
+
+# Backpropagation primitives
+include("models/context/context_hidden_gradients.jl")
+include("models/context/context_hidden_parameter_gradients.jl")
+include("models/context/context_output_parameter_gradients.jl")
+include("models/context/context_embedding_gradients.jl")
+
+# Backpropagation orchestration
+include("models/context/context_backward.jl")
+
+# Parameter updates and training
+include("models/context/context_update.jl")
+include("models/context/context_train_step.jl")
+include("models/context/context_train.jl")
+
+# Inference
+include("models/context/context_generate.jl")
 
 # Generation
 include("generation/neural_sampling.jl")
@@ -27,5 +66,8 @@ include("training/experiment.jl")
 include("training/pairs.jl")
 include("training/steps.jl")
 include("training/trainer.jl")
+include("training/gpu_sgd.jl")
+include("training/context_windows.jl")
+
 
 end # module SyntherisML

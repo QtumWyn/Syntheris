@@ -1,0 +1,114 @@
+schema_version = 1
+run_id = "20261130-fused-workspace-final"
+recorded_on = "2026-11-30"
+origin = "user_reported"
+source = "User-reported BenchmarkTools comparison after integrating batch_softmax_loss_and_gradients! into workspace training; 12 samples per engine"
+notes = "Fused vectorized and preallocated fused workspace parity passed at all five batch sizes. Workspace startup excluded from timed trials. User reported one Julia thread; CPU hardware and OS are previously user-reported. Train-corpus loss only, no held-out evaluation. GPU forward tests are stored separately in gpu_history/."
+
+[workload]
+model = "Syntheris-0.1 neural bigram"
+dataset = "galactic_evolution.txt"
+dataset_sha256 = "0344a821fe7307bbe95fd67d34da861d37426530b24ba2d6cc319ee2986a494e"
+train_examples = 7175
+vocab_size = 65
+embedding_dim = 16
+epochs = 5
+learning_rate = 0.01
+sample_count = 12
+
+[environment]
+julia_version = "1.12.6"
+threads = 1
+cpu = "Intel Core Ultra 7 265KF (user reported)"
+os = "Kubuntu Linux (user reported)"
+git_commit = "unknown"
+
+[[measurements]]
+engine = "fused_vectorized"
+batch_size = 1
+median_ms = 177.385
+allocated_mib = 422.6
+allocations = 1578503
+final_loss = 2.5124
+parity_passed = true
+
+[[measurements]]
+engine = "workspace_fused_softmax"
+batch_size = 1
+median_ms = 131.772
+allocated_mib = 12.04
+allocations = 287003
+final_loss = 2.5124
+parity_passed = true
+
+[[measurements]]
+engine = "fused_vectorized"
+batch_size = 8
+median_ms = 49.588
+allocated_mib = 104.06
+allocations = 271383
+final_loss = 3.113829
+parity_passed = true
+
+[[measurements]]
+engine = "workspace_fused_softmax"
+batch_size = 8
+median_ms = 37.032
+allocated_mib = 1.78
+allocations = 35883
+final_loss = 3.113829
+parity_passed = true
+
+[[measurements]]
+engine = "fused_vectorized"
+batch_size = 32
+median_ms = 34.892
+allocated_mib = 68.78
+allocations = 96463
+final_loss = 4.777214
+parity_passed = true
+
+[[measurements]]
+engine = "workspace_fused_softmax"
+batch_size = 32
+median_ms = 26.896
+allocated_mib = 0.65
+allocations = 9003
+final_loss = 4.777214
+parity_passed = true
+
+[[measurements]]
+engine = "fused_vectorized"
+batch_size = 128
+median_ms = 29.068
+allocated_mib = 57.94
+allocations = 30213
+final_loss = 7.113681
+parity_passed = true
+
+[[measurements]]
+engine = "workspace_fused_softmax"
+batch_size = 128
+median_ms = 24.38
+allocated_mib = 0.37
+allocations = 2283
+final_loss = 7.113681
+parity_passed = true
+
+[[measurements]]
+engine = "fused_vectorized"
+batch_size = 256
+median_ms = 27.921
+allocated_mib = 55.98
+allocations = 16763
+final_loss = 8.006598
+parity_passed = true
+
+[[measurements]]
+engine = "workspace_fused_softmax"
+batch_size = 256
+median_ms = 24.256
+allocated_mib = 0.33
+allocations = 1163
+final_loss = 8.006598
+parity_passed = true

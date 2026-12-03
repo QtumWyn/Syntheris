@@ -1,0 +1,723 @@
+elapsed_seconds = 32.21467399597168
+experiment = "024"
+model_version = "0.2"
+name = "Context allocation forensics"
+timestamp = "2026-12-02T22:23:45.431"
+
+[allocation_profiles.backward]
+allocations_per_call = 34.0
+bytes_per_call = 2608.0
+recorded_allocations = 340
+recorded_bytes = 26080
+repetitions = 10
+trace_file = "backward-allocation-profile.txt"
+
+    [[allocation_profiles.backward.sources]]
+    bytes = 6720
+    bytes_per_call = 672.0
+    count = 60
+    count_per_call = 6.0
+    source = "context_hidden_parameter_gradients! at context_hidden_parameter_gradients.jl:62"
+    type = "Tuple{SubArray{Float32, 2, Matrix{Float32}, Tuple{Base.Slice{Base.OneTo{Int64}}, UnitRange{Int64}}, true}, Matrix{Float32}, SubArray{Float32, 2, Matrix{Float32}, Tuple{Base.Slice{Base.OneTo{Int64}}, UnitRange{Int64}}, true}}"
+    [[allocation_profiles.backward.sources]]
+    bytes = 4800
+    bytes_per_call = 480.0
+    count = 60
+    count_per_call = 6.0
+    source = "context_hidden_parameter_gradients! at context_hidden_parameter_gradients.jl:67"
+    type = "Tuple{Matrix{Float32}, Vector{Float32}, SubArray{Float32, 2, Matrix{Float32}, Tuple{Base.Slice{Base.OneTo{Int64}}, UnitRange{Int64}}, true}}"
+    [[allocation_profiles.backward.sources]]
+    bytes = 2240
+    bytes_per_call = 224.0
+    count = 20
+    count_per_call = 2.0
+    source = "context_hidden_gradients! at context_hidden_gradients.jl:38"
+    type = "Tuple{SubArray{Float32, 2, Matrix{Float32}, Tuple{Base.Slice{Base.OneTo{Int64}}, UnitRange{Int64}}, true}, Matrix{Float32}, SubArray{Float32, 2, Matrix{Float32}, Tuple{Base.Slice{Base.OneTo{Int64}}, UnitRange{Int64}}, true}}"
+    [[allocation_profiles.backward.sources]]
+    bytes = 1920
+    bytes_per_call = 192.0
+    count = 30
+    count_per_call = 3.0
+    source = "context_hidden_parameter_gradients! at context_hidden_parameter_gradients.jl:29"
+    type = "SubArray{Float32, 2, Matrix{Float32}, Tuple{Base.Slice{Base.OneTo{Int64}}, UnitRange{Int64}}, true}"
+    [[allocation_profiles.backward.sources]]
+    bytes = 1600
+    bytes_per_call = 160.0
+    count = 20
+    count_per_call = 2.0
+    source = "context_hidden_activations! at context_hidden.jl:39"
+    type = "Tuple{SubArray{Float32, 2, Matrix{Float32}, Tuple{Base.Slice{Base.OneTo{Int64}}, UnitRange{Int64}}, true}, Matrix{Float32}, Vector{Float32}}"
+    [[allocation_profiles.backward.sources]]
+    bytes = 1600
+    bytes_per_call = 160.0
+    count = 20
+    count_per_call = 2.0
+    source = "context_hidden_parameter_gradients! at context_hidden_parameter_gradients.jl:63"
+    type = "Tuple{Matrix{Float32}, Vector{Float32}, SubArray{Float32, 2, Matrix{Float32}, Tuple{Base.Slice{Base.OneTo{Int64}}, UnitRange{Int64}}, true}}"
+    [[allocation_profiles.backward.sources]]
+    bytes = 1600
+    bytes_per_call = 160.0
+    count = 20
+    count_per_call = 2.0
+    source = "context_output_logits! at context_output.jl:41"
+    type = "Tuple{SubArray{Float32, 2, Matrix{Float32}, Tuple{Base.Slice{Base.OneTo{Int64}}, UnitRange{Int64}}, true}, Matrix{Float32}, Vector{Float32}}"
+    [[allocation_profiles.backward.sources]]
+    bytes = 1440
+    bytes_per_call = 144.0
+    count = 30
+    count_per_call = 3.0
+    source = "context_hidden_parameter_gradients! at context_hidden_parameter_gradients.jl:62"
+    type = "SubArray{Float32, 2, Matrix{Float32}, Tuple{Base.Slice{Base.OneTo{Int64}}, UnitRange{Int64}}, true}"
+    [[allocation_profiles.backward.sources]]
+    bytes = 960
+    bytes_per_call = 96.0
+    count = 20
+    count_per_call = 2.0
+    source = "context_hidden_parameter_gradients! at context_hidden_parameter_gradients.jl:67"
+    type = "SubArray{Float32, 2, Matrix{Float32}, Tuple{Base.Slice{Base.OneTo{Int64}}, UnitRange{Int64}}, true}"
+    [[allocation_profiles.backward.sources]]
+    bytes = 640
+    bytes_per_call = 64.0
+    count = 10
+    count_per_call = 1.0
+    source = "context_hidden_activations! at context_hidden.jl:21"
+    type = "SubArray{Float32, 2, Matrix{Float32}, Tuple{Base.Slice{Base.OneTo{Int64}}, UnitRange{Int64}}, true}"
+    [[allocation_profiles.backward.sources]]
+    bytes = 640
+    bytes_per_call = 64.0
+    count = 10
+    count_per_call = 1.0
+    source = "context_hidden_gradients! at context_hidden_gradients.jl:20"
+    type = "SubArray{Float32, 2, Matrix{Float32}, Tuple{Base.Slice{Base.OneTo{Int64}}, UnitRange{Int64}}, true}"
+    [[allocation_profiles.backward.sources]]
+    bytes = 640
+    bytes_per_call = 64.0
+    count = 10
+    count_per_call = 1.0
+    source = "context_output_logits! at context_output.jl:23"
+    type = "SubArray{Float32, 2, Matrix{Float32}, Tuple{Base.Slice{Base.OneTo{Int64}}, UnitRange{Int64}}, true}"
+    [[allocation_profiles.backward.sources]]
+    bytes = 480
+    bytes_per_call = 48.0
+    count = 10
+    count_per_call = 1.0
+    source = "context_hidden_parameter_gradients! at context_hidden_parameter_gradients.jl:63"
+    type = "SubArray{Float32, 2, Matrix{Float32}, Tuple{Base.Slice{Base.OneTo{Int64}}, UnitRange{Int64}}, true}"
+    [[allocation_profiles.backward.sources]]
+    bytes = 480
+    bytes_per_call = 48.0
+    count = 10
+    count_per_call = 1.0
+    source = "context_hidden_gradients! at context_hidden_gradients.jl:38"
+    type = "SubArray{Float32, 2, Matrix{Float32}, Tuple{Base.Slice{Base.OneTo{Int64}}, UnitRange{Int64}}, true}"
+    [[allocation_profiles.backward.sources]]
+    bytes = 320
+    bytes_per_call = 32.0
+    count = 10
+    count_per_call = 1.0
+    source = "context_output_parameter_gradients! at context_output_parameter_gradients.jl:22"
+    type = "Tuple{Matrix{Float32}, Vector{Float32}}"
+
+[allocation_profiles.training_step]
+allocations_per_call = 43.0
+bytes_per_call = 3088.0
+recorded_allocations = 430
+recorded_bytes = 30880
+repetitions = 10
+trace_file = "training_step-allocation-profile.txt"
+
+    [[allocation_profiles.training_step.sources]]
+    bytes = 6720
+    bytes_per_call = 672.0
+    count = 60
+    count_per_call = 6.0
+    source = "context_hidden_parameter_gradients! at context_hidden_parameter_gradients.jl:62"
+    type = "Tuple{SubArray{Float32, 2, Matrix{Float32}, Tuple{Base.Slice{Base.OneTo{Int64}}, UnitRange{Int64}}, true}, Matrix{Float32}, SubArray{Float32, 2, Matrix{Float32}, Tuple{Base.Slice{Base.OneTo{Int64}}, UnitRange{Int64}}, true}}"
+    [[allocation_profiles.training_step.sources]]
+    bytes = 4800
+    bytes_per_call = 480.0
+    count = 60
+    count_per_call = 6.0
+    source = "context_hidden_parameter_gradients! at context_hidden_parameter_gradients.jl:67"
+    type = "Tuple{Matrix{Float32}, Vector{Float32}, SubArray{Float32, 2, Matrix{Float32}, Tuple{Base.Slice{Base.OneTo{Int64}}, UnitRange{Int64}}, true}}"
+    [[allocation_profiles.training_step.sources]]
+    bytes = 3840
+    bytes_per_call = 384.0
+    count = 40
+    count_per_call = 4.0
+    source = "context_update! at context_update.jl:27"
+    type = "Tuple{Tuple{Symbol, Matrix{Float32}}, Tuple{Symbol, Matrix{Float32}}, Tuple{Symbol, Vector{Float32}}, Tuple{Symbol, Matrix{Float32}}, Tuple{Symbol, Vector{Float32}}}"
+    [[allocation_profiles.training_step.sources]]
+    bytes = 2240
+    bytes_per_call = 224.0
+    count = 20
+    count_per_call = 2.0
+    source = "context_hidden_gradients! at context_hidden_gradients.jl:38"
+    type = "Tuple{SubArray{Float32, 2, Matrix{Float32}, Tuple{Base.Slice{Base.OneTo{Int64}}, UnitRange{Int64}}, true}, Matrix{Float32}, SubArray{Float32, 2, Matrix{Float32}, Tuple{Base.Slice{Base.OneTo{Int64}}, UnitRange{Int64}}, true}}"
+    [[allocation_profiles.training_step.sources]]
+    bytes = 1920
+    bytes_per_call = 192.0
+    count = 30
+    count_per_call = 3.0
+    source = "context_hidden_parameter_gradients! at context_hidden_parameter_gradients.jl:29"
+    type = "SubArray{Float32, 2, Matrix{Float32}, Tuple{Base.Slice{Base.OneTo{Int64}}, UnitRange{Int64}}, true}"
+    [[allocation_profiles.training_step.sources]]
+    bytes = 1600
+    bytes_per_call = 160.0
+    count = 20
+    count_per_call = 2.0
+    source = "context_hidden_activations! at context_hidden.jl:39"
+    type = "Tuple{SubArray{Float32, 2, Matrix{Float32}, Tuple{Base.Slice{Base.OneTo{Int64}}, UnitRange{Int64}}, true}, Matrix{Float32}, Vector{Float32}}"
+    [[allocation_profiles.training_step.sources]]
+    bytes = 1600
+    bytes_per_call = 160.0
+    count = 20
+    count_per_call = 2.0
+    source = "context_hidden_parameter_gradients! at context_hidden_parameter_gradients.jl:63"
+    type = "Tuple{Matrix{Float32}, Vector{Float32}, SubArray{Float32, 2, Matrix{Float32}, Tuple{Base.Slice{Base.OneTo{Int64}}, UnitRange{Int64}}, true}}"
+    [[allocation_profiles.training_step.sources]]
+    bytes = 1600
+    bytes_per_call = 160.0
+    count = 20
+    count_per_call = 2.0
+    source = "context_output_logits! at context_output.jl:41"
+    type = "Tuple{SubArray{Float32, 2, Matrix{Float32}, Tuple{Base.Slice{Base.OneTo{Int64}}, UnitRange{Int64}}, true}, Matrix{Float32}, Vector{Float32}}"
+    [[allocation_profiles.training_step.sources]]
+    bytes = 1440
+    bytes_per_call = 144.0
+    count = 30
+    count_per_call = 3.0
+    source = "context_hidden_parameter_gradients! at context_hidden_parameter_gradients.jl:62"
+    type = "SubArray{Float32, 2, Matrix{Float32}, Tuple{Base.Slice{Base.OneTo{Int64}}, UnitRange{Int64}}, true}"
+    [[allocation_profiles.training_step.sources]]
+    bytes = 960
+    bytes_per_call = 96.0
+    count = 20
+    count_per_call = 2.0
+    source = "context_hidden_parameter_gradients! at context_hidden_parameter_gradients.jl:67"
+    type = "SubArray{Float32, 2, Matrix{Float32}, Tuple{Base.Slice{Base.OneTo{Int64}}, UnitRange{Int64}}, true}"
+    [[allocation_profiles.training_step.sources]]
+    bytes = 640
+    bytes_per_call = 64.0
+    count = 10
+    count_per_call = 1.0
+    source = "context_hidden_activations! at context_hidden.jl:21"
+    type = "SubArray{Float32, 2, Matrix{Float32}, Tuple{Base.Slice{Base.OneTo{Int64}}, UnitRange{Int64}}, true}"
+    [[allocation_profiles.training_step.sources]]
+    bytes = 640
+    bytes_per_call = 64.0
+    count = 10
+    count_per_call = 1.0
+    source = "context_hidden_gradients! at context_hidden_gradients.jl:20"
+    type = "SubArray{Float32, 2, Matrix{Float32}, Tuple{Base.Slice{Base.OneTo{Int64}}, UnitRange{Int64}}, true}"
+    [[allocation_profiles.training_step.sources]]
+    bytes = 640
+    bytes_per_call = 64.0
+    count = 10
+    count_per_call = 1.0
+    source = "context_output_logits! at context_output.jl:23"
+    type = "SubArray{Float32, 2, Matrix{Float32}, Tuple{Base.Slice{Base.OneTo{Int64}}, UnitRange{Int64}}, true}"
+    [[allocation_profiles.training_step.sources]]
+    bytes = 480
+    bytes_per_call = 48.0
+    count = 10
+    count_per_call = 1.0
+    source = "context_hidden_parameter_gradients! at context_hidden_parameter_gradients.jl:63"
+    type = "SubArray{Float32, 2, Matrix{Float32}, Tuple{Base.Slice{Base.OneTo{Int64}}, UnitRange{Int64}}, true}"
+    [[allocation_profiles.training_step.sources]]
+    bytes = 480
+    bytes_per_call = 48.0
+    count = 10
+    count_per_call = 1.0
+    source = "context_hidden_gradients! at context_hidden_gradients.jl:38"
+    type = "SubArray{Float32, 2, Matrix{Float32}, Tuple{Base.Slice{Base.OneTo{Int64}}, UnitRange{Int64}}, true}"
+    [[allocation_profiles.training_step.sources]]
+    bytes = 320
+    bytes_per_call = 32.0
+    count = 20
+    count_per_call = 2.0
+    source = "context_update! at context_update.jl:27"
+    type = "Tuple{Symbol, Matrix{Float32}}"
+    [[allocation_profiles.training_step.sources]]
+    bytes = 320
+    bytes_per_call = 32.0
+    count = 10
+    count_per_call = 1.0
+    source = "context_output_parameter_gradients! at context_output_parameter_gradients.jl:22"
+    type = "Tuple{Matrix{Float32}, Vector{Float32}}"
+    [[allocation_profiles.training_step.sources]]
+    bytes = 320
+    bytes_per_call = 32.0
+    count = 10
+    count_per_call = 1.0
+    source = "context_update! at context_update.jl:1"
+    type = "Tuple{Symbol, Matrix{Float32}}"
+    [[allocation_profiles.training_step.sources]]
+    bytes = 320
+    bytes_per_call = 32.0
+    count = 20
+    count_per_call = 2.0
+    source = "context_update! at context_update.jl:27"
+    type = "Tuple{Symbol, Vector{Float32}}"
+
+[[blas_threads]]
+batch_size = 32
+blas_threads = 1
+examples_per_second = 142893.82319122096
+requested_threads = 1
+
+    [blas_threads.backward]
+    allocations = 34
+    median_ns = 188802.5
+    memory_bytes = 2720
+    minimum_ns = 186035.0
+    p95_ns = 192408.2
+    samples = 100
+
+    [blas_threads.training_step]
+    allocations = 43
+    median_ns = 223942.5
+    memory_bytes = 3264
+    minimum_ns = 220832.0
+    p95_ns = 246358.49999999994
+    samples = 100
+[[blas_threads]]
+batch_size = 32
+blas_threads = 2
+examples_per_second = 140830.19399359223
+requested_threads = 2
+
+    [blas_threads.backward]
+    allocations = 34
+    median_ns = 177118.0
+    memory_bytes = 2720
+    minimum_ns = 168027.0
+    p95_ns = 233948.35
+    samples = 100
+
+    [blas_threads.training_step]
+    allocations = 43
+    median_ns = 227224.0
+    memory_bytes = 3264
+    minimum_ns = 221820.0
+    p95_ns = 290943.94999999995
+    samples = 100
+[[blas_threads]]
+batch_size = 32
+blas_threads = 4
+examples_per_second = 145595.83959888347
+requested_threads = 4
+
+    [blas_threads.backward]
+    allocations = 34
+    median_ns = 161168.5
+    memory_bytes = 2720
+    minimum_ns = 152818.0
+    p95_ns = 231414.4
+    samples = 100
+
+    [blas_threads.training_step]
+    allocations = 43
+    median_ns = 219786.5
+    memory_bytes = 3264
+    minimum_ns = 208787.0
+    p95_ns = 306562.0
+    samples = 100
+[[blas_threads]]
+batch_size = 32
+blas_threads = 8
+examples_per_second = 146380.73629510356
+requested_threads = 8
+
+    [blas_threads.backward]
+    allocations = 34
+    median_ns = 162720.0
+    memory_bytes = 2720
+    minimum_ns = 150815.0
+    p95_ns = 189413.44999999995
+    samples = 100
+
+    [blas_threads.training_step]
+    allocations = 43
+    median_ns = 218608.0
+    memory_bytes = 3264
+    minimum_ns = 209035.0
+    p95_ns = 243101.99999999988
+    samples = 100
+[[blas_threads]]
+batch_size = 32
+blas_threads = 10
+examples_per_second = 147331.34589486528
+requested_threads = 10
+
+    [blas_threads.backward]
+    allocations = 34
+    median_ns = 157949.5
+    memory_bytes = 2720
+    minimum_ns = 152229.0
+    p95_ns = 175314.74999999994
+    samples = 100
+
+    [blas_threads.training_step]
+    allocations = 43
+    median_ns = 217197.5
+    memory_bytes = 3264
+    minimum_ns = 205032.0
+    p95_ns = 254384.99999999994
+    samples = 100
+[[blas_threads]]
+batch_size = 32
+blas_threads = 20
+examples_per_second = 147151.80778295107
+requested_threads = 20
+
+    [blas_threads.backward]
+    allocations = 34
+    median_ns = 160250.0
+    memory_bytes = 2720
+    minimum_ns = 153066.0
+    p95_ns = 171916.9
+    samples = 100
+
+    [blas_threads.training_step]
+    allocations = 43
+    median_ns = 217462.5
+    memory_bytes = 3264
+    minimum_ns = 209556.0
+    p95_ns = 265529.8
+    samples = 100
+[[blas_threads]]
+batch_size = 256
+blas_threads = 1
+examples_per_second = 214048.70193258385
+requested_threads = 1
+
+    [blas_threads.backward]
+    allocations = 34
+    median_ns = 1.1618475e6
+    memory_bytes = 2720
+    minimum_ns = 1.151932e6
+    p95_ns = 1.1743028e6
+    samples = 100
+
+    [blas_threads.training_step]
+    allocations = 43
+    median_ns = 1.1959895e6
+    memory_bytes = 3264
+    minimum_ns = 1.185872e6
+    p95_ns = 1.2501651500000001e6
+    samples = 100
+[[blas_threads]]
+batch_size = 256
+blas_threads = 2
+examples_per_second = 285902.54743636993
+requested_threads = 2
+
+    [blas_threads.backward]
+    allocations = 34
+    median_ns = 833552.0
+    memory_bytes = 2720
+    minimum_ns = 811737.0
+    p95_ns = 918924.05
+    samples = 100
+
+    [blas_threads.training_step]
+    allocations = 43
+    median_ns = 895410.0
+    memory_bytes = 3264
+    minimum_ns = 876262.0
+    p95_ns = 974848.35
+    samples = 100
+[[blas_threads]]
+batch_size = 256
+blas_threads = 4
+examples_per_second = 356793.43054096017
+requested_threads = 4
+
+    [blas_threads.backward]
+    allocations = 34
+    median_ns = 658507.5
+    memory_bytes = 2720
+    minimum_ns = 629773.0
+    p95_ns = 974534.9500000001
+    samples = 100
+
+    [blas_threads.training_step]
+    allocations = 43
+    median_ns = 717502.0
+    memory_bytes = 3264
+    minimum_ns = 702414.0
+    p95_ns = 755856.7999999999
+    samples = 100
+[[blas_threads]]
+batch_size = 256
+blas_threads = 8
+examples_per_second = 390411.4341748784
+requested_threads = 8
+
+    [blas_threads.backward]
+    allocations = 34
+    median_ns = 623722.0
+    memory_bytes = 2720
+    minimum_ns = 583464.0
+    p95_ns = 663267.95
+    samples = 100
+
+    [blas_threads.training_step]
+    allocations = 43
+    median_ns = 655718.5
+    memory_bytes = 3264
+    minimum_ns = 641562.0
+    p95_ns = 981118.65
+    samples = 100
+[[blas_threads]]
+batch_size = 256
+blas_threads = 10
+examples_per_second = 278397.95029509097
+requested_threads = 10
+
+    [blas_threads.backward]
+    allocations = 34
+    median_ns = 849504.5
+    memory_bytes = 2720
+    minimum_ns = 681458.0
+    p95_ns = 876531.2
+    samples = 100
+
+    [blas_threads.training_step]
+    allocations = 43
+    median_ns = 919547.0
+    memory_bytes = 3264
+    minimum_ns = 745742.0
+    p95_ns = 975930.2999999999
+    samples = 100
+[[blas_threads]]
+batch_size = 256
+blas_threads = 20
+examples_per_second = 28478.9767859628
+requested_threads = 20
+
+    [blas_threads.backward]
+    allocations = 34
+    median_ns = 758393.5
+    memory_bytes = 2720
+    minimum_ns = 718028.0
+    p95_ns = 1.681868349999989e6
+    samples = 100
+
+    [blas_threads.training_step]
+    allocations = 43
+    median_ns = 8.989087e6
+    memory_bytes = 3264
+    minimum_ns = 4.959822e6
+    p95_ns = 2.698895345e7
+    samples = 100
+
+[environment]
+architecture = "x86_64"
+benchmarktools_version = "1.8.0"
+blas_config = "LBTConfig([ILP64] libopenblas64_.so)"
+cpu = "arrowlake-s"
+initial_blas_threads = 10
+julia_threads = 1
+julia_version = "1.13.4"
+
+[primitives.batch_256.complete_backward]
+allocations = 34
+median_ns = 901996.5
+memory_bytes = 2720
+minimum_ns = 719309.0
+p95_ns = 985868.7
+samples = 100
+
+[primitives.batch_256.complete_training_step]
+allocations = 43
+median_ns = 994076.0
+memory_bytes = 3264
+minimum_ns = 773699.0
+p95_ns = 1.05234095e6
+samples = 100
+
+[primitives.batch_256.embedding_gather]
+allocations = 0
+median_ns = 30214.0
+memory_bytes = 0
+minimum_ns = 29930.0
+p95_ns = 31783.699999999997
+samples = 100
+
+[primitives.batch_256.embedding_gradients]
+allocations = 0
+median_ns = 72413.0
+memory_bytes = 0
+minimum_ns = 72226.0
+p95_ns = 76508.34999999999
+samples = 100
+
+[primitives.batch_256.fused_softmax]
+allocations = 0
+median_ns = 31224.0
+memory_bytes = 0
+minimum_ns = 31031.0
+p95_ns = 31563.499999999996
+samples = 100
+
+[primitives.batch_256.hidden_activations]
+allocations = 3
+median_ns = 222447.5
+memory_bytes = 224
+minimum_ns = 215140.0
+p95_ns = 256021.54999999996
+samples = 100
+
+[primitives.batch_256.hidden_gradients]
+allocations = 4
+median_ns = 83034.5
+memory_bytes = 352
+minimum_ns = 76600.0
+p95_ns = 123924.19999999998
+samples = 100
+
+[primitives.batch_256.hidden_parameter_gradients]
+allocations = 23
+median_ns = 289923.5
+memory_bytes = 1888
+minimum_ns = 279072.0
+p95_ns = 345027.44999999995
+samples = 100
+
+[primitives.batch_256.orchestration_difference]
+allocations = 0
+memory_bytes = 0
+
+[primitives.batch_256.output_logits]
+allocations = 3
+median_ns = 87819.0
+memory_bytes = 224
+minimum_ns = 82365.0
+p95_ns = 106689.79999999996
+samples = 100
+
+[primitives.batch_256.output_parameter_gradients]
+allocations = 1
+median_ns = 74513.0
+memory_bytes = 32
+minimum_ns = 71713.0
+p95_ns = 110862.99999999999
+samples = 100
+
+[primitives.batch_256.parameter_update]
+allocations = 9
+median_ns = 33399.5
+memory_bytes = 544
+minimum_ns = 33007.0
+p95_ns = 41046.399999999994
+samples = 100
+
+[primitives.batch_256.primitive_totals]
+allocations = 34
+memory_bytes = 2720
+
+[primitives.batch_32.complete_backward]
+allocations = 34
+median_ns = 248505.0
+memory_bytes = 2720
+minimum_ns = 238468.0
+p95_ns = 303687.05
+samples = 100
+
+[primitives.batch_32.complete_training_step]
+allocations = 43
+median_ns = 308440.5
+memory_bytes = 3264
+minimum_ns = 299756.0
+p95_ns = 363653.35
+samples = 100
+
+[primitives.batch_32.embedding_gather]
+allocations = 0
+median_ns = 3793.5
+memory_bytes = 0
+minimum_ns = 3756.0
+p95_ns = 3827.2000000000003
+samples = 100
+
+[primitives.batch_32.embedding_gradients]
+allocations = 0
+median_ns = 9113.0
+memory_bytes = 0
+minimum_ns = 9077.0
+p95_ns = 9246.599999999999
+samples = 100
+
+[primitives.batch_32.fused_softmax]
+allocations = 0
+median_ns = 3915.0
+memory_bytes = 0
+minimum_ns = 3869.0
+p95_ns = 4054.899999999999
+samples = 100
+
+[primitives.batch_32.hidden_activations]
+allocations = 3
+median_ns = 76553.5
+memory_bytes = 224
+minimum_ns = 72800.0
+p95_ns = 99625.44999999997
+samples = 100
+
+[primitives.batch_32.hidden_gradients]
+allocations = 4
+median_ns = 12507.5
+memory_bytes = 352
+minimum_ns = 12274.0
+p95_ns = 15104.25
+samples = 100
+
+[primitives.batch_32.hidden_parameter_gradients]
+allocations = 23
+median_ns = 107489.5
+memory_bytes = 1888
+minimum_ns = 103765.0
+p95_ns = 160280.6
+samples = 100
+
+[primitives.batch_32.orchestration_difference]
+allocations = 0
+memory_bytes = 0
+
+[primitives.batch_32.output_logits]
+allocations = 3
+median_ns = 14435.0
+memory_bytes = 224
+minimum_ns = 14246.0
+p95_ns = 17149.2
+samples = 100
+
+[primitives.batch_32.output_parameter_gradients]
+allocations = 1
+median_ns = 10327.5
+memory_bytes = 32
+minimum_ns = 10246.0
+p95_ns = 13459.849999999999
+samples = 100
+
+[primitives.batch_32.parameter_update]
+allocations = 9
+median_ns = 33593.0
+memory_bytes = 544
+minimum_ns = 33136.0
+p95_ns = 41489.95
+samples = 100
+
+[primitives.batch_32.primitive_totals]
+allocations = 34
+memory_bytes = 2720
+
+[settings]
+evals = 1
+profile_repetitions = 10
+profile_sample_rate = 1.0
+samples = 100
+seconds_per_trial = 2
+seed = 42

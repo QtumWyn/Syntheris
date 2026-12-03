@@ -56,6 +56,39 @@ const TEST_GROUPS = [
     "vectorized" => [
         "models/vectorized.jl",
     ],
+    "workspace" => [
+        "training/workspace.jl",
+        "training/context_workspace.jl",
+        "training/context_training_workspace.jl",
+    ],
+    "cuda" => [
+        "evaluation/cuda.jl",
+        "evaluation/cuda_embedding_005.jl",
+        "evaluation/cuda_sgd_006.jl",
+        "evaluation/cuda_training_007.jl",
+    ],
+    "context" => [
+        "training/context_windows.jl",
+        "models/context_embeddings.jl",
+        "models/context_forward.jl",
+        "models/context_hidden.jl",
+        "models/context_output.jl",
+        "models/context_hidden_gradients.jl",
+        "models/context_hidden_parameter_gradients.jl",
+        "models/context_output_parameter_gradients.jl",
+        "models/context_embedding_gradients.jl",
+        "models/context_backward.jl",
+        "models/context_update.jl",
+        "models/context_train_step.jl",
+        "models/context_train.jl",
+        "models/context_generate.jl",
+    ],
+    "kernels" => [
+        "kernels/softmax.jl",
+        "kernels/validation.jl",
+        "kernels/embedding_gather.jl",
+        "kernels/embedding_scatter.jl",
+    ],
 ]
 
 available = Set(first.(TEST_GROUPS))

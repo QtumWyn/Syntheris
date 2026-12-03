@@ -1,0 +1,313 @@
+elapsed_seconds = 17.89925789833069
+experiment = "023"
+model_version = "0.2"
+name = "Context workspace optimization"
+timestamp = "2026-12-02T22:07:57.950"
+
+[architecture]
+context_length = 8
+embedding_dimension = 32
+hidden_units = 128
+trainable_parameters = 43361
+vocabulary_size = 65
+
+[benchmark_settings]
+evaluations_per_sample = 1
+requested_samples = 100
+seconds_per_trial = 3
+seed = 42
+
+[[configurations]]
+batch_size = 32
+parameter_bytes = 173444
+precision = "Float32"
+workspace_bytes = 288388
+workspace_summary_bytes = 289028
+
+    [configurations.backward.comparison]
+    allocations_eliminated = -36
+    bytes_eliminated = 375216
+    memory_reduction_percent = 98.47982194599588
+    reference_examples_per_second = 79052.16454708051
+    speedup = 1.541202248624117
+    time_reduction_percent = 35.115589086848686
+    workspace_examples_per_second = 121835.37375856416
+
+    [configurations.backward.reference]
+    allocations = 52
+    median_ns = 404796.0
+    memory_bytes = 381008
+    minimum_ns = 330467.0
+    p95_ns = 440214.94999999995
+    samples = 100
+
+    [configurations.backward.workspace]
+    allocations = 88
+    median_ns = 262649.5
+    memory_bytes = 5792
+    minimum_ns = 247276.0
+    p95_ns = 292785.85
+    samples = 100
+
+    [configurations.parity]
+    gradient_absolute_errors = [0.0, 0.0, 0.0, 0.0, 0.0]
+    loss_absolute_error = 0.0
+    maximum_gradient_absolute_error = 0.0
+
+    [configurations.training_step.comparison]
+    allocations_eliminated = -31
+    bytes_eliminated = 375536
+    memory_reduction_percent = 98.34080529601542
+    reference_examples_per_second = 86707.82578772027
+    speedup = 1.1107364068114922
+    time_reduction_percent = 9.969638712876517
+    workspace_examples_per_second = 96309.53885788926
+
+    [configurations.training_step.reference]
+    allocations = 66
+    median_ns = 369055.5
+    memory_bytes = 381872
+    minimum_ns = 328265.0
+    p95_ns = 476586.64999999997
+    samples = 100
+
+    [configurations.training_step.workspace]
+    allocations = 97
+    median_ns = 332262.0
+    memory_bytes = 6336
+    minimum_ns = 310464.0
+    p95_ns = 400330.45
+    samples = 100
+[[configurations]]
+batch_size = 256
+parameter_bytes = 173444
+precision = "Float32"
+workspace_bytes = 1092996
+workspace_summary_bytes = 1093636
+
+    [configurations.backward.comparison]
+    allocations_eliminated = -36
+    bytes_eliminated = 1582128
+    memory_reduction_percent = 99.63524610811628
+    reference_examples_per_second = 181845.10987600082
+    speedup = 1.6438922343780835
+    time_reduction_percent = 39.16876185145315
+    workspace_examples_per_second = 298933.76398478705
+
+    [configurations.backward.reference]
+    allocations = 52
+    median_ns = 1.4077915e6
+    memory_bytes = 1587920
+    minimum_ns = 862948.0
+    p95_ns = 1.7626184999999995e6
+    samples = 100
+
+    [configurations.backward.workspace]
+    allocations = 88
+    median_ns = 856377.0
+    memory_bytes = 5792
+    minimum_ns = 671236.0
+    p95_ns = 923553.1499999998
+    samples = 100
+
+    [configurations.parity]
+    gradient_absolute_errors = [0.0, 0.0, 0.0, 0.0, 0.0]
+    loss_absolute_error = 0.0
+    maximum_gradient_absolute_error = 0.0
+
+    [configurations.training_step.comparison]
+    allocations_eliminated = -31
+    bytes_eliminated = 1582448
+    memory_reduction_percent = 99.60120444314646
+    reference_examples_per_second = 202627.58909182868
+    speedup = 1.355930902770511
+    time_reduction_percent = 26.249929258434467
+    workspace_examples_per_second = 274749.0098034954
+
+    [configurations.training_step.reference]
+    allocations = 66
+    median_ns = 1.2634015e6
+    memory_bytes = 1588784
+    minimum_ns = 655268.0
+    p95_ns = 1.4126919e6
+    samples = 100
+
+    [configurations.training_step.workspace]
+    allocations = 97
+    median_ns = 931759.5
+    memory_bytes = 6336
+    minimum_ns = 755799.0
+    p95_ns = 1.1274198999999997e6
+    samples = 100
+[[configurations]]
+batch_size = 32
+parameter_bytes = 346888
+precision = "Float64"
+workspace_bytes = 576776
+workspace_summary_bytes = 577416
+
+    [configurations.backward.comparison]
+    allocations_eliminated = -36
+    bytes_eliminated = 754640
+    memory_reduction_percent = 99.23832768741978
+    reference_examples_per_second = 98700.39341359938
+    speedup = 1.2855769192642144
+    time_reduction_percent = 22.213911512012917
+    workspace_examples_per_second = 126886.94769482104
+
+    [configurations.backward.reference]
+    allocations = 52
+    median_ns = 324213.5
+    memory_bytes = 760432
+    minimum_ns = 270022.0
+    p95_ns = 500550.4
+    samples = 100
+
+    [configurations.backward.workspace]
+    allocations = 88
+    median_ns = 252193.0
+    memory_bytes = 5792
+    minimum_ns = 240482.0
+    p95_ns = 300539.55
+    samples = 100
+
+    [configurations.parity]
+    gradient_absolute_errors = [0.0, 0.0, 0.0, 0.0, 0.0]
+    loss_absolute_error = 0.0
+    maximum_gradient_absolute_error = 0.0
+
+    [configurations.training_step.comparison]
+    allocations_eliminated = -31
+    bytes_eliminated = 754960
+    memory_reduction_percent = 99.1677350202812
+    reference_examples_per_second = 79723.65787090498
+    speedup = 1.1752134061986248
+    time_reduction_percent = 14.909071431151766
+    workspace_examples_per_second = 93692.31152108003
+
+    [configurations.training_step.reference]
+    allocations = 66
+    median_ns = 401386.5
+    memory_bytes = 761296
+    minimum_ns = 336438.0
+    p95_ns = 624011.65
+    samples = 100
+
+    [configurations.training_step.workspace]
+    allocations = 97
+    median_ns = 341543.5
+    memory_bytes = 6336
+    minimum_ns = 326780.0
+    p95_ns = 395415.0
+    samples = 100
+[[configurations]]
+batch_size = 256
+parameter_bytes = 346888
+precision = "Float64"
+workspace_bytes = 2185992
+workspace_summary_bytes = 2186632
+
+    [configurations.backward.comparison]
+    allocations_eliminated = -36
+    bytes_eliminated = 3168464
+    memory_reduction_percent = 99.81753204530447
+    reference_examples_per_second = 181067.35670304636
+    speedup = 1.2984092669624083
+    time_reduction_percent = 22.982681543896277
+    workspace_examples_per_second = 235099.53388762334
+
+    [configurations.backward.reference]
+    allocations = 52
+    median_ns = 1.4138385e6
+    memory_bytes = 3174256
+    minimum_ns = 946654.0
+    p95_ns = 2.375221e6
+    samples = 100
+
+    [configurations.backward.workspace]
+    allocations = 88
+    median_ns = 1.0889005e6
+    memory_bytes = 5792
+    minimum_ns = 1.036614e6
+    p95_ns = 1.3431524e6
+    samples = 100
+
+    [configurations.parity]
+    gradient_absolute_errors = [0.0, 0.0, 0.0, 0.0, 0.0]
+    loss_absolute_error = 0.0
+    maximum_gradient_absolute_error = 0.0
+
+    [configurations.training_step.comparison]
+    allocations_eliminated = -31
+    bytes_eliminated = 3168784
+    memory_reduction_percent = 99.80044848698631
+    reference_examples_per_second = 175233.18505822224
+    speedup = 1.147858045025349
+    time_reduction_percent = 12.881213462426345
+    workspace_examples_per_second = 201142.8212244962
+
+    [configurations.training_step.reference]
+    allocations = 66
+    median_ns = 1.4609105e6
+    memory_bytes = 3175120
+    minimum_ns = 1.050124e6
+    p95_ns = 2.9540875e6
+    samples = 100
+
+    [configurations.training_step.workspace]
+    allocations = 97
+    median_ns = 1.2727275e6
+    memory_bytes = 6336
+    minimum_ns = 1.161191e6
+    p95_ns = 1.55568795e6
+    samples = 100
+
+[environment]
+architecture = "x86_64"
+benchmarktools_version = "1.8.0"
+blas_config = "LBTConfig([ILP64] libopenblas64_.so)"
+blas_threads = 10
+cpu = "arrowlake-s"
+julia_threads = 1
+julia_version = "1.13.4"
+kernel = "Linux"
+
+[git]
+dirty = true
+revision = "4125a4ae169a34898a250f190b12d3b09082490d"
+
+[multi_epoch]
+batch_size = 256
+epochs = 3
+examples = 4103
+final_batch_size = 7
+precision = "Float32"
+reference_history = [4.175078392028809, 4.174251556396484, 4.173387050628662]
+total_updates = 51
+updates_per_epoch = 17
+workspace_history = [4.175078392028809, 4.174251556396484, 4.173387050628662]
+
+    [multi_epoch.comparison]
+    allocations_eliminated = -1692
+    bytes_eliminated = 76673400
+    memory_reduction_percent = 99.50749672095354
+    reference_examples_per_second = 294811.3560596667
+    speedup = 1.0123511225457462
+    time_reduction_percent = 1.2200433496519447
+    workspace_examples_per_second = 298452.6072462373
+
+    [multi_epoch.reference]
+    allocations = 3364
+    median_ns = 4.1752123e7
+    memory_bytes = 77052888
+    minimum_ns = 3.1850364e7
+    p95_ns = 5.0737114849999994e7
+    samples = 10
+
+    [multi_epoch.workspace]
+    allocations = 5056
+    median_ns = 4.1242729e7
+    memory_bytes = 379488
+    minimum_ns = 3.9559622e7
+    p95_ns = 5.00480733e7
+    samples = 10

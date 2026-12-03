@@ -1,0 +1,94 @@
+# User-reported Experiment 002, November 30, 2026. No rerun was performed.
+# This uses a DISTINCT GPU-forward schema, not the CPU training benchmark schema.
+schema_version = 1
+record_type = "gpu_forward_crossover"
+run_id = "20261130-gpu-crossover-002"
+recorded_on = "2026-11-30"
+origin = "user_reported"
+source = "User terminal output for research/experiments/gpu_crossover_002.jl"
+notes = "15 of 15 CPU/GPU forward-pass parity assertions passed. GPU measurements are host-observed synchronized latency with preloaded device arrays; no host-device transfers. Matmul GFLOP/s is a 2*V*D*B estimate including launch and synchronization overhead in latency. The first GPU win is only the first of five tested configurations, not the exact hardware crossover. Float32 accumulation/math mode was not logged; numerical differences are expected."
+
+[operation]
+name = "dense_output_projection_plus_bias"
+description = "Z = W * H .+ reshape(bias, :, 1)"
+precision = "Float32"
+benchmark_samples_per_processor = 20
+benchmark_evals_per_sample = 1
+cpu_gpu_parity_assertions_passed = 15
+cpu_gpu_parity_assertions_total = 15
+data_resident_on_device = true
+host_device_transfers_timed = false
+gpu_synchronized = true
+measure = "host_observed_latency"
+
+[environment]
+cpu = "Intel Core Ultra 7 265KF (user-reported)"
+gpu = "NVIDIA GeForce RTX 5070 (user-reported)"
+os = "Kubuntu Linux (user-reported)"
+julia_version = "1.12.6"
+julia_threads = 1
+blas_threads = 10
+cuda_runtime = "unknown"
+nvidia_driver = "unknown"
+gpu_math_mode = "unknown"
+git_commit = "unknown"
+
+[[measurements]]
+vocab_size = 3
+embedding_dim = 2
+batch_size = 4
+cpu_ms = 0.0002
+gpu_ms = 0.0230
+gpu_speedup_reported = 0.008
+cpu_gflops_reported = 0.251
+gpu_gflops_reported = 0.002
+max_abs_error = 0.00000003
+parity_passed = true
+
+[[measurements]]
+vocab_size = 65
+embedding_dim = 16
+batch_size = 256
+cpu_ms = 0.0134
+gpu_ms = 0.0282
+gpu_speedup_reported = 0.474
+cpu_gflops_reported = 39.837
+gpu_gflops_reported = 18.879
+max_abs_error = 0.00000286
+parity_passed = true
+
+[[measurements]]
+vocab_size = 512
+embedding_dim = 128
+batch_size = 256
+cpu_ms = 0.3148
+gpu_ms = 0.0274
+gpu_speedup_reported = 11.480
+cpu_gflops_reported = 106.582
+gpu_gflops_reported = 1223.565
+max_abs_error = 0.00002289
+parity_passed = true
+
+[[measurements]]
+vocab_size = 2048
+embedding_dim = 256
+batch_size = 512
+cpu_ms = 3.0545
+gpu_ms = 0.0604
+gpu_speedup_reported = 50.550
+cpu_gflops_reported = 175.762
+gpu_gflops_reported = 8884.840
+max_abs_error = 0.00004959
+parity_passed = true
+
+[[measurements]]
+vocab_size = 4096
+embedding_dim = 512
+batch_size = 1024
+cpu_ms = 13.8220
+gpu_ms = 0.4115
+gpu_speedup_reported = 33.589
+cpu_gflops_reported = 310.735
+gpu_gflops_reported = 10437.256
+max_abs_error = 0.00013733
+parity_passed = true

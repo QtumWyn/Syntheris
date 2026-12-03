@@ -1,0 +1,1144 @@
+architecture = "x86_64"
+benchmarktools_version = "1.8.0"
+blas_config = "LBTConfig([ILP64] libopenblas64_.so)"
+blas_threads = 8
+cpu = "arrowlake-s"
+elapsed_seconds = 40.27935600280762
+experiment = "028"
+git_dirty = true
+git_revision = "4125a4ae169a34898a250f190b12d3b09082490d"
+julia_threads = 1
+julia_version = "1.13.4"
+model_version = "0.2"
+name = "Embedding layout model integration"
+seed = 42
+timestamp = "2026-12-03T00:44:14.187"
+
+[[configurations]]
+batch_capacity = 32
+context_length = 8
+dataset_seed = 2725
+embedding_dim = 32
+hidden_units = 128
+learning_rate = 0.10000000149011612
+parameter_count = 43361
+precision = "Float32"
+training_seed = 42
+vocabulary_size = 65
+workspace_bytes = 288388
+
+    [[configurations.multi_epoch]]
+    dataset_examples = 135
+    epochs = 3
+    exact_history_parity = true
+    exact_parameter_parity = true
+    maximum_history_absolute_error = 0.0
+    maximum_parameter_absolute_error = 0.0
+    optimized_examples_per_second = 136875.32888099857
+    optimized_first = false
+    optimized_history = [4.176505088806152, 4.168768882751465, 4.161191940307617]
+    reference_examples_per_second = 125901.83014630726
+    reference_history = [4.176505088806152, 4.168768882751465, 4.161191940307617]
+    shuffle = false
+    speedup = 1.0871591677574448
+    total_examples = 405
+    total_updates = 15
+
+        [configurations.multi_epoch.optimized]
+        allocations = 32
+        implementation = "multi_epoch"
+        median_ns = 2.958897e6
+        memory_bytes = 1760
+        minimum_ns = 2.862527e6
+        p95_ns = 3.2660984999999995e6
+        samples = 10
+
+        [configurations.multi_epoch.reference]
+        allocations = 32
+        implementation = "multi_epoch"
+        median_ns = 3.216792e6
+        memory_bytes = 1760
+        minimum_ns = 3.057282e6
+        p95_ns = 3.4135981e6
+        samples = 10
+    [[configurations.multi_epoch]]
+    dataset_examples = 135
+    epochs = 3
+    exact_history_parity = true
+    exact_parameter_parity = true
+    maximum_history_absolute_error = 0.0
+    maximum_parameter_absolute_error = 0.0
+    optimized_examples_per_second = 136893.7886724953
+    optimized_first = true
+    optimized_history = [4.176440715789795, 4.170224189758301, 4.164517879486084]
+    reference_examples_per_second = 110172.12422192638
+    reference_history = [4.176440715789795, 4.170224189758301, 4.164517879486084]
+    shuffle = true
+    speedup = 1.242544696667025
+    total_examples = 405
+    total_updates = 15
+
+        [configurations.multi_epoch.optimized]
+        allocations = 36
+        implementation = "multi_epoch"
+        median_ns = 2.958498e6
+        memory_bytes = 18888
+        minimum_ns = 2.886731e6
+        p95_ns = 3.265396e6
+        samples = 10
+
+        [configurations.multi_epoch.reference]
+        allocations = 36
+        implementation = "multi_epoch"
+        median_ns = 3.676066e6
+        memory_bytes = 18888
+        minimum_ns = 3.311574e6
+        p95_ns = 5.05293575e6
+        samples = 10
+
+    [[configurations.single_step]]
+    backward_speedup = 1.2257513492102787
+    batch_size = 32
+    includes_view_construction = false
+    name = "dense_full"
+    optimized_first = false
+    training_speedup = 1.4202303369990028
+    zero_heap = true
+
+        [configurations.single_step.optimized.backward]
+        allocations = 0
+        implementation = "backward"
+        median_ns = 181773.0
+        memory_bytes = 0
+        minimum_ns = 175952.0
+        p95_ns = 188693.95
+        samples = 100
+
+        [configurations.single_step.optimized.training_step]
+        allocations = 0
+        implementation = "training_step"
+        median_ns = 211603.0
+        memory_bytes = 0
+        minimum_ns = 203106.0
+        p95_ns = 249042.95
+        samples = 100
+
+        [configurations.single_step.parity]
+        exact_gradient_parity = true
+        exact_loss_parity = true
+        exact_parameter_parity = true
+        loss_absolute_error = 0.0
+        maximum_gradient_absolute_error = 0.0
+        maximum_parameter_absolute_error = 0.0
+        training_loss_absolute_error = 0.0
+
+        [configurations.single_step.reference.backward]
+        allocations = 0
+        implementation = "backward"
+        median_ns = 222808.5
+        memory_bytes = 0
+        minimum_ns = 194005.0
+        p95_ns = 377124.14999999997
+        samples = 100
+
+        [configurations.single_step.reference.training_step]
+        allocations = 0
+        implementation = "training_step"
+        median_ns = 300525.0
+        memory_bytes = 0
+        minimum_ns = 264337.0
+        p95_ns = 330144.39999999997
+        samples = 100
+    [[configurations.single_step]]
+    backward_speedup = 1.020667057381853
+    batch_size = 7
+    includes_view_construction = true
+    name = "shuffled_partial"
+    optimized_first = true
+    training_speedup = 1.0198240377675036
+    zero_heap = true
+
+        [configurations.single_step.optimized.backward]
+        allocations = 0
+        implementation = "backward"
+        median_ns = 93845.0
+        memory_bytes = 0
+        minimum_ns = 91381.0
+        p95_ns = 97500.75
+        samples = 100
+
+        [configurations.single_step.optimized.training_step]
+        allocations = 0
+        implementation = "training_step"
+        median_ns = 128152.5
+        memory_bytes = 0
+        minimum_ns = 125996.0
+        p95_ns = 132026.65
+        samples = 100
+
+        [configurations.single_step.parity]
+        exact_gradient_parity = true
+        exact_loss_parity = true
+        exact_parameter_parity = true
+        loss_absolute_error = 0.0
+        maximum_gradient_absolute_error = 0.0
+        maximum_parameter_absolute_error = 0.0
+        training_loss_absolute_error = 0.0
+
+        [configurations.single_step.reference.backward]
+        allocations = 0
+        implementation = "backward"
+        median_ns = 95784.5
+        memory_bytes = 0
+        minimum_ns = 93979.0
+        p95_ns = 98076.65
+        samples = 100
+
+        [configurations.single_step.reference.training_step]
+        allocations = 0
+        implementation = "training_step"
+        median_ns = 130693.0
+        memory_bytes = 0
+        minimum_ns = 128653.0
+        p95_ns = 134469.2
+        samples = 100
+[[configurations]]
+batch_capacity = 256
+context_length = 8
+dataset_seed = 2725
+embedding_dim = 32
+hidden_units = 128
+learning_rate = 0.10000000149011612
+parameter_count = 43361
+precision = "Float32"
+training_seed = 42
+vocabulary_size = 65
+workspace_bytes = 1092996
+
+    [[configurations.multi_epoch]]
+    dataset_examples = 4103
+    epochs = 3
+    exact_history_parity = true
+    exact_parameter_parity = true
+    maximum_history_absolute_error = 0.0
+    maximum_parameter_absolute_error = 0.0
+    optimized_examples_per_second = 400271.8362489186
+    optimized_first = false
+    optimized_history = [4.175056457519531, 4.174143314361572, 4.173309326171875]
+    reference_examples_per_second = 317437.0786855444
+    reference_history = [4.175056457519531, 4.174143314361572, 4.173309326171875]
+    shuffle = false
+    speedup = 1.2609485883198637
+    total_examples = 12309
+    total_updates = 51
+
+        [configurations.multi_epoch.optimized]
+        allocations = 104
+        implementation = "multi_epoch"
+        median_ns = 3.07516015e7
+        memory_bytes = 5792
+        minimum_ns = 3.0121396e7
+        p95_ns = 3.751408989999999e7
+        samples = 10
+
+        [configurations.multi_epoch.reference]
+        allocations = 104
+        implementation = "multi_epoch"
+        median_ns = 3.87761885e7
+        memory_bytes = 5792
+        minimum_ns = 3.6630332e7
+        p95_ns = 4.01389286e7
+        samples = 10
+    [[configurations.multi_epoch]]
+    dataset_examples = 4103
+    epochs = 3
+    exact_history_parity = true
+    exact_parameter_parity = true
+    maximum_history_absolute_error = 0.0
+    maximum_parameter_absolute_error = 0.0
+    optimized_examples_per_second = 391191.38322559017
+    optimized_first = true
+    optimized_history = [4.175078392028809, 4.174251556396484, 4.173387050628662]
+    reference_examples_per_second = 334332.8325040721
+    reference_history = [4.175078392028809, 4.174251556396484, 4.173387050628662]
+    shuffle = true
+    speedup = 1.1700657105545431
+    total_examples = 12309
+    total_updates = 51
+
+        [configurations.multi_epoch.optimized]
+        allocations = 109
+        implementation = "multi_epoch"
+        median_ns = 3.1465417e7
+        memory_bytes = 56352
+        minimum_ns = 3.015208e7
+        p95_ns = 3.43047205e7
+        samples = 10
+
+        [configurations.multi_epoch.reference]
+        allocations = 109
+        implementation = "multi_epoch"
+        median_ns = 3.68166055e7
+        memory_bytes = 56352
+        minimum_ns = 3.5263813e7
+        p95_ns = 4.2299279849999994e7
+        samples = 10
+
+    [[configurations.single_step]]
+    backward_speedup = 1.4964209223352363
+    batch_size = 256
+    includes_view_construction = false
+    name = "dense_full"
+    optimized_first = false
+    training_speedup = 1.1794395908864934
+    zero_heap = true
+
+        [configurations.single_step.optimized.backward]
+        allocations = 0
+        implementation = "backward"
+        median_ns = 552586.5
+        memory_bytes = 0
+        minimum_ns = 512883.0
+        p95_ns = 1.2111119499999997e6
+        samples = 100
+
+        [configurations.single_step.optimized.training_step]
+        allocations = 0
+        implementation = "training_step"
+        median_ns = 659768.0
+        memory_bytes = 0
+        minimum_ns = 577287.0
+        p95_ns = 1.59290265e6
+        samples = 100
+
+        [configurations.single_step.parity]
+        exact_gradient_parity = true
+        exact_loss_parity = true
+        exact_parameter_parity = true
+        loss_absolute_error = 0.0
+        maximum_gradient_absolute_error = 0.0
+        maximum_parameter_absolute_error = 0.0
+        training_loss_absolute_error = 0.0
+
+        [configurations.single_step.reference.backward]
+        allocations = 0
+        implementation = "backward"
+        median_ns = 826902.0
+        memory_bytes = 0
+        minimum_ns = 708991.0
+        p95_ns = 1.8194603499999996e6
+        samples = 100
+
+        [configurations.single_step.reference.training_step]
+        allocations = 0
+        implementation = "training_step"
+        median_ns = 778156.5
+        memory_bytes = 0
+        minimum_ns = 638472.0
+        p95_ns = 1.0410758999999998e6
+        samples = 100
+    [[configurations.single_step]]
+    backward_speedup = 1.031520355893959
+    batch_size = 7
+    includes_view_construction = true
+    name = "shuffled_partial"
+    optimized_first = true
+    training_speedup = 1.0204168951849735
+    zero_heap = true
+
+        [configurations.single_step.optimized.backward]
+        allocations = 0
+        implementation = "backward"
+        median_ns = 93511.0
+        memory_bytes = 0
+        minimum_ns = 91504.0
+        p95_ns = 109526.54999999999
+        samples = 100
+
+        [configurations.single_step.optimized.training_step]
+        allocations = 0
+        implementation = "training_step"
+        median_ns = 128545.5
+        memory_bytes = 0
+        minimum_ns = 126199.0
+        p95_ns = 175274.54999999996
+        samples = 100
+
+        [configurations.single_step.parity]
+        exact_gradient_parity = true
+        exact_loss_parity = true
+        exact_parameter_parity = true
+        loss_absolute_error = 0.0
+        maximum_gradient_absolute_error = 0.0
+        maximum_parameter_absolute_error = 0.0
+        training_loss_absolute_error = 0.0
+
+        [configurations.single_step.reference.backward]
+        allocations = 0
+        implementation = "backward"
+        median_ns = 96458.5
+        memory_bytes = 0
+        minimum_ns = 93812.0
+        p95_ns = 111249.44999999998
+        samples = 100
+
+        [configurations.single_step.reference.training_step]
+        allocations = 0
+        implementation = "training_step"
+        median_ns = 131170.0
+        memory_bytes = 0
+        minimum_ns = 128438.0
+        p95_ns = 152530.44999999998
+        samples = 100
+[[configurations]]
+batch_capacity = 64
+context_length = 8
+dataset_seed = 2725
+embedding_dim = 64
+hidden_units = 64
+learning_rate = 0.10000000149011612
+parameter_count = 561216
+precision = "Float32"
+training_seed = 42
+vocabulary_size = 4096
+workspace_bytes = 4636928
+
+    [[configurations.multi_epoch]]
+    dataset_examples = 263
+    epochs = 3
+    exact_history_parity = true
+    exact_parameter_parity = true
+    maximum_history_absolute_error = 0.0
+    maximum_parameter_absolute_error = 0.0
+    optimized_examples_per_second = 28164.627423298018
+    optimized_first = false
+    optimized_history = [8.318685531616211, 8.315315246582031, 8.311945915222168]
+    reference_examples_per_second = 27017.95163108641
+    reference_history = [8.318685531616211, 8.315315246582031, 8.311945915222168]
+    shuffle = false
+    speedup = 1.0424412556462002
+    total_examples = 789
+    total_updates = 15
+
+        [configurations.multi_epoch.optimized]
+        allocations = 32
+        implementation = "multi_epoch"
+        median_ns = 2.80138625e7
+        memory_bytes = 1760
+        minimum_ns = 2.6717445e7
+        p95_ns = 2.92458091e7
+        samples = 10
+
+        [configurations.multi_epoch.reference]
+        allocations = 32
+        implementation = "multi_epoch"
+        median_ns = 2.9202806e7
+        memory_bytes = 1760
+        minimum_ns = 2.8415176e7
+        p95_ns = 3.082270815e7
+        samples = 10
+    [[configurations.multi_epoch]]
+    dataset_examples = 263
+    epochs = 3
+    exact_history_parity = true
+    exact_parameter_parity = true
+    maximum_history_absolute_error = 0.0
+    maximum_parameter_absolute_error = 0.0
+    optimized_examples_per_second = 28329.820291993197
+    optimized_first = true
+    optimized_history = [8.318678855895996, 8.315391540527344, 8.312077522277832]
+    reference_examples_per_second = 26840.10705290658
+    reference_history = [8.318678855895996, 8.315391540527344, 8.312077522277832]
+    shuffle = true
+    speedup = 1.0555032525075303
+    total_examples = 789
+    total_updates = 15
+
+        [configurations.multi_epoch.optimized]
+        allocations = 37
+        implementation = "multi_epoch"
+        median_ns = 2.7850512e7
+        memory_bytes = 19872
+        minimum_ns = 2.6659635e7
+        p95_ns = 2.96729457e7
+        samples = 10
+
+        [configurations.multi_epoch.reference]
+        allocations = 37
+        implementation = "multi_epoch"
+        median_ns = 2.9396306e7
+        memory_bytes = 19872
+        minimum_ns = 2.8469801e7
+        p95_ns = 3.024205755e7
+        samples = 10
+
+    [[configurations.single_step]]
+    backward_speedup = 1.3001955510048215
+    batch_size = 64
+    includes_view_construction = false
+    name = "dense_full"
+    optimized_first = false
+    training_speedup = 1.1152955551756056
+    zero_heap = true
+
+        [configurations.single_step.optimized.backward]
+        allocations = 0
+        implementation = "backward"
+        median_ns = 1.191505e6
+        memory_bytes = 0
+        minimum_ns = 1.143216e6
+        p95_ns = 1.2302165999999999e6
+        samples = 100
+
+        [configurations.single_step.optimized.training_step]
+        allocations = 0
+        implementation = "training_step"
+        median_ns = 2.035356e6
+        memory_bytes = 0
+        minimum_ns = 1.860178e6
+        p95_ns = 2.1029896e6
+        samples = 100
+
+        [configurations.single_step.parity]
+        exact_gradient_parity = true
+        exact_loss_parity = true
+        exact_parameter_parity = true
+        loss_absolute_error = 0.0
+        maximum_gradient_absolute_error = 0.0
+        maximum_parameter_absolute_error = 0.0
+        training_loss_absolute_error = 0.0
+
+        [configurations.single_step.reference.backward]
+        allocations = 0
+        implementation = "backward"
+        median_ns = 1.5491895e6
+        memory_bytes = 0
+        minimum_ns = 1.527468e6
+        p95_ns = 1.5719888e6
+        samples = 100
+
+        [configurations.single_step.reference.training_step]
+        allocations = 0
+        implementation = "training_step"
+        median_ns = 2.2700235e6
+        memory_bytes = 0
+        minimum_ns = 2.105477e6
+        p95_ns = 2.3538633e6
+        samples = 100
+    [[configurations.single_step]]
+    backward_speedup = 1.118460472487169
+    batch_size = 7
+    includes_view_construction = true
+    name = "shuffled_partial"
+    optimized_first = true
+    training_speedup = 1.0248043641416709
+    zero_heap = true
+
+        [configurations.single_step.optimized.backward]
+        allocations = 0
+        implementation = "backward"
+        median_ns = 354316.5
+        memory_bytes = 0
+        minimum_ns = 344609.0
+        p95_ns = 366087.14999999997
+        samples = 100
+
+        [configurations.single_step.optimized.training_step]
+        allocations = 0
+        implementation = "training_step"
+        median_ns = 1.0319555e6
+        memory_bytes = 0
+        minimum_ns = 1.000086e6
+        p95_ns = 1.1358638499999999e6
+        samples = 100
+
+        [configurations.single_step.parity]
+        exact_gradient_parity = true
+        exact_loss_parity = true
+        exact_parameter_parity = true
+        loss_absolute_error = 0.0
+        maximum_gradient_absolute_error = 0.0
+        maximum_parameter_absolute_error = 0.0
+        training_loss_absolute_error = 0.0
+
+        [configurations.single_step.reference.backward]
+        allocations = 0
+        implementation = "backward"
+        median_ns = 396289.0
+        memory_bytes = 0
+        minimum_ns = 381978.0
+        p95_ns = 411443.3
+        samples = 100
+
+        [configurations.single_step.reference.training_step]
+        allocations = 0
+        implementation = "training_step"
+        median_ns = 1.0575525e6
+        memory_bytes = 0
+        minimum_ns = 1.031836e6
+        p95_ns = 1.1395403e6
+        samples = 100
+[[configurations]]
+batch_capacity = 32
+context_length = 8
+dataset_seed = 2725
+embedding_dim = 32
+hidden_units = 128
+learning_rate = 0.1
+parameter_count = 43361
+precision = "Float64"
+training_seed = 42
+vocabulary_size = 65
+workspace_bytes = 576776
+
+    [[configurations.multi_epoch]]
+    dataset_examples = 135
+    epochs = 3
+    exact_history_parity = true
+    exact_parameter_parity = true
+    maximum_history_absolute_error = 0.0
+    maximum_parameter_absolute_error = 0.0
+    optimized_examples_per_second = 92143.60843016185
+    optimized_first = false
+    optimized_history = [4.175516896492593, 4.168200745273968, 4.1610211342952566]
+    reference_examples_per_second = 89192.00958516797
+    reference_history = [4.175516896492593, 4.168200745273968, 4.1610211342952566]
+    shuffle = false
+    speedup = 1.0330926375436744
+    total_examples = 405
+    total_updates = 15
+
+        [configurations.multi_epoch.optimized]
+        allocations = 32
+        implementation = "multi_epoch"
+        median_ns = 4.395313e6
+        memory_bytes = 1760
+        minimum_ns = 4.371789e6
+        p95_ns = 4.774165049999999e6
+        samples = 10
+
+        [configurations.multi_epoch.reference]
+        allocations = 32
+        implementation = "multi_epoch"
+        median_ns = 4.5407655e6
+        memory_bytes = 1760
+        minimum_ns = 4.401712e6
+        p95_ns = 5.0536491e6
+        samples = 10
+    [[configurations.multi_epoch]]
+    dataset_examples = 135
+    epochs = 3
+    exact_history_parity = true
+    exact_parameter_parity = true
+    maximum_history_absolute_error = 0.0
+    maximum_parameter_absolute_error = 0.0
+    optimized_examples_per_second = 88634.68121880347
+    optimized_first = true
+    optimized_history = [4.1754512210079024, 4.169327389351781, 4.163703182481756]
+    reference_examples_per_second = 86681.48599034561
+    reference_history = [4.1754512210079024, 4.169327389351781, 4.163703182481756]
+    shuffle = true
+    speedup = 1.0225330150509349
+    total_examples = 405
+    total_updates = 15
+
+        [configurations.multi_epoch.optimized]
+        allocations = 36
+        implementation = "multi_epoch"
+        median_ns = 4.5693175e6
+        memory_bytes = 18888
+        minimum_ns = 4.370517e6
+        p95_ns = 5.080852199999999e6
+        samples = 10
+
+        [configurations.multi_epoch.reference]
+        allocations = 36
+        implementation = "multi_epoch"
+        median_ns = 4.672278e6
+        memory_bytes = 18888
+        minimum_ns = 4.562102e6
+        p95_ns = 4.949630199999999e6
+        samples = 10
+
+    [[configurations.single_step]]
+    backward_speedup = 1.005587172097113
+    batch_size = 32
+    includes_view_construction = false
+    name = "dense_full"
+    optimized_first = false
+    training_speedup = 1.0096092671877257
+    zero_heap = true
+
+        [configurations.single_step.optimized.backward]
+        allocations = 0
+        implementation = "backward"
+        median_ns = 245652.0
+        memory_bytes = 0
+        minimum_ns = 233515.0
+        p95_ns = 262722.75
+        samples = 100
+
+        [configurations.single_step.optimized.training_step]
+        allocations = 0
+        implementation = "training_step"
+        median_ns = 325363.0
+        memory_bytes = 0
+        minimum_ns = 312254.0
+        p95_ns = 332395.10000000003
+        samples = 100
+
+        [configurations.single_step.parity]
+        exact_gradient_parity = true
+        exact_loss_parity = true
+        exact_parameter_parity = true
+        loss_absolute_error = 0.0
+        maximum_gradient_absolute_error = 0.0
+        maximum_parameter_absolute_error = 0.0
+        training_loss_absolute_error = 0.0
+
+        [configurations.single_step.reference.backward]
+        allocations = 0
+        implementation = "backward"
+        median_ns = 247024.5
+        memory_bytes = 0
+        minimum_ns = 241048.0
+        p95_ns = 256687.34999999998
+        samples = 100
+
+        [configurations.single_step.reference.training_step]
+        allocations = 0
+        implementation = "training_step"
+        median_ns = 328489.5
+        memory_bytes = 0
+        minimum_ns = 319949.0
+        p95_ns = 337609.60000000003
+        samples = 100
+    [[configurations.single_step]]
+    backward_speedup = 1.0119817851029702
+    batch_size = 7
+    includes_view_construction = true
+    name = "shuffled_partial"
+    optimized_first = true
+    training_speedup = 1.0133620920863553
+    zero_heap = true
+
+        [configurations.single_step.optimized.backward]
+        allocations = 0
+        implementation = "backward"
+        median_ns = 139336.5
+        memory_bytes = 0
+        minimum_ns = 135374.0
+        p95_ns = 150020.25
+        samples = 100
+
+        [configurations.single_step.optimized.training_step]
+        allocations = 0
+        implementation = "training_step"
+        median_ns = 177105.5
+        memory_bytes = 0
+        minimum_ns = 174146.0
+        p95_ns = 182735.8
+        samples = 100
+
+        [configurations.single_step.parity]
+        exact_gradient_parity = true
+        exact_loss_parity = true
+        exact_parameter_parity = true
+        loss_absolute_error = 0.0
+        maximum_gradient_absolute_error = 0.0
+        maximum_parameter_absolute_error = 0.0
+        training_loss_absolute_error = 0.0
+
+        [configurations.single_step.reference.backward]
+        allocations = 0
+        implementation = "backward"
+        median_ns = 141006.0
+        memory_bytes = 0
+        minimum_ns = 137621.0
+        p95_ns = 144788.95
+        samples = 100
+
+        [configurations.single_step.reference.training_step]
+        allocations = 0
+        implementation = "training_step"
+        median_ns = 179472.0
+        memory_bytes = 0
+        minimum_ns = 176666.0
+        p95_ns = 189150.75
+        samples = 100
+[[configurations]]
+batch_capacity = 256
+context_length = 8
+dataset_seed = 2725
+embedding_dim = 32
+hidden_units = 128
+learning_rate = 0.1
+parameter_count = 43361
+precision = "Float64"
+training_seed = 42
+vocabulary_size = 65
+workspace_bytes = 2185992
+
+    [[configurations.multi_epoch]]
+    dataset_examples = 4103
+    epochs = 3
+    exact_history_parity = true
+    exact_parameter_parity = true
+    maximum_history_absolute_error = 0.0
+    maximum_parameter_absolute_error = 0.0
+    optimized_examples_per_second = 288117.5120592885
+    optimized_first = false
+    optimized_history = [4.174845509068896, 4.173918059619507, 4.173073126213238]
+    reference_examples_per_second = 261583.07060888724
+    reference_history = [4.174845509068896, 4.173918059619507, 4.173073126213238]
+    shuffle = false
+    speedup = 1.1014379156443
+    total_examples = 12309
+    total_updates = 51
+
+        [configurations.multi_epoch.optimized]
+        allocations = 104
+        implementation = "multi_epoch"
+        median_ns = 4.27221515e7
+        memory_bytes = 5792
+        minimum_ns = 4.0894817e7
+        p95_ns = 4.3814155849999994e7
+        samples = 10
+
+        [configurations.multi_epoch.reference]
+        allocations = 104
+        implementation = "multi_epoch"
+        median_ns = 4.70557975e7
+        memory_bytes = 5792
+        minimum_ns = 4.4150497e7
+        p95_ns = 5.1208076349999994e7
+        samples = 10
+    [[configurations.multi_epoch]]
+    dataset_examples = 4103
+    epochs = 3
+    exact_history_parity = true
+    exact_parameter_parity = true
+    maximum_history_absolute_error = 0.0
+    maximum_parameter_absolute_error = 0.0
+    optimized_examples_per_second = 260684.4957721418
+    optimized_first = true
+    optimized_history = [4.17486705320807, 4.174018844300218, 4.17313790684266]
+    reference_examples_per_second = 237014.7327214089
+    reference_history = [4.17486705320807, 4.174018844300218, 4.17313790684266]
+    shuffle = true
+    speedup = 1.0998662099142789
+    total_examples = 12309
+    total_updates = 51
+
+        [configurations.multi_epoch.optimized]
+        allocations = 109
+        implementation = "multi_epoch"
+        median_ns = 4.7217998e7
+        memory_bytes = 56352
+        minimum_ns = 4.5516629e7
+        p95_ns = 4.983271395e7
+        samples = 10
+
+        [configurations.multi_epoch.reference]
+        allocations = 109
+        implementation = "multi_epoch"
+        median_ns = 5.19334805e7
+        memory_bytes = 56352
+        minimum_ns = 4.963791e7
+        p95_ns = 5.362059405e7
+        samples = 10
+
+    [[configurations.single_step]]
+    backward_speedup = 1.0051443551416244
+    batch_size = 256
+    includes_view_construction = false
+    name = "dense_full"
+    optimized_first = false
+    training_speedup = 1.065101697355422
+    zero_heap = true
+
+        [configurations.single_step.optimized.backward]
+        allocations = 0
+        implementation = "backward"
+        median_ns = 897197.0
+        memory_bytes = 0
+        minimum_ns = 844623.0
+        p95_ns = 977373.7999999999
+        samples = 100
+
+        [configurations.single_step.optimized.training_step]
+        allocations = 0
+        implementation = "training_step"
+        median_ns = 1.007155e6
+        memory_bytes = 0
+        minimum_ns = 930194.0
+        p95_ns = 1.03950845e6
+        samples = 100
+
+        [configurations.single_step.parity]
+        exact_gradient_parity = true
+        exact_loss_parity = true
+        exact_parameter_parity = true
+        loss_absolute_error = 0.0
+        maximum_gradient_absolute_error = 0.0
+        maximum_parameter_absolute_error = 0.0
+        training_loss_absolute_error = 0.0
+
+        [configurations.single_step.reference.backward]
+        allocations = 0
+        implementation = "backward"
+        median_ns = 901812.5
+        memory_bytes = 0
+        minimum_ns = 876384.0
+        p95_ns = 1.3810075e6
+        samples = 100
+
+        [configurations.single_step.reference.training_step]
+        allocations = 0
+        implementation = "training_step"
+        median_ns = 1.0727225e6
+        memory_bytes = 0
+        minimum_ns = 994731.0
+        p95_ns = 1.13062425e6
+        samples = 100
+    [[configurations.single_step]]
+    backward_speedup = 1.0217722503754767
+    batch_size = 7
+    includes_view_construction = true
+    name = "shuffled_partial"
+    optimized_first = true
+    training_speedup = 1.0152414332196082
+    zero_heap = true
+
+        [configurations.single_step.optimized.backward]
+        allocations = 0
+        implementation = "backward"
+        median_ns = 138823.5
+        memory_bytes = 0
+        minimum_ns = 134274.0
+        p95_ns = 142338.9
+        samples = 100
+
+        [configurations.single_step.optimized.training_step]
+        allocations = 0
+        implementation = "training_step"
+        median_ns = 177181.5
+        memory_bytes = 0
+        minimum_ns = 173983.0
+        p95_ns = 181610.55000000002
+        samples = 100
+
+        [configurations.single_step.parity]
+        exact_gradient_parity = true
+        exact_loss_parity = true
+        exact_parameter_parity = true
+        loss_absolute_error = 0.0
+        maximum_gradient_absolute_error = 0.0
+        maximum_parameter_absolute_error = 0.0
+        training_loss_absolute_error = 0.0
+
+        [configurations.single_step.reference.backward]
+        allocations = 0
+        implementation = "backward"
+        median_ns = 141846.0
+        memory_bytes = 0
+        minimum_ns = 139418.0
+        p95_ns = 145810.4
+        samples = 100
+
+        [configurations.single_step.reference.training_step]
+        allocations = 0
+        implementation = "training_step"
+        median_ns = 179882.0
+        memory_bytes = 0
+        minimum_ns = 177209.0
+        p95_ns = 188950.25
+        samples = 100
+[[configurations]]
+batch_capacity = 64
+context_length = 8
+dataset_seed = 2725
+embedding_dim = 64
+hidden_units = 64
+learning_rate = 0.1
+parameter_count = 561216
+precision = "Float64"
+training_seed = 42
+vocabulary_size = 4096
+workspace_bytes = 9273856
+
+    [[configurations.multi_epoch]]
+    dataset_examples = 263
+    epochs = 3
+    exact_history_parity = true
+    exact_parameter_parity = true
+    maximum_history_absolute_error = 0.0
+    maximum_parameter_absolute_error = 0.0
+    optimized_examples_per_second = 18351.920758778655
+    optimized_first = false
+    optimized_history = [8.31680230633274, 8.313518949951003, 8.310234838931725]
+    reference_examples_per_second = 16886.30816827538
+    reference_history = [8.31680230633274, 8.313518949951003, 8.310234838931725]
+    shuffle = false
+    speedup = 1.0867929553279592
+    total_examples = 789
+    total_updates = 15
+
+        [configurations.multi_epoch.optimized]
+        allocations = 32
+        implementation = "multi_epoch"
+        median_ns = 4.2992775e7
+        memory_bytes = 1760
+        minimum_ns = 4.2563348e7
+        p95_ns = 4.423538555e7
+        samples = 10
+
+        [configurations.multi_epoch.reference]
+        allocations = 32
+        implementation = "multi_epoch"
+        median_ns = 4.6724245e7
+        memory_bytes = 1760
+        minimum_ns = 4.557659e7
+        p95_ns = 5.791811309999998e7
+        samples = 10
+    [[configurations.multi_epoch]]
+    dataset_examples = 263
+    epochs = 3
+    exact_history_parity = true
+    exact_parameter_parity = true
+    maximum_history_absolute_error = 0.0
+    maximum_parameter_absolute_error = 0.0
+    optimized_examples_per_second = 18554.22929135484
+    optimized_first = true
+    optimized_history = [8.316795658976728, 8.31344529314582, 8.31011232028688]
+    reference_examples_per_second = 17269.549597998703
+    reference_history = [8.316795658976728, 8.31344529314582, 8.31011232028688]
+    shuffle = true
+    speedup = 1.0743898783269377
+    total_examples = 789
+    total_updates = 15
+
+        [configurations.multi_epoch.optimized]
+        allocations = 37
+        implementation = "multi_epoch"
+        median_ns = 4.25239975e7
+        memory_bytes = 19872
+        minimum_ns = 4.1397984e7
+        p95_ns = 4.39877309e7
+        samples = 10
+
+        [configurations.multi_epoch.reference]
+        allocations = 37
+        implementation = "multi_epoch"
+        median_ns = 4.56873525e7
+        memory_bytes = 19872
+        minimum_ns = 4.4134261e7
+        p95_ns = 4.860918014999999e7
+        samples = 10
+
+    [[configurations.single_step]]
+    backward_speedup = 1.0846930902170597
+    batch_size = 64
+    includes_view_construction = false
+    name = "dense_full"
+    optimized_first = false
+    training_speedup = 1.0522531209122268
+    zero_heap = true
+
+        [configurations.single_step.optimized.backward]
+        allocations = 0
+        implementation = "backward"
+        median_ns = 2.2505555e6
+        memory_bytes = 0
+        minimum_ns = 2.15174e6
+        p95_ns = 3.03383885e6
+        samples = 100
+
+        [configurations.single_step.optimized.training_step]
+        allocations = 0
+        implementation = "training_step"
+        median_ns = 3.3747745e6
+        memory_bytes = 0
+        minimum_ns = 3.237278e6
+        p95_ns = 4.524970850000001e6
+        samples = 100
+
+        [configurations.single_step.parity]
+        exact_gradient_parity = true
+        exact_loss_parity = true
+        exact_parameter_parity = true
+        loss_absolute_error = 0.0
+        maximum_gradient_absolute_error = 0.0
+        maximum_parameter_absolute_error = 0.0
+        training_loss_absolute_error = 0.0
+
+        [configurations.single_step.reference.backward]
+        allocations = 0
+        implementation = "backward"
+        median_ns = 2.441162e6
+        memory_bytes = 0
+        minimum_ns = 2.395007e6
+        p95_ns = 2.5007136e6
+        samples = 100
+
+        [configurations.single_step.reference.training_step]
+        allocations = 0
+        implementation = "training_step"
+        median_ns = 3.551117e6
+        memory_bytes = 0
+        minimum_ns = 3.382717e6
+        p95_ns = 3.7240245e6
+        samples = 100
+    [[configurations.single_step]]
+    backward_speedup = 1.0683117937808697
+    batch_size = 7
+    includes_view_construction = true
+    name = "shuffled_partial"
+    optimized_first = true
+    training_speedup = 1.0177225461292394
+    zero_heap = true
+
+        [configurations.single_step.optimized.backward]
+        allocations = 0
+        implementation = "backward"
+        median_ns = 556573.0
+        memory_bytes = 0
+        minimum_ns = 543080.0
+        p95_ns = 842985.2499999988
+        samples = 100
+
+        [configurations.single_step.optimized.training_step]
+        allocations = 0
+        implementation = "training_step"
+        median_ns = 1.5675795e6
+        memory_bytes = 0
+        minimum_ns = 1.494379e6
+        p95_ns = 1.6747292499999998e6
+        samples = 100
+
+        [configurations.single_step.parity]
+        exact_gradient_parity = true
+        exact_loss_parity = true
+        exact_parameter_parity = true
+        loss_absolute_error = 0.0
+        maximum_gradient_absolute_error = 0.0
+        maximum_parameter_absolute_error = 0.0
+        training_loss_absolute_error = 0.0
+
+        [configurations.single_step.reference.backward]
+        allocations = 0
+        implementation = "backward"
+        median_ns = 594593.5
+        memory_bytes = 0
+        minimum_ns = 578585.0
+        p95_ns = 613578.8
+        samples = 100
+
+        [configurations.single_step.reference.training_step]
+        allocations = 0
+        implementation = "training_step"
+        median_ns = 1.595361e6
+        memory_bytes = 0
+        minimum_ns = 1.549975e6
+        p95_ns = 1.6855946500000001e6
+        samples = 100
