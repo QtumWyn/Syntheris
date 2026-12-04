@@ -14,7 +14,7 @@ Syntheris is an artificial intelligence engineering and research project.
 - Python + PyTorch: Model development and training
 - Rust: Tokenization and inference
 - D: Dataset utilities and numerical research
-- Java + Nycteris: API and orchestration
+- Go + Fiber v3: API and orchestration
 - SvelteKit + TypeScript: Frontend
 - PostgreSQL: Persistent storage
 
@@ -24,9 +24,15 @@ Syntheris is an artificial intelligence engineering and research project.
 - `native/tokenizer` - Rust tokenizer
 - `native/inference` - Rust inference engine
 - `native/data-tools` - D data utilities
-- `apps/api` - Java orchestration API
+- `apps/api` - Go/Fiber orchestration API
 - `apps/web` - SvelteKit frontend
 - `infrastructure` - Database infrastructure
 - `research` - Experimental architectures and benchmarks
 - `datasets` - Local training datasets
 - `checkpoints` - Saved model weights
+
+## API scaffold
+
+`apps/api` is a standalone Go module (Go 1.26+) with Fiber v3 pinned.
+Run `go mod download` from that directory to fetch dependencies. There is
+no server or entry point yet.

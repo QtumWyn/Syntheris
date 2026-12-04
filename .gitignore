@@ -41,11 +41,9 @@ target/
 # Keep dub.selections.json as the dependency lock file.
 
 # ==========================================
-# Java / Gradle
+# Build outputs
 # ==========================================
-.gradle/
 **/build/
-*.class
 
 # ==========================================
 # Svelte / Node

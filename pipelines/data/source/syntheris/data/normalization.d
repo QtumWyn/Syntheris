@@ -41,17 +41,24 @@ string normalizeWhitespace(string text) pure @safe
     }
 
     validate(text);
-
     auto result = appender!string();
     bool pendingSpace = false;
 
     foreach (dchar current; text)
     {
-        // TODO: Handle whitespace code points.
+        if (isWhite(current))
+        {
+            pendingSpace = result.length > 0;
+            continue;
+        }
 
-        // TODO: Handle pending spaces.
+        if (pendingSpace)
+        {
+            result.put(' ');
+            pendingSpace = false;
+        }
 
-        // TODO: Append non-whitespace code points.
+        result.put(current);
     }
 
     return result[];

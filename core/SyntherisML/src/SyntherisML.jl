@@ -20,15 +20,24 @@ include("models/bigram/neural_bigram_vectorized.jl")
 include("models/bigram/neural_bigram_gpu.jl")
 
 # Training workspace definitions
-include("training/workspace.jl")
-include("training/context_workspace.jl")
-include("training/context_training_workspace.jl")
+include("training/workspaces/workspace.jl")
+include("training/workspaces/context_workspace.jl")
+include("training/workspaces/context_training_workspace.jl")
+include("training/workspaces/rnn_backward_workspace.jl")
 
 # Context-aware architectures
 include("models/context/context_embeddings.jl")
 include("models/context/context_forward.jl")
 include("models/context/context_hidden.jl")
 include("models/context/context_output.jl")
+
+# Recurrent neural network architectures
+include("models/rnn/rnn_cell.jl")
+include("models/rnn/rnn_sequence.jl")
+include("models/rnn/rnn_cell_backward.jl")
+include("models/rnn/rnn_sequence_hidden_gradients.jl")
+include("models/rnn/rnn_sequence_parameter_gradients.jl")
+include("models/rnn/rnn_sequence_backward.jl")
 
 # Backpropagation primitives
 include("models/context/context_hidden_gradients.jl")

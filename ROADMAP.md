@@ -6,7 +6,7 @@
 > **Last progress update:** November 23, 2026  
 > **Current focus:** Phase 4 (Julia dataset discovery, manifests, evaluation) and preparation for the Syntheris-0.2 MLP; the neural bigram training/generation milestone is complete.  
 > **Primary ML language:** Julia  
-> **Supporting stack:** Python/PyTorch, Rust, D, Java (Nycteris), TypeScript/SvelteKit, PostgreSQL
+> **Supporting stack:** Python/PyTorch, Rust, D, Go (Fiber v3), TypeScript/SvelteKit, PostgreSQL
 
 ## Status legend
 
@@ -49,7 +49,7 @@
 ### Architecture
 
 - [x] Establish Syntheris as an independent LLM and personal AI project.
-- [x] Define initial responsibilities for Julia, Python, Rust, D, Java, and TypeScript.
+- [x] Define component responsibilities for Julia, Python, Rust, D, Go, and TypeScript.
 - [x] Establish the initial monorepo architecture.
 - [x] Create the Julia `core/SyntherisML` package.
 - [x] Preserve the Python/PyTorch implementation as a reference.
@@ -66,7 +66,7 @@
 - [x] Verify the PostgreSQL database is healthy.
 - [x] Confirm Julia CUDA.jl GPU matrix multiplication works with the RTX 5070 (reported after correcting the CUDA library-path environment).
 - [x] Demonstrate simple model execution on the Intel NPU through OpenVINO (research proof of concept; not the Julia trainer).
-- [ ] Resolve the previously reported Java/Gradle setup blocker.
+- [x] Initialize the standalone Go API module and pin Fiber v3.
 - [ ] Set up automated tests for all active project components.
 - [ ] Document development environment installation.
 
@@ -354,9 +354,9 @@
 - [ ] Investigate quantization.
 - [ ] Add inference regression tests.
 
-### Java: Nycteris backend
+### Go: Fiber backend
 
-- [ ] Establish the Java application build.
+- [ ] Add the API entry point and verify the application build.
 - [ ] Define backend configuration and dependency management.
 - [ ] Implement a health endpoint.
 - [ ] Implement model discovery and selection.

@@ -1,0 +1,14 @@
+schema_version = 1
+
+[baselines.zero_heap_ascension_029]
+experiment = "029"
+path = "kernel_history/20261203-012359-zero-heap-ascension-029.toml"
+sha256 = "273654bb4455263721a4c1c7f792f6fb043389e5656590d880d206d8ed0257c5"
+implementation = "preallocated"
+configurations = 8
+zero_heap = true
+# The original record contains only three timing samples per configuration.
+# The default full gate is inconclusive for timing; use --allocation-only for
+# the certified warmed allocation contract. Do not lower sample requirements
+# merely to turn this record into a timing baseline.
+notes = "8/8 warmed allocation cases; 100/100 certification assertions reported by user; timings advisory; dirty git working tree."

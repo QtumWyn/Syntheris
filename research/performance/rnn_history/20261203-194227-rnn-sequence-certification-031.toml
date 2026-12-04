@@ -1,0 +1,2358 @@
+architecture = "x86_64"
+benchmark_rounds = 6
+benchmarktools_version = "1.8.0"
+blas_config = "LBTConfig([ILP64] libopenblas64_.so)"
+configuration_order_seed = 3031
+cpu = "arrowlake-s"
+elapsed_seconds = 142.55333709716797
+experiment = "031"
+git_dirty = true
+git_revision = "706256a508a0245fbfb26f7b013077767cbf49d4"
+julia_threads = 1
+julia_version = "1.13.4"
+model_version = "0.3-dev"
+name = "Recurrent sequence certification"
+seed = 282
+target_samples_per_round = 10
+timestamp = "2026-12-03T19:42:27.496"
+
+[[configurations]]
+additional_projection_bytes = 0
+blas_threads = 1
+execution_orders = [["reference", "preallocated", "projected"], ["preallocated", "projected", "reference"], ["projected", "reference", "preallocated"], ["projected", "preallocated", "reference"], ["reference", "projected", "preallocated"], ["preallocated", "reference", "projected"]]
+fastest = "preallocated"
+hidden_dim = 256
+history_bytes = 4096
+input_dim = 64
+paired_projection_speedup = 0.8177504752184156
+parameter_bytes = 657408
+parameter_count = 82176
+precision = "Float64"
+projected_maximum_error = 2.220446049250313e-16
+projected_speedup = 2.097615377640765
+projected_vs_sequential = 0.818279082419077
+sequence_length = 1
+sequential_maximum_error = 0.0
+sequential_speedup = 2.563447389415832
+zero_heap = true
+
+    [configurations.preallocated]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [22614.0, 22544.5, 22539.5, 23384.5, 22520.5, 22502.0]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "preallocated"
+    independent_allocated_bytes = 0
+    median_ns = 22562.0
+    memory_bytes = 0
+    minimum_ns = 22456.0
+    p95_ns = 23437.2
+    raw_times_ns = [23669.0, 23119.0, 22695.0, 22587.0, 22644.0, 22611.0, 22593.0, 22617.0, 22558.0, 22563.0, 22915.0, 22702.0, 22536.0, 22520.0, 22509.0, 22565.0, 22561.0, 22550.0, 22539.0, 22498.0, 22931.0, 22557.0, 22525.0, 22530.0, 22500.0, 22483.0, 22541.0, 22570.0, 22538.0, 22548.0, 23402.0, 23441.0, 23356.0, 23400.0, 23378.0, 23327.0, 23437.0, 23352.0, 23328.0, 23391.0, 22885.0, 22682.0, 22571.0, 22481.0, 22544.0, 22529.0, 22485.0, 22456.0, 22512.0, 22480.0, 22504.0, 22548.0, 25137.0, 22577.0, 22596.0, 22471.0, 22476.0, 22467.0, 22464.0, 22500.0]
+    samples = 60
+    timesteps_per_second = 44322.31185178619
+    zero_heap = true
+
+    [configurations.projected]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [28611.5, 27571.0, 27500.5, 27586.5, 27537.5, 27566.5]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "projected"
+    independent_allocated_bytes = 0
+    median_ns = 27572.5
+    memory_bytes = 0
+    minimum_ns = 27357.0
+    p95_ns = 29026.699999999993
+    raw_times_ns = [28912.0, 28349.0, 28661.0, 28666.0, 28501.0, 28638.0, 28535.0, 28641.0, 28585.0, 27939.0, 27596.0, 27601.0, 27525.0, 27479.0, 32441.0, 27517.0, 27635.0, 27665.0, 27546.0, 27416.0, 28080.0, 27662.0, 27530.0, 27465.0, 27533.0, 27506.0, 27495.0, 27381.0, 27455.0, 27415.0, 27857.0, 27573.0, 27729.0, 31570.0, 27798.0, 27600.0, 27549.0, 27537.0, 27557.0, 27572.0, 27799.0, 27456.0, 27523.0, 27552.0, 27568.0, 27357.0, 27593.0, 27580.0, 27486.0, 27472.0, 27933.0, 27599.0, 27545.0, 27617.0, 31206.0, 27569.0, 27516.0, 27512.0, 27564.0, 27552.0]
+    samples = 60
+    timesteps_per_second = 36268.02067277178
+    zero_heap = true
+
+    [configurations.reference]
+    allocations = 15
+    block_allocations = [15, 15, 15, 15, 15, 15]
+    block_medians_ns = [55623.0, 57581.0, 59183.0, 65289.5, 66275.5, 55594.5]
+    block_memory_bytes = [12664, 12664, 12664, 12664, 12664, 12664]
+    implementation = "reference"
+    median_ns = 57836.5
+    memory_bytes = 12664
+    minimum_ns = 55270.0
+    p95_ns = 116293.0
+    raw_times_ns = [479931.0, 59059.0, 58431.0, 55826.0, 55533.0, 55560.0, 55686.0, 55430.0, 55514.0, 55358.0, 128463.0, 64018.0, 58153.0, 57918.0, 57407.0, 57755.0, 55733.0, 55694.0, 55625.0, 55843.0, 116288.0, 68840.0, 73676.0, 68178.0, 62639.0, 55270.0, 55376.0, 55554.0, 55594.0, 55727.0, 116388.0, 68664.0, 69072.0, 68645.0, 67857.0, 60144.0, 55391.0, 55760.0, 55316.0, 62722.0, 107603.0, 68574.0, 69085.0, 68317.0, 68198.0, 64353.0, 59591.0, 55506.0, 55324.0, 55503.0, 115424.0, 68670.0, 68841.0, 61526.0, 55480.0, 55341.0, 55497.0, 55402.0, 55606.0, 55583.0]
+    samples = 60
+    timesteps_per_second = 17290.119561176765
+[[configurations]]
+additional_projection_bytes = 0
+blas_threads = 1
+execution_orders = [["preallocated", "projected", "reference"], ["projected", "reference", "preallocated"], ["projected", "preallocated", "reference"], ["reference", "projected", "preallocated"], ["preallocated", "reference", "projected"], ["reference", "preallocated", "projected"]]
+fastest = "projected"
+hidden_dim = 256
+history_bytes = 525312
+input_dim = 64
+paired_projection_speedup = 1.1075714273741757
+parameter_bytes = 328704
+parameter_count = 82176
+precision = "Float32"
+projected_maximum_error = 5.662441253662109e-7
+projected_speedup = 7.194742637016153
+projected_vs_sequential = 1.1066566352392113
+sequence_length = 512
+sequential_maximum_error = 3.5762786865234375e-7
+sequential_speedup = 6.501332398789586
+zero_heap = true
+
+    [configurations.preallocated]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [2.996194e6, 2.9698335e6, 2.960666e6, 3.0005845e6, 2.96542e6, 2.9586085e6]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "preallocated"
+    independent_allocated_bytes = 0
+    median_ns = 2.96758e6
+    memory_bytes = 0
+    minimum_ns = 2.945858e6
+    p95_ns = 3.0260157e6
+    raw_times_ns = [3.03516e6, 3.000954e6, 3.032565e6, 2.993618e6, 3.017361e6, 2.965502e6, 2.984739e6, 2.99877e6, 2.982584e6, 2.988963e6, 2.967944e6, 2.957982e6, 2.971723e6, 2.976853e6, 3.006589e6, 2.956637e6, 2.946387e6, 2.952447e6, 2.993447e6, 3.069715e6, 2.966522e6, 2.973637e6, 2.961907e6, 2.952157e6, 2.963834e6, 2.962826e6, 2.959013e6, 2.959425e6, 2.951173e6, 2.956252e6, 2.982306e6, 2.975703e6, 3.003965e6, 3.018508e6, 3.010066e6, 3.002031e6, 2.999138e6, 2.95904e6, 2.996527e6, 3.025671e6, 2.968834e6, 2.977437e6, 2.96094e6, 2.96332e6, 2.96764e6, 2.952695e6, 2.962181e6, 2.962599e6, 2.967662e6, 2.96752e6, 2.972424e6, 2.963687e6, 2.958045e6, 2.952855e6, 2.95681e6, 2.945858e6, 2.954416e6, 2.960557e6, 2.959172e6, 2.959365e6]
+    samples = 60
+    timesteps_per_second = 172531.15333032302
+    zero_heap = true
+
+    [configurations.projected]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [2.676885e6, 2.679594e6, 2.694324e6, 2.6913295e6, 2.6792055e6, 2.681105e6]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "projected"
+    independent_allocated_bytes = 0
+    median_ns = 2.6815725e6
+    memory_bytes = 0
+    minimum_ns = 2.66437e6
+    p95_ns = 2.77035985e6
+    raw_times_ns = [2.682033e6, 2.68554e6, 2.679269e6, 2.701901e6, 2.674501e6, 2.69051e6, 2.671391e6, 2.665603e6, 2.669719e6, 2.667657e6, 2.690371e6, 2.691751e6, 2.679581e6, 2.668478e6, 2.679607e6, 2.671565e6, 2.679446e6, 2.681112e6, 2.66437e6, 2.680912e6, 2.694807e6, 2.678236e6, 2.769798e6, 2.683038e6, 2.686131e6, 2.678604e6, 2.693841e6, 2.797035e6, 2.759145e6, 2.72415e6, 2.686369e6, 2.683162e6, 2.681009e6, 2.69629e6, 2.667525e6, 2.668115e6, 2.820817e6, 2.732603e6, 2.714394e6, 2.741996e6, 2.684904e6, 2.678417e6, 2.684758e6, 2.671404e6, 2.678408e6, 2.689084e6, 2.679994e6, 2.67521e6, 2.683067e6, 2.67455e6, 2.677132e6, 2.715463e6, 2.693233e6, 2.678189e6, 2.676394e6, 2.684021e6, 2.665176e6, 2.671973e6, 2.781035e6, 2.717383e6]
+    samples = 60
+    timesteps_per_second = 190932.74561847572
+    zero_heap = true
+
+    [configurations.reference]
+    allocations = 4099
+    block_allocations = [4099, 4099, 4099, 4099, 4099, 4099]
+    block_medians_ns = [1.9405215e7, 1.9309243e7, 1.9355265e7, 1.9279849e7, 1.9274265e7, 1.92258685e7]
+    block_memory_bytes = [2819160, 2819160, 2819160, 2819160, 2819160, 2819160]
+    implementation = "reference"
+    median_ns = 1.9293224e7
+    memory_bytes = 2819160
+    minimum_ns = 1.9001267e7
+    p95_ns = 1.958225295e7
+    raw_times_ns = [2.0379307e7, 1.9911788e7, 1.9501474e7, 1.9298938e7, 1.9481535e7, 1.9164075e7, 1.9499162e7, 1.9328895e7, 1.9087994e7, 1.9141398e7, 1.9365357e7, 1.9277558e7, 1.9145197e7, 1.9519989e7, 1.9327448e7, 1.9290852e7, 1.9291038e7, 1.9431898e7, 1.9423428e7, 1.9101516e7, 1.9339913e7, 1.9423e7, 1.9313658e7, 1.9496166e7, 1.9243855e7, 1.9370617e7, 1.9062943e7, 1.9395615e7, 1.9249562e7, 1.9450395e7, 1.929541e7, 1.9264288e7, 1.9564909e7, 1.9388323e7, 1.9298569e7, 1.9092471e7, 1.9001267e7, 1.9088035e7, 1.940304e7, 1.9175153e7, 1.9261359e7, 1.9400672e7, 1.9237612e7, 1.9163467e7, 1.9288701e7, 1.9469012e7, 1.9157697e7, 1.9513801e7, 1.9255402e7, 1.9287171e7, 1.9194567e7, 1.9157891e7, 1.9246149e7, 1.9107998e7, 2.0437364e7, 1.9418756e7, 1.9382655e7, 1.9146747e7, 1.9215578e7, 1.9236159e7]
+    samples = 60
+    timesteps_per_second = 26537.814519750562
+[[configurations]]
+additional_projection_bytes = 0
+blas_threads = 1
+execution_orders = [["projected", "reference", "preallocated"], ["projected", "preallocated", "reference"], ["reference", "projected", "preallocated"], ["preallocated", "reference", "projected"], ["reference", "preallocated", "projected"], ["preallocated", "projected", "reference"]]
+fastest = "preallocated"
+hidden_dim = 512
+history_bytes = 8192
+input_dim = 128
+paired_projection_speedup = 0.6582984171796402
+parameter_bytes = 2625536
+parameter_count = 328192
+precision = "Float64"
+projected_maximum_error = 4.440892098500626e-16
+projected_speedup = 1.6571777160170735
+projected_vs_sequential = 0.6575389424175629
+sequence_length = 1
+sequential_maximum_error = 0.0
+sequential_speedup = 2.520273111010208
+zero_heap = true
+
+    [configurations.preallocated]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [89324.5, 88624.5, 90640.5, 89568.5, 89164.5, 90706.0]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "preallocated"
+    independent_allocated_bytes = 0
+    median_ns = 89194.5
+    memory_bytes = 0
+    minimum_ns = 88334.0
+    p95_ns = 95567.9
+    raw_times_ns = [91328.0, 89756.0, 88976.0, 89069.0, 89279.0, 89370.0, 89515.0, 89389.0, 88920.0, 89180.0, 92111.0, 95567.0, 88595.0, 88426.0, 88483.0, 88884.0, 89031.0, 88550.0, 88654.0, 88517.0, 99410.0, 93049.0, 92767.0, 92733.0, 91849.0, 88816.0, 89432.0, 88740.0, 88614.0, 88803.0, 89459.0, 88950.0, 88792.0, 88858.0, 91529.0, 92142.0, 92069.0, 91854.0, 89678.0, 88457.0, 90495.0, 95585.0, 90636.0, 89139.0, 89199.0, 89190.0, 88778.0, 88817.0, 89017.0, 89066.0, 89669.0, 92162.0, 91743.0, 98533.0, 92345.0, 93528.0, 88475.0, 88334.0, 88442.0, 88348.0]
+    samples = 60
+    timesteps_per_second = 11211.453621019233
+    zero_heap = true
+
+    [configurations.projected]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [134370.0, 135052.0, 135179.0, 135677.0, 135831.0, 138694.5]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "projected"
+    independent_allocated_bytes = 0
+    median_ns = 135649.0
+    memory_bytes = 0
+    minimum_ns = 133880.0
+    p95_ns = 148475.69999999995
+    raw_times_ns = [143885.0, 134906.0, 134097.0, 134107.0, 134258.0, 133880.0, 138307.0, 134435.0, 135129.0, 134305.0, 138774.0, 135094.0, 135010.0, 134424.0, 134134.0, 141259.0, 135478.0, 137005.0, 134430.0, 134212.0, 139381.0, 135727.0, 135209.0, 134918.0, 139598.0, 135149.0, 134889.0, 134675.0, 135973.0, 134977.0, 139289.0, 135992.0, 135533.0, 141510.0, 136813.0, 135821.0, 135030.0, 135123.0, 134606.0, 135230.0, 163690.0, 137442.0, 136099.0, 135811.0, 135571.0, 135011.0, 135079.0, 141228.0, 135739.0, 135851.0, 134778.0, 140877.0, 148020.0, 142504.0, 157134.0, 136133.0, 135760.0, 136291.0, 174671.0, 136512.0]
+    samples = 60
+    timesteps_per_second = 7371.967356928543
+    zero_heap = true
+
+    [configurations.reference]
+    allocations = 15
+    block_allocations = [15, 15, 15, 15, 15, 15]
+    block_medians_ns = [224134.5, 232899.5, 223799.5, 223781.0, 223254.0, 223528.5]
+    block_memory_bytes = [24952, 24952, 24952, 24952, 24952, 24952]
+    implementation = "reference"
+    median_ns = 224794.5
+    memory_bytes = 24952
+    minimum_ns = 219995.0
+    p95_ns = 438696.19999999995
+    raw_times_ns = [632855.0, 235148.0, 225003.0, 222380.0, 220110.0, 219995.0, 225176.0, 228567.0, 223266.0, 220256.0, 402169.0, 247976.0, 231211.0, 234588.0, 283193.0, 222569.0, 243935.0, 229487.0, 222433.0, 220822.0, 438056.0, 225990.0, 223013.0, 225097.0, 220823.0, 224586.0, 221555.0, 221322.0, 222291.0, 225253.0, 472459.0, 225741.0, 220932.0, 221348.0, 227796.0, 224235.0, 220846.0, 220833.0, 226392.0, 223327.0, 386183.0, 225123.0, 236743.0, 226280.0, 221109.0, 220904.0, 221385.0, 227893.0, 220707.0, 221004.0, 450860.0, 227958.0, 229360.0, 235157.0, 222024.0, 221338.0, 220500.0, 225033.0, 221239.0, 221493.0]
+    samples = 60
+    timesteps_per_second = 4448.507414549733
+[[configurations]]
+additional_projection_bytes = 0
+blas_threads = 1
+execution_orders = [["projected", "preallocated", "reference"], ["reference", "projected", "preallocated"], ["preallocated", "reference", "projected"], ["reference", "preallocated", "projected"], ["preallocated", "projected", "reference"], ["projected", "reference", "preallocated"]]
+fastest = "projected"
+hidden_dim = 128
+history_bytes = 262656
+input_dim = 32
+paired_projection_speedup = 1.0716238602430812
+parameter_bytes = 82432
+parameter_count = 20608
+precision = "Float32"
+projected_maximum_error = 3.2782554626464844e-7
+projected_speedup = 7.720233100759684
+projected_vs_sequential = 1.0725854078859893
+sequence_length = 512
+sequential_maximum_error = 2.086162567138672e-7
+sequential_speedup = 7.197779350714704
+zero_heap = true
+
+    [configurations.preallocated]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [674242.5, 664787.0, 661530.0, 666384.5, 664970.0, 665189.5]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "preallocated"
+    independent_allocated_bytes = 0
+    median_ns = 664715.5
+    memory_bytes = 0
+    minimum_ns = 651781.0
+    p95_ns = 701692.05
+    raw_times_ns = [735511.0, 668338.0, 680147.0, 716912.0, 776031.0, 662773.0, 662943.0, 665288.0, 660159.0, 700891.0, 672970.0, 672268.0, 665901.0, 665486.0, 664088.0, 657966.0, 666515.0, 662644.0, 662300.0, 661276.0, 658228.0, 662051.0, 658985.0, 662036.0, 664894.0, 655196.0, 663282.0, 669022.0, 651781.0, 661024.0, 673323.0, 677160.0, 669702.0, 667887.0, 664882.0, 679172.0, 659124.0, 658107.0, 662242.0, 659301.0, 666601.0, 662494.0, 667600.0, 670607.0, 663397.0, 664549.0, 665391.0, 659480.0, 665963.0, 664168.0, 672660.0, 673530.0, 669055.0, 669842.0, 670287.0, 656892.0, 659593.0, 660054.0, 655586.0, 661324.0]
+    samples = 60
+    timesteps_per_second = 770254.3418951416
+    zero_heap = true
+
+    [configurations.projected]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [628147.5, 621374.5, 618637.0, 619053.0, 616021.5, 622862.0]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "projected"
+    independent_allocated_bytes = 0
+    median_ns = 619732.0
+    memory_bytes = 0
+    minimum_ns = 609114.0
+    p95_ns = 641844.0
+    raw_times_ns = [650200.0, 627788.0, 628507.0, 616936.0, 618718.0, 611713.0, 619076.0, 630780.0, 652457.0, 634279.0, 623783.0, 632881.0, 621499.0, 620107.0, 616179.0, 621250.0, 613741.0, 629407.0, 614067.0, 622907.0, 616686.0, 632630.0, 619217.0, 626071.0, 641749.0, 613697.0, 618057.0, 640420.0, 613675.0, 611832.0, 619357.0, 634167.0, 615600.0, 615623.0, 617077.0, 622261.0, 636397.0, 620394.0, 611686.0, 618749.0, 616874.0, 612905.0, 618013.0, 626229.0, 611722.0, 621336.0, 609114.0, 615169.0, 612719.0, 625066.0, 624435.0, 637805.0, 643649.0, 631309.0, 618943.0, 618623.0, 617604.0, 631456.0, 611368.0, 621289.0]
+    samples = 60
+    timesteps_per_second = 826163.5674775548
+    zero_heap = true
+
+    [configurations.reference]
+    allocations = 4099
+    block_allocations = [4099, 4099, 4099, 4099, 4099, 4099]
+    block_medians_ns = [4.7734765e6, 4.7797815e6, 4.815452e6, 4.7889035e6, 4.7961495e6, 4.7678975e6]
+    block_memory_bytes = [1442392, 1442392, 1442392, 1442392, 1442392, 1442392]
+    implementation = "reference"
+    median_ns = 4.7844755e6
+    memory_bytes = 1442392
+    minimum_ns = 4.731704e6
+    p95_ns = 4.88868615e6
+    raw_times_ns = [4.880345e6, 4.761845e6, 4.767546e6, 4.787498e6, 4.744675e6, 4.738893e6, 4.741464e6, 4.779407e6, 4.794587e6, 4.803586e6, 4.872338e6, 4.87361e6, 4.766468e6, 4.834722e6, 4.93479e6, 4.731704e6, 4.740367e6, 4.75338e6, 4.777795e6, 4.781768e6, 4.886786e6, 4.794267e6, 4.757968e6, 4.832079e6, 4.783844e6, 4.816561e6, 4.861388e6, 4.814343e6, 4.825951e6, 4.748651e6, 5.224528e6, 4.80385e6, 4.760939e6, 4.885864e6, 4.831419e6, 4.775042e6, 4.767722e6, 4.781162e6, 4.776752e6, 4.796645e6, 4.924789e6, 4.76169e6, 4.741608e6, 4.858332e6, 4.792502e6, 4.777559e6, 4.816384e6, 4.811742e6, 4.799797e6, 4.790212e6, 4.874126e6, 4.769355e6, 4.785107e6, 4.842061e6, 4.771015e6, 4.76644e6, 4.750208e6, 4.758848e6, 4.754756e6, 4.752892e6]
+    samples = 60
+    timesteps_per_second = 107012.77496352525
+[[configurations]]
+additional_projection_bytes = 0
+blas_threads = 8
+execution_orders = [["reference", "projected", "preallocated"], ["preallocated", "reference", "projected"], ["reference", "preallocated", "projected"], ["preallocated", "projected", "reference"], ["projected", "reference", "preallocated"], ["projected", "preallocated", "reference"]]
+fastest = "preallocated"
+hidden_dim = 128
+history_bytes = 1024
+input_dim = 32
+paired_projection_speedup = 0.5352723729659162
+parameter_bytes = 82432
+parameter_count = 20608
+precision = "Float32"
+projected_maximum_error = 7.450580596923828e-8
+projected_speedup = 2.3974311243484734
+projected_vs_sequential = 0.5831161578555473
+sequence_length = 1
+sequential_maximum_error = 0.0
+sequential_speedup = 4.111412609736632
+zero_heap = true
+
+    [configurations.preallocated]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [2759.0, 2759.5, 3398.0, 2733.5, 3256.0, 3252.5]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "preallocated"
+    independent_allocated_bytes = 0
+    median_ns = 3132.5
+    memory_bytes = 0
+    minimum_ns = 2720.0
+    p95_ns = 3412.45
+    raw_times_ns = [3243.0, 2793.0, 2791.0, 2775.0, 2765.0, 2738.0, 2753.0, 2741.0, 2742.0, 2736.0, 2761.0, 2770.0, 2764.0, 2764.0, 2779.0, 2758.0, 2746.0, 2750.0, 2736.0, 2733.0, 3466.0, 3383.0, 3402.0, 3412.0, 3614.0, 3421.0, 3394.0, 3369.0, 3390.0, 3030.0, 2735.0, 2750.0, 2737.0, 2737.0, 2724.0, 2720.0, 2726.0, 2732.0, 2738.0, 2721.0, 3368.0, 3381.0, 3292.0, 3249.0, 3269.0, 3235.0, 3237.0, 3250.0, 3252.0, 3260.0, 3331.0, 3262.0, 3285.0, 3273.0, 3250.0, 3255.0, 3244.0, 3238.0, 3239.0, 3248.0]
+    samples = 60
+    timesteps_per_second = 319233.8387869114
+    zero_heap = true
+
+    [configurations.projected]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [6113.0, 5120.5, 5146.0, 5121.0, 6066.0, 6117.5]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "projected"
+    independent_allocated_bytes = 0
+    median_ns = 5372.0
+    memory_bytes = 0
+    minimum_ns = 5089.0
+    p95_ns = 6251.400000000001
+    raw_times_ns = [7538.0, 6133.0, 6144.0, 6106.0, 6078.0, 6191.0, 6058.0, 6120.0, 6081.0, 5769.0, 5382.0, 5253.0, 5104.0, 5108.0, 5126.0, 5129.0, 5115.0, 5109.0, 5107.0, 5173.0, 5299.0, 5137.0, 5190.0, 5093.0, 5101.0, 5160.0, 5144.0, 5148.0, 5166.0, 5140.0, 5362.0, 5214.0, 5120.0, 5125.0, 5107.0, 5091.0, 5122.0, 5154.0, 5119.0, 5089.0, 6259.0, 6278.0, 6251.0, 6027.0, 6085.0, 6034.0, 6086.0, 6047.0, 5877.0, 5155.0, 6194.0, 6104.0, 6101.0, 6108.0, 6132.0, 6091.0, 6190.0, 6161.0, 6118.0, 6117.0]
+    samples = 60
+    timesteps_per_second = 186150.40953090097
+    zero_heap = true
+
+    [configurations.reference]
+    allocations = 10
+    block_allocations = [10, 10, 10, 10, 10, 10]
+    block_medians_ns = [13285.5, 12827.5, 12892.0, 12898.5, 12887.5, 12871.0]
+    block_memory_bytes = [3440, 3440, 3440, 3440, 3440, 3440]
+    implementation = "reference"
+    median_ns = 12879.0
+    memory_bytes = 3440
+    minimum_ns = 11116.0
+    p95_ns = 18125.9
+    raw_times_ns = [19834.0, 12815.0, 11277.0, 13097.0, 12860.0, 14834.0, 13718.0, 13474.0, 15009.0, 12839.0, 18618.0, 11258.0, 11116.0, 12808.0, 13115.0, 12865.0, 12722.0, 12698.0, 12847.0, 12897.0, 18113.0, 11237.0, 11514.0, 13119.0, 12924.0, 12720.0, 12860.0, 13104.0, 12730.0, 13118.0, 18371.0, 11280.0, 11166.0, 12877.0, 12997.0, 14837.0, 12974.0, 12920.0, 12855.0, 12818.0, 17899.0, 11219.0, 11432.0, 12866.0, 13032.0, 12992.0, 12894.0, 12881.0, 12972.0, 12792.0, 17686.0, 11371.0, 11681.0, 13097.0, 12926.0, 12899.0, 12736.0, 12689.0, 12853.0, 12889.0]
+    samples = 60
+    timesteps_per_second = 77645.77995185961
+[[configurations]]
+additional_projection_bytes = 0
+blas_threads = 8
+execution_orders = [["preallocated", "reference", "projected"], ["reference", "preallocated", "projected"], ["preallocated", "projected", "reference"], ["projected", "reference", "preallocated"], ["projected", "preallocated", "reference"], ["reference", "projected", "preallocated"]]
+fastest = "preallocated"
+hidden_dim = 512
+history_bytes = 8192
+input_dim = 128
+paired_projection_speedup = 0.6590815519783406
+parameter_bytes = 2625536
+parameter_count = 328192
+precision = "Float64"
+projected_maximum_error = 4.440892098500626e-16
+projected_speedup = 1.6612947101422637
+projected_vs_sequential = 0.657103995882807
+sequence_length = 1
+sequential_maximum_error = 0.0
+sequential_speedup = 2.5282066774078054
+zero_heap = true
+
+    [configurations.preallocated]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [97386.0, 89074.5, 89141.5, 89295.0, 90659.0, 89121.5]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "preallocated"
+    independent_allocated_bytes = 0
+    median_ns = 89376.0
+    memory_bytes = 0
+    minimum_ns = 88651.0
+    p95_ns = 112461.4
+    raw_times_ns = [89900.0, 90733.0, 95811.0, 115278.0, 112384.0, 115794.0, 113932.0, 95693.0, 98961.0, 91991.0, 90586.0, 89425.0, 89146.0, 89108.0, 88858.0, 92885.0, 88938.0, 88959.0, 88717.0, 89041.0, 90732.0, 93575.0, 88745.0, 88720.0, 88703.0, 88797.0, 88651.0, 89708.0, 89846.0, 89486.0, 91681.0, 89327.0, 89173.0, 91850.0, 89654.0, 93219.0, 89263.0, 88880.0, 88957.0, 88972.0, 89159.0, 91603.0, 92124.0, 92134.0, 92085.0, 89715.0, 88690.0, 93401.0, 88819.0, 88745.0, 90471.0, 89302.0, 89169.0, 88996.0, 93461.0, 89243.0, 89074.0, 88890.0, 88918.0, 88763.0]
+    samples = 60
+    timesteps_per_second = 11188.686000716076
+    zero_heap = true
+
+    [configurations.projected]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [136474.0, 135492.0, 134910.0, 137819.5, 136497.0, 135742.5]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "projected"
+    independent_allocated_bytes = 0
+    median_ns = 136015.0
+    memory_bytes = 0
+    minimum_ns = 134138.0
+    p95_ns = 145438.09999999998
+    raw_times_ns = [146401.0, 139721.0, 135490.0, 134879.0, 135391.0, 141097.0, 145422.0, 137458.0, 135284.0, 135141.0, 138964.0, 135995.0, 134692.0, 134871.0, 136395.0, 142624.0, 135652.0, 135045.0, 134241.0, 135332.0, 136035.0, 135859.0, 135761.0, 134468.0, 134904.0, 134916.0, 134549.0, 139386.0, 134403.0, 134138.0, 144181.0, 139461.0, 138444.0, 138296.0, 137271.0, 142477.0, 137343.0, 137335.0, 136763.0, 136683.0, 140227.0, 136165.0, 145744.0, 143567.0, 135501.0, 135226.0, 136829.0, 134867.0, 135426.0, 140686.0, 147850.0, 136517.0, 135875.0, 136427.0, 135186.0, 134996.0, 135028.0, 139234.0, 135610.0, 134736.0]
+    samples = 60
+    timesteps_per_second = 7352.130279748557
+    zero_heap = true
+
+    [configurations.reference]
+    allocations = 15
+    block_allocations = [15, 15, 15, 15, 15, 15]
+    block_medians_ns = [228388.0, 224026.0, 225145.5, 227410.0, 225859.5, 224769.0]
+    block_memory_bytes = [24952, 24952, 24952, 24952, 24952, 24952]
+    implementation = "reference"
+    median_ns = 225961.0
+    memory_bytes = 24952
+    minimum_ns = 221959.0
+    p95_ns = 462189.3
+    raw_times_ns = [474332.0, 238086.0, 233296.0, 228193.0, 222058.0, 226905.0, 286889.0, 223737.0, 224223.0, 228583.0, 438581.0, 233895.0, 223532.0, 225049.0, 222524.0, 227243.0, 223780.0, 222401.0, 224272.0, 222939.0, 461996.0, 244162.0, 224940.0, 225351.0, 230201.0, 231247.0, 224584.0, 222148.0, 221959.0, 222003.0, 467787.0, 229764.0, 223883.0, 227653.0, 227167.0, 222469.0, 225377.0, 235291.0, 250490.0, 226303.0, 434135.0, 260897.0, 223757.0, 258409.0, 226101.0, 224386.0, 222548.0, 229212.0, 225618.0, 222599.0, 465862.0, 228488.0, 228767.0, 225821.0, 222465.0, 222656.0, 222663.0, 227693.0, 223413.0, 223717.0]
+    samples = 60
+    timesteps_per_second = 4425.542460867141
+[[configurations]]
+additional_projection_bytes = 0
+blas_threads = 8
+execution_orders = [["reference", "preallocated", "projected"], ["preallocated", "projected", "reference"], ["projected", "reference", "preallocated"], ["projected", "preallocated", "reference"], ["reference", "projected", "preallocated"], ["preallocated", "reference", "projected"]]
+fastest = "projected"
+hidden_dim = 512
+history_bytes = 2101248
+input_dim = 128
+paired_projection_speedup = 1.2434060530501387
+parameter_bytes = 2625536
+parameter_count = 328192
+precision = "Float64"
+projected_maximum_error = 3.4104663537704027e-15
+projected_speedup = 4.826524662063753
+projected_vs_sequential = 1.2432289295770709
+sequence_length = 512
+sequential_maximum_error = 2.6922908347160046e-15
+sequential_speedup = 3.882249316467941
+zero_heap = true
+
+    [configurations.preallocated]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [2.41692815e7, 2.41130505e7, 2.4297572e7, 2.415199e7, 2.58697115e7, 2.45639935e7]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "preallocated"
+    independent_allocated_bytes = 0
+    median_ns = 2.42316725e7
+    memory_bytes = 0
+    minimum_ns = 2.400655e7
+    p95_ns = 2.639565555e7
+    raw_times_ns = [2.4223917e7, 2.417071e7, 2.4167853e7, 2.4180914e7, 2.4138941e7, 2.4142156e7, 2.422315e7, 2.4156753e7, 2.4149331e7, 2.4708701e7, 2.413194e7, 2.4947459e7, 2.431786e7, 2.4094161e7, 2.4029773e7, 2.4054503e7, 2.4058159e7, 2.4052234e7, 2.5004639e7, 2.4375762e7, 2.4475885e7, 2.4324521e7, 2.4391137e7, 2.4189485e7, 2.4270623e7, 2.4167484e7, 2.4157612e7, 2.4195725e7, 2.4462952e7, 2.4475464e7, 2.4081971e7, 2.4358429e7, 2.4273091e7, 2.4077331e7, 2.4045415e7, 2.4013306e7, 2.400655e7, 2.4305796e7, 2.4380218e7, 2.4222009e7, 2.4276043e7, 2.4292271e7, 2.41439e7, 2.4235184e7, 2.6394588e7, 2.6415939e7, 2.6566827e7, 2.6443545e7, 2.6077639e7, 2.5661784e7, 2.5672942e7, 2.5695942e7, 2.5655704e7, 2.5737131e7, 2.4686103e7, 2.4441884e7, 2.4228161e7, 2.4217439e7, 2.4070362e7, 2.4092553e7]
+    samples = 60
+    timesteps_per_second = 21129.371074159244
+    zero_heap = true
+
+    [configurations.projected]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [1.9769846e7, 1.9487945e7, 1.9524041e7, 1.94410835e7, 1.94773515e7, 1.9425688e7]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "projected"
+    independent_allocated_bytes = 0
+    median_ns = 1.94909175e7
+    memory_bytes = 0
+    minimum_ns = 1.9359334e7
+    p95_ns = 1.99805203e7
+    raw_times_ns = [1.9987214e7, 2.0015732e7, 1.9925393e7, 1.9621801e7, 1.9797706e7, 1.9741986e7, 2.0041547e7, 1.9574787e7, 1.9599952e7, 1.9440183e7, 1.9398249e7, 1.9400782e7, 1.9459066e7, 1.9359334e7, 1.9980168e7, 1.9837875e7, 1.966542e7, 1.9567966e7, 1.9502446e7, 1.9473444e7, 1.9634081e7, 1.9844713e7, 1.9485518e7, 1.9503631e7, 1.97567e7, 1.9665826e7, 1.9412157e7, 1.9527676e7, 1.9520406e7, 1.940406e7, 1.940969e7, 1.9396992e7, 1.9431017e7, 1.9458967e7, 1.9416454e7, 1.9655905e7, 1.9455665e7, 1.945115e7, 1.9457431e7, 1.9424401e7, 1.9818272e7, 1.9447881e7, 1.9496317e7, 1.9727522e7, 1.9520532e7, 1.9423338e7, 1.9433152e7, 1.9458386e7, 1.9587498e7, 1.94298e7, 1.9531207e7, 1.9458286e7, 1.9669458e7, 1.956898e7, 1.9434379e7, 1.9377901e7, 1.9388206e7, 1.9396477e7, 1.9416997e7, 1.9404411e7]
+    samples = 60
+    timesteps_per_second = 26268.645383163723
+    zero_heap = true
+
+    [configurations.reference]
+    allocations = 6147
+    block_allocations = [6147, 6147, 6147, 6147, 6147, 6147]
+    block_medians_ns = [9.347421e7, 9.43396425e7, 9.39402735e7, 9.4129775e7, 9.39610685e7, 9.3907078e7]
+    block_memory_bytes = [10637400, 10637400, 10637400, 10637400, 10637400, 10637400]
+    implementation = "reference"
+    median_ns = 9.4073394e7
+    memory_bytes = 10637400
+    minimum_ns = 9.205035e7
+    p95_ns = 9.671457789999999e7
+    raw_times_ns = [9.2368951e7, 9.3519031e7, 9.3429389e7, 9.2974421e7, 9.3169252e7, 9.3133328e7, 9.7063734e7, 9.589587e7, 9.652281e7, 9.6766769e7, 9.4051535e7, 9.3488801e7, 9.3468186e7, 9.4379582e7, 9.299431e7, 9.4299703e7, 9.5849823e7, 9.5591112e7, 9.6178544e7, 9.5234133e7, 9.21334e7, 9.3582342e7, 9.2905494e7, 9.3177259e7, 9.2696175e7, 9.4298205e7, 9.587055e7, 9.6711831e7, 9.665922e7, 9.5088487e7, 9.205035e7, 9.3994216e7, 9.2833245e7, 9.3724508e7, 9.2629626e7, 9.4265334e7, 9.6198573e7, 9.5647287e7, 9.6160385e7, 9.5775182e7, 9.2798139e7, 9.3366717e7, 9.2834884e7, 9.3487518e7, 9.2742017e7, 9.4434619e7, 9.6072065e7, 9.6067282e7, 9.5959545e7, 9.5319208e7, 9.2058028e7, 9.3707038e7, 9.2989394e7, 9.3718903e7, 9.2594123e7, 9.4095253e7, 9.6424963e7, 9.5460157e7, 9.6914091e7, 9.5064052e7]
+    samples = 60
+    timesteps_per_second = 5442.55903002713
+[[configurations]]
+additional_projection_bytes = 0
+blas_threads = 8
+execution_orders = [["preallocated", "projected", "reference"], ["projected", "reference", "preallocated"], ["projected", "preallocated", "reference"], ["reference", "projected", "preallocated"], ["preallocated", "reference", "projected"], ["reference", "preallocated", "projected"]]
+fastest = "projected"
+hidden_dim = 512
+history_bytes = 264192
+input_dim = 128
+paired_projection_speedup = 1.1321289300972923
+parameter_bytes = 1312768
+parameter_count = 328192
+precision = "Float32"
+projected_maximum_error = 1.2293457984924316e-6
+projected_speedup = 7.705527585834341
+projected_vs_sequential = 1.1305867398183491
+sequence_length = 128
+sequential_maximum_error = 1.0579824447631836e-6
+sequential_speedup = 6.815512082754823
+zero_heap = true
+
+    [configurations.preallocated]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [2.8311555e6, 2.7960675e6, 2.7936855e6, 2.7829055e6, 2.776445e6, 2.7894455e6]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "preallocated"
+    independent_allocated_bytes = 0
+    median_ns = 2.788768e6
+    memory_bytes = 0
+    minimum_ns = 2.771992e6
+    p95_ns = 2.86163305e6
+    raw_times_ns = [2.824297e6, 2.872928e6, 2.785795e6, 2.838014e6, 2.780676e6, 2.880136e6, 2.862945e6, 2.789682e6, 2.781244e6, 2.861564e6, 2.848277e6, 2.799153e6, 2.825166e6, 2.820577e6, 2.804128e6, 2.78695e6, 2.788595e6, 2.792982e6, 2.788345e6, 2.787237e6, 2.799121e6, 2.793165e6, 2.788508e6, 2.779694e6, 2.798435e6, 2.794206e6, 2.809527e6, 2.782849e6, 2.782395e6, 2.797208e6, 2.792105e6, 2.784744e6, 2.781173e6, 2.787152e6, 2.77908e6, 2.781094e6, 2.780869e6, 2.78424e6, 2.782051e6, 2.78376e6, 2.79063e6, 2.771992e6, 2.777401e6, 2.791993e6, 2.792594e6, 2.773672e6, 2.776742e6, 2.772293e6, 2.77487e6, 2.776148e6, 2.792362e6, 2.788523e6, 2.789712e6, 2.790133e6, 2.788941e6, 2.789815e6, 2.783751e6, 2.789557e6, 2.789334e6, 2.787189e6]
+    samples = 60
+    timesteps_per_second = 45898.40388300497
+    zero_heap = true
+
+    [configurations.projected]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [2.4535125e6, 2.4594725e6, 2.532288e6, 2.468425e6, 2.5694475e6, 2.4495795e6]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "projected"
+    independent_allocated_bytes = 0
+    median_ns = 2.4666555e6
+    memory_bytes = 0
+    minimum_ns = 2.434672e6
+    p95_ns = 2.66270245e6
+    raw_times_ns = [2.452956e6, 2.477417e6, 2.454069e6, 2.45443e6, 2.504888e6, 2.439426e6, 2.477274e6, 2.441605e6, 2.451594e6, 2.438624e6, 2.458088e6, 2.460857e6, 2.462557e6, 2.468733e6, 2.447069e6, 2.450228e6, 2.440369e6, 2.463386e6, 2.450671e6, 2.465557e6, 2.544403e6, 2.613872e6, 2.538518e6, 2.539164e6, 2.53195e6, 2.532626e6, 2.529264e6, 2.505413e6, 2.458674e6, 2.458026e6, 2.469096e6, 2.477008e6, 2.467754e6, 2.454777e6, 2.52369e6, 2.443847e6, 2.457965e6, 2.454451e6, 2.477427e6, 2.515934e6, 2.568681e6, 2.623031e6, 2.570214e6, 2.788667e6, 2.687563e6, 2.722047e6, 2.553503e6, 2.550588e6, 2.544852e6, 2.557644e6, 2.522937e6, 2.462462e6, 2.451413e6, 2.434672e6, 2.436821e6, 2.447151e6, 2.439822e6, 2.452398e6, 2.661394e6, 2.447746e6]
+    samples = 60
+    timesteps_per_second = 51892.126808952446
+    zero_heap = true
+
+    [configurations.reference]
+    allocations = 1539
+    block_allocations = [1539, 1539, 1539, 1539, 1539, 1539]
+    block_medians_ns = [1.89879655e7, 1.9004458e7, 1.9051518e7, 1.90524415e7, 1.9057723e7, 1.8965939e7]
+    block_memory_bytes = [1349720, 1349720, 1349720, 1349720, 1349720, 1349720]
+    implementation = "reference"
+    median_ns = 1.9006882e7
+    memory_bytes = 1349720
+    minimum_ns = 1.8816778e7
+    p95_ns = 1.9505132400000002e7
+    raw_times_ns = [1.9875977e7, 1.9138235e7, 1.8984711e7, 1.9089271e7, 1.890457e7, 1.899122e7, 1.8887566e7, 1.8993825e7, 1.8843177e7, 1.8973932e7, 1.9505105e7, 1.9040243e7, 1.9056958e7, 1.8971642e7, 1.898562e7, 1.8831596e7, 1.8923821e7, 1.9471115e7, 1.9023296e7, 1.89568e7, 1.9505653e7, 1.8901326e7, 1.9008748e7, 1.912989e7, 1.8828855e7, 1.9439497e7, 1.9431698e7, 1.8826886e7, 1.9007065e7, 1.9094288e7, 1.9472711e7, 1.906922e7, 1.9033871e7, 1.8908319e7, 1.9381611e7, 1.9035663e7, 1.9369358e7, 1.925383e7, 1.8891999e7, 1.8954809e7, 1.9325452e7, 1.9132785e7, 1.8967669e7, 1.9112572e7, 1.9017304e7, 1.8980431e7, 1.8870017e7, 1.9098142e7, 1.8922146e7, 1.9163636e7, 1.9668864e7, 1.9006699e7, 1.8954124e7, 1.8930468e7, 1.8977754e7, 1.8978823e7, 1.906571e7, 1.8904484e7, 1.8816778e7, 1.8890996e7]
+    samples = 60
+    timesteps_per_second = 6734.402833668352
+[[configurations]]
+additional_projection_bytes = 0
+blas_threads = 1
+execution_orders = [["projected", "reference", "preallocated"], ["projected", "preallocated", "reference"], ["reference", "projected", "preallocated"], ["preallocated", "reference", "projected"], ["reference", "preallocated", "projected"], ["preallocated", "projected", "reference"]]
+fastest = "projected"
+hidden_dim = 128
+history_bytes = 66048
+input_dim = 32
+paired_projection_speedup = 1.0496482274236918
+parameter_bytes = 82432
+parameter_count = 20608
+precision = "Float32"
+projected_maximum_error = 2.384185791015625e-7
+projected_speedup = 7.6202139168998135
+projected_vs_sequential = 1.0481707297840328
+sequence_length = 128
+sequential_maximum_error = 1.7881393432617188e-7
+sequential_speedup = 7.2700121271941045
+zero_heap = true
+
+    [configurations.preallocated]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [177688.0, 163742.5, 167491.0, 164943.5, 170033.5, 166358.0]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "preallocated"
+    independent_allocated_bytes = 0
+    median_ns = 166155.5
+    memory_bytes = 0
+    minimum_ns = 163248.0
+    p95_ns = 193786.94999999998
+    raw_times_ns = [168074.0, 174896.0, 165705.0, 164469.0, 188851.0, 180480.0, 180623.0, 186081.0, 181284.0, 165791.0, 163725.0, 166894.0, 163672.0, 163567.0, 163760.0, 166287.0, 167084.0, 166060.0, 163472.0, 163248.0, 168967.0, 167723.0, 167259.0, 165872.0, 168124.0, 170654.0, 170128.0, 163853.0, 163643.0, 163872.0, 166958.0, 163409.0, 163401.0, 163347.0, 166534.0, 165022.0, 164889.0, 168183.0, 164998.0, 164626.0, 219935.0, 166251.0, 164844.0, 202868.0, 173816.0, 164231.0, 176052.0, 164987.0, 164114.0, 183758.0, 198840.0, 188855.0, 193521.0, 164326.0, 164240.0, 168390.0, 164104.0, 164093.0, 185546.0, 163989.0]
+    samples = 60
+    timesteps_per_second = 770362.7024082862
+    zero_heap = true
+
+    [configurations.projected]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [155071.5, 155198.5, 159276.0, 157431.0, 174009.0, 164287.5]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "projected"
+    independent_allocated_bytes = 0
+    median_ns = 158519.5
+    memory_bytes = 0
+    minimum_ns = 154341.0
+    p95_ns = 188145.1
+    raw_times_ns = [157240.0, 156344.0, 156144.0, 155014.0, 154889.0, 159969.0, 155129.0, 154699.0, 154853.0, 154866.0, 159066.0, 161372.0, 156364.0, 155427.0, 154896.0, 154970.0, 154759.0, 157852.0, 154736.0, 154562.0, 161656.0, 157531.0, 156690.0, 155957.0, 158606.0, 155917.0, 160336.0, 161878.0, 160437.0, 159946.0, 164582.0, 161883.0, 160981.0, 158433.0, 156429.0, 156095.0, 155780.0, 155852.0, 155417.0, 158686.0, 172197.0, 188831.0, 175821.0, 155532.0, 160346.0, 170772.0, 179567.0, 183359.0, 163398.0, 177086.0, 160653.0, 161962.0, 188109.0, 163120.0, 179384.0, 165455.0, 211986.0, 202950.0, 155034.0, 154341.0]
+    samples = 60
+    timesteps_per_second = 807471.635981693
+    zero_heap = true
+
+    [configurations.reference]
+    allocations = 1027
+    block_allocations = [1027, 1027, 1027, 1027, 1027, 1027]
+    block_medians_ns = [1.20775e6, 1.1932555e6, 1.2105455e6, 1.1977595e6, 1.242962e6, 1.201892e6]
+    block_memory_bytes = [361048, 361048, 361048, 361048, 361048, 361048]
+    implementation = "reference"
+    median_ns = 1.2079525e6
+    memory_bytes = 361048
+    minimum_ns = 1.184298e6
+    p95_ns = 1.3214408499999999e6
+    raw_times_ns = [1.481224e6, 1.210184e6, 1.21122e6, 1.216937e6, 1.205316e6, 1.246193e6, 1.191861e6, 1.197418e6, 1.196979e6, 1.192077e6, 1.249438e6, 1.212815e6, 1.220284e6, 1.214084e6, 1.196468e6, 1.185657e6, 1.189217e6, 1.185779e6, 1.185684e6, 1.190043e6, 1.288705e6, 1.245914e6, 1.222924e6, 1.217405e6, 1.203686e6, 1.194399e6, 1.191059e6, 1.247557e6, 1.184591e6, 1.203056e6, 1.230705e6, 1.20058e6, 1.198068e6, 1.211515e6, 1.194861e6, 1.195846e6, 1.184463e6, 1.204287e6, 1.197451e6, 1.187275e6, 1.420784e6, 1.332287e6, 1.237775e6, 1.32087e6, 1.244097e6, 1.233411e6, 1.241827e6, 1.215138e6, 1.25718e6, 1.224935e6, 1.270764e6, 1.195586e6, 1.266844e6, 1.216164e6, 1.205721e6, 1.198063e6, 1.211828e6, 1.195436e6, 1.189219e6, 1.184298e6]
+    samples = 60
+    timesteps_per_second = 105964.43154842596
+[[configurations]]
+additional_projection_bytes = 0
+blas_threads = 8
+execution_orders = [["projected", "preallocated", "reference"], ["reference", "projected", "preallocated"], ["preallocated", "reference", "projected"], ["reference", "preallocated", "projected"], ["preallocated", "projected", "reference"], ["projected", "reference", "preallocated"]]
+fastest = "projected"
+hidden_dim = 128
+history_bytes = 66048
+input_dim = 32
+paired_projection_speedup = 1.011231260241325
+parameter_bytes = 82432
+parameter_count = 20608
+precision = "Float32"
+projected_maximum_error = 2.7567148208618164e-7
+projected_speedup = 7.247139635877735
+projected_vs_sequential = 1.0096608127132596
+sequence_length = 128
+sequential_maximum_error = 1.7881393432617188e-7
+sequential_speedup = 7.177796290223951
+zero_heap = true
+
+    [configurations.preallocated]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [168634.5, 177948.0, 167179.5, 171603.0, 167278.5, 170601.0]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "preallocated"
+    independent_allocated_bytes = 0
+    median_ns = 169255.5
+    memory_bytes = 0
+    minimum_ns = 166390.0
+    p95_ns = 191812.7
+    raw_times_ns = [169610.0, 168901.0, 172100.0, 168424.0, 167882.0, 167671.0, 167701.0, 167920.0, 175261.0, 168845.0, 184157.0, 172822.0, 189764.0, 175933.0, 172583.0, 168834.0, 183250.0, 178887.0, 199278.0, 177009.0, 167185.0, 167174.0, 170940.0, 166710.0, 169950.0, 166646.0, 166568.0, 166390.0, 174135.0, 167223.0, 171713.0, 175328.0, 193536.0, 172403.0, 196762.0, 167598.0, 167566.0, 167368.0, 167264.0, 171493.0, 171510.0, 168024.0, 168117.0, 167341.0, 167125.0, 167216.0, 170967.0, 166999.0, 167164.0, 167174.0, 172285.0, 174548.0, 170054.0, 189972.0, 191722.0, 167520.0, 167766.0, 171148.0, 167737.0, 169723.0]
+    samples = 60
+    timesteps_per_second = 756253.1202826496
+    zero_heap = true
+
+    [configurations.projected]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [166852.0, 164395.0, 215282.0, 167051.0, 165331.0, 174949.0]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "projected"
+    independent_allocated_bytes = 0
+    median_ns = 167636.0
+    memory_bytes = 0
+    minimum_ns = 160891.0
+    p95_ns = 234771.8
+    raw_times_ns = [165587.0, 168595.0, 170964.0, 165447.0, 163089.0, 162534.0, 174244.0, 162000.0, 171052.0, 168117.0, 171689.0, 167066.0, 164692.0, 164098.0, 171290.0, 169172.0, 163964.0, 162467.0, 161939.0, 163435.0, 177776.0, 174424.0, 223986.0, 283847.0, 391404.0, 207787.0, 234770.0, 222777.0, 163725.0, 168026.0, 209265.0, 209457.0, 179812.0, 162391.0, 160891.0, 162743.0, 167246.0, 163031.0, 166856.0, 188345.0, 170672.0, 165259.0, 162805.0, 165403.0, 162847.0, 171657.0, 165632.0, 162578.0, 170360.0, 161965.0, 181129.0, 164449.0, 164098.0, 163263.0, 168769.0, 234806.0, 217529.0, 184503.0, 224121.0, 165127.0]
+    samples = 60
+    timesteps_per_second = 763559.1400415185
+    zero_heap = true
+
+    [configurations.reference]
+    allocations = 1027
+    block_allocations = [1027, 1027, 1027, 1027, 1027, 1027]
+    block_medians_ns = [1.216448e6, 1.2045705e6, 1.260918e6, 1.245453e6, 1.208433e6, 1.20513e6]
+    block_memory_bytes = [361048, 361048, 361048, 361048, 361048, 361048]
+    implementation = "reference"
+    median_ns = 1.2148815e6
+    memory_bytes = 361048
+    minimum_ns = 1.185694e6
+    p95_ns = 1.30009435e6
+    raw_times_ns = [1.378646e6, 1.210176e6, 1.219435e6, 1.241894e6, 1.217042e6, 1.196698e6, 1.21142e6, 1.215854e6, 1.191798e6, 1.234766e6, 1.293832e6, 1.197737e6, 1.205407e6, 1.199067e6, 1.209149e6, 1.266158e6, 1.203734e6, 1.228763e6, 1.198131e6, 1.199644e6, 1.299935e6, 1.260577e6, 1.261259e6, 1.276035e6, 1.240527e6, 1.188771e6, 1.189007e6, 1.242497e6, 1.275215e6, 1.272787e6, 1.287837e6, 1.227137e6, 1.242825e6, 1.248081e6, 1.199522e6, 1.295589e6, 1.209715e6, 1.350416e6, 1.303122e6, 1.198078e6, 1.237166e6, 1.218453e6, 1.216535e6, 1.209184e6, 1.197668e6, 1.185694e6, 1.221848e6, 1.207682e6, 1.1884e6, 1.186058e6, 1.260596e6, 1.209062e6, 1.203368e6, 1.198336e6, 1.213909e6, 1.206892e6, 1.202319e6, 1.242224e6, 1.200418e6, 1.1904e6]
+    samples = 60
+    timesteps_per_second = 105360.07009737163
+[[configurations]]
+additional_projection_bytes = 0
+blas_threads = 1
+execution_orders = [["reference", "projected", "preallocated"], ["preallocated", "reference", "projected"], ["reference", "preallocated", "projected"], ["preallocated", "projected", "reference"], ["projected", "reference", "preallocated"], ["projected", "preallocated", "reference"]]
+fastest = "projected"
+hidden_dim = 512
+history_bytes = 264192
+input_dim = 128
+paired_projection_speedup = 1.0617580962354243
+parameter_bytes = 1312768
+parameter_count = 328192
+precision = "Float32"
+projected_maximum_error = 1.5944242477416992e-6
+projected_speedup = 7.2072718841637355
+projected_vs_sequential = 1.061349776031897
+sequence_length = 128
+sequential_maximum_error = 1.0579824447631836e-6
+sequential_speedup = 6.790666043299878
+zero_heap = true
+
+    [configurations.preallocated]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [2.788114e6, 2.78548e6, 2.796896e6, 2.789905e6, 2.8053775e6, 2.792711e6]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "preallocated"
+    independent_allocated_bytes = 0
+    median_ns = 2.7923635e6
+    memory_bytes = 0
+    minimum_ns = 2.780401e6
+    p95_ns = 2.8447480999999996e6
+    raw_times_ns = [2.800671e6, 2.786664e6, 2.78931e6, 2.843616e6, 2.786104e6, 2.789059e6, 2.786415e6, 2.787783e6, 2.784263e6, 2.788445e6, 2.787005e6, 2.78675e6, 2.78922e6, 2.783151e6, 2.785899e6, 2.783881e6, 2.785061e6, 2.78996e6, 2.780401e6, 2.783184e6, 2.806717e6, 2.797941e6, 2.795418e6, 2.84389e6, 2.793631e6, 2.795851e6, 2.813005e6, 2.799082e6, 2.792365e6, 2.793133e6, 2.791818e6, 2.795e6, 2.788812e6, 2.789785e6, 2.78927e6, 2.8098e6, 2.794452e6, 2.790025e6, 2.785354e6, 2.784e6, 2.874636e6, 2.798164e6, 2.861052e6, 2.872527e6, 2.800269e6, 2.809297e6, 2.83537e6, 2.797795e6, 2.798291e6, 2.801458e6, 2.797289e6, 2.789989e6, 2.78639e6, 2.791012e6, 2.794283e6, 2.795012e6, 2.792362e6, 2.791966e6, 2.79306e6, 2.793264e6]
+    samples = 60
+    timesteps_per_second = 45839.30423098569
+    zero_heap = true
+
+    [configurations.projected]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [2.631308e6, 2.6583075e6, 2.6293995e6, 2.62085e6, 2.6290405e6, 2.6350935e6]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "projected"
+    independent_allocated_bytes = 0
+    median_ns = 2.630955e6
+    memory_bytes = 0
+    minimum_ns = 2.612588e6
+    p95_ns = 2.682148e6
+    raw_times_ns = [2.63293e6, 2.627458e6, 2.63099e6, 2.633121e6, 2.63104e6, 2.626255e6, 2.631576e6, 2.632609e6, 2.641144e6, 2.622374e6, 2.672832e6, 2.683117e6, 2.734985e6, 2.652601e6, 2.647787e6, 2.634701e6, 2.664014e6, 2.682097e6, 2.622176e6, 2.641811e6, 2.62796e6, 2.63364e6, 2.622832e6, 2.63293e6, 2.632145e6, 2.62376e6, 2.625708e6, 2.630839e6, 2.623982e6, 2.632109e6, 2.620637e6, 2.624015e6, 2.621063e6, 2.619112e6, 2.630664e6, 2.6197e6, 2.612588e6, 2.624918e6, 2.613891e6, 2.623408e6, 2.632384e6, 2.648759e6, 2.628576e6, 2.629505e6, 2.621407e6, 2.646148e6, 2.627136e6, 2.621787e6, 2.630489e6, 2.625856e6, 2.63092e6, 2.647849e6, 2.631454e6, 2.65113e6, 2.631939e6, 2.696351e6, 2.679821e6, 2.625137e6, 2.630143e6, 2.638248e6]
+    samples = 60
+    timesteps_per_second = 48651.53527901466
+    zero_heap = true
+
+    [configurations.reference]
+    allocations = 1539
+    block_allocations = [1539, 1539, 1539, 1539, 1539, 1539]
+    block_medians_ns = [1.89716585e7, 1.888858e7, 1.9025512e7, 1.895289e7, 1.89855865e7, 1.8959116e7]
+    block_memory_bytes = [1349720, 1349720, 1349720, 1349720, 1349720, 1349720]
+    implementation = "reference"
+    median_ns = 1.8962008e7
+    memory_bytes = 1349720
+    minimum_ns = 1.8825737e7
+    p95_ns = 1.9512555049999997e7
+    raw_times_ns = [1.9183564e7, 1.8905919e7, 1.8946923e7, 1.9205685e7, 1.8987257e7, 1.8943668e7, 1.895606e7, 1.8911303e7, 1.908177e7, 1.9039311e7, 1.9394934e7, 1.9360119e7, 1.8888091e7, 1.8889069e7, 1.8874934e7, 1.8878245e7, 1.886574e7, 1.8834814e7, 1.8967734e7, 1.9562013e7, 1.9587982e7, 1.9151153e7, 1.9509952e7, 1.9246474e7, 1.8900342e7, 1.897027e7, 1.9080754e7, 1.8883356e7, 1.8924813e7, 1.8870431e7, 1.9601209e7, 1.8989901e7, 1.9256653e7, 1.889216e7, 1.8946182e7, 1.9034152e7, 1.8899228e7, 1.8863016e7, 1.8959598e7, 1.8902583e7, 1.9455147e7, 1.8926139e7, 1.8958446e7, 1.8948601e7, 1.9001533e7, 1.9196774e7, 1.9055149e7, 1.907305e7, 1.896964e7, 1.8896058e7, 1.9442643e7, 1.8979686e7, 1.8964418e7, 1.8953814e7, 1.9140893e7, 1.8970534e7, 1.8886182e7, 1.8825737e7, 1.8926455e7, 1.8881892e7]
+    samples = 60
+    timesteps_per_second = 6750.339942900562
+[[configurations]]
+additional_projection_bytes = 0
+blas_threads = 8
+execution_orders = [["preallocated", "reference", "projected"], ["reference", "preallocated", "projected"], ["preallocated", "projected", "reference"], ["projected", "reference", "preallocated"], ["projected", "preallocated", "reference"], ["reference", "projected", "preallocated"]]
+fastest = "preallocated"
+hidden_dim = 512
+history_bytes = 4096
+input_dim = 128
+paired_projection_speedup = 0.5039147207989774
+parameter_bytes = 1312768
+parameter_count = 328192
+precision = "Float32"
+projected_maximum_error = 3.5762786865234375e-7
+projected_speedup = 2.0327041491978055
+projected_vs_sequential = 0.5043725551222668
+sequence_length = 1
+sequential_maximum_error = 0.0
+sequential_speedup = 4.030164069305973
+zero_heap = true
+
+    [configurations.preallocated]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [41294.0, 41351.5, 41302.5, 41429.5, 41279.5, 41320.5]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "preallocated"
+    independent_allocated_bytes = 0
+    median_ns = 41324.0
+    memory_bytes = 0
+    minimum_ns = 41218.0
+    p95_ns = 42503.85
+    raw_times_ns = [41649.0, 41371.0, 41442.0, 41278.0, 41326.0, 41218.0, 41277.0, 41273.0, 41277.0, 41310.0, 41884.0, 41348.0, 41321.0, 41349.0, 41412.0, 41354.0, 42482.0, 41263.0, 41333.0, 44242.0, 41356.0, 41269.0, 41315.0, 41266.0, 41330.0, 41392.0, 41248.0, 41374.0, 41274.0, 41290.0, 41975.0, 41445.0, 41414.0, 41298.0, 44687.0, 41876.0, 42502.0, 41400.0, 41257.0, 41379.0, 41436.0, 41238.0, 41287.0, 41250.0, 41269.0, 41274.0, 41252.0, 41303.0, 41285.0, 41324.0, 41952.0, 41324.0, 41275.0, 41257.0, 41264.0, 41317.0, 41352.0, 42539.0, 41294.0, 41337.0]
+    samples = 60
+    timesteps_per_second = 24199.012680282645
+    zero_heap = true
+
+    [configurations.projected]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [81879.0, 82047.0, 81831.5, 82537.5, 82099.0, 82012.5]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "projected"
+    independent_allocated_bytes = 0
+    median_ns = 81931.5
+    memory_bytes = 0
+    minimum_ns = 81677.0
+    p95_ns = 85611.04999999999
+    raw_times_ns = [86145.0, 82812.0, 82107.0, 81860.0, 81884.0, 81764.0, 81769.0, 81933.0, 81749.0, 81874.0, 83084.0, 82233.0, 82206.0, 81740.0, 81874.0, 81677.0, 81758.0, 81888.0, 82723.0, 82938.0, 81836.0, 81704.0, 81786.0, 85583.0, 82320.0, 81927.0, 81762.0, 81715.0, 81930.0, 81827.0, 82903.0, 82172.0, 83569.0, 86144.0, 85172.0, 96417.0, 81946.0, 82065.0, 81730.0, 81769.0, 83016.0, 82367.0, 82181.0, 82017.0, 81845.0, 81736.0, 81728.0, 85290.0, 83248.0, 81916.0, 83198.0, 82348.0, 83314.0, 82139.0, 81774.0, 81695.0, 81798.0, 81790.0, 85550.0, 81886.0]
+    samples = 60
+    timesteps_per_second = 12205.31785699029
+    zero_heap = true
+
+    [configurations.reference]
+    allocations = 15
+    block_allocations = [15, 15, 15, 15, 15, 15]
+    block_medians_ns = [167155.0, 166398.0, 166109.5, 166299.0, 166849.0, 167221.0]
+    block_memory_bytes = [12664, 12664, 12664, 12664, 12664, 12664]
+    implementation = "reference"
+    median_ns = 166542.5
+    memory_bytes = 12664
+    minimum_ns = 165272.0
+    p95_ns = 265657.7
+    raw_times_ns = [497131.0, 170324.0, 166857.0, 166442.0, 167453.0, 197314.0, 197916.0, 165524.0, 165272.0, 165927.0, 258380.0, 172945.0, 166280.0, 166315.0, 165874.0, 165379.0, 166805.0, 169337.0, 166018.0, 166481.0, 255151.0, 175386.0, 166168.0, 166051.0, 165595.0, 166001.0, 170660.0, 167442.0, 165408.0, 165573.0, 268749.0, 174763.0, 166186.0, 166555.0, 165714.0, 169953.0, 166412.0, 165562.0, 165508.0, 165849.0, 270551.0, 168769.0, 166019.0, 166939.0, 166759.0, 170163.0, 167309.0, 166218.0, 165523.0, 166530.0, 265495.0, 170820.0, 166300.0, 170372.0, 167686.0, 166756.0, 165905.0, 166383.0, 165659.0, 170616.0]
+    samples = 60
+    timesteps_per_second = 6004.473332632811
+[[configurations]]
+additional_projection_bytes = 0
+blas_threads = 8
+execution_orders = [["reference", "preallocated", "projected"], ["preallocated", "projected", "reference"], ["projected", "reference", "preallocated"], ["projected", "preallocated", "reference"], ["reference", "projected", "preallocated"], ["preallocated", "reference", "projected"]]
+fastest = "projected"
+hidden_dim = 512
+history_bytes = 1050624
+input_dim = 128
+paired_projection_speedup = 1.1484417689515491
+parameter_bytes = 1312768
+parameter_count = 328192
+precision = "Float32"
+projected_maximum_error = 1.3113021850585938e-6
+projected_speedup = 7.787968503349215
+projected_vs_sequential = 1.1529765325536674
+sequence_length = 512
+sequential_maximum_error = 1.1324882507324219e-6
+sequential_speedup = 6.754663502213744
+zero_heap = true
+
+    [configurations.preallocated]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [1.123997e7, 1.12636395e7, 1.12367285e7, 1.12613435e7, 1.124651e7, 1.11823885e7]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "preallocated"
+    independent_allocated_bytes = 0
+    median_ns = 1.1244071e7
+    memory_bytes = 0
+    minimum_ns = 1.117272e7
+    p95_ns = 1.1377455350000001e7
+    raw_times_ns = [1.1215193e7, 1.1294488e7, 1.1252367e7, 1.1376568e7, 1.1219034e7, 1.1220869e7, 1.1277693e7, 1.1266024e7, 1.1227573e7, 1.1191546e7, 1.1263198e7, 1.1235602e7, 1.1188804e7, 1.1264081e7, 1.133916e7, 1.1258008e7, 1.125767e7, 1.1299705e7, 1.1334459e7, 1.1346796e7, 1.1343677e7, 1.125343e7, 1.1229452e7, 1.126228e7, 1.1208617e7, 1.1182426e7, 1.1186619e7, 1.1197963e7, 1.1313172e7, 1.1244005e7, 1.1273059e7, 1.1292502e7, 1.1237079e7, 1.1271516e7, 1.1272057e7, 1.1394315e7, 1.1251171e7, 1.117272e7, 1.1211549e7, 1.1181767e7, 1.1237e7, 1.1244137e7, 1.1248993e7, 1.1196391e7, 1.1484189e7, 1.1237392e7, 1.1248883e7, 1.1338862e7, 1.1229581e7, 1.131117e7, 1.1180683e7, 1.1204085e7, 1.1177228e7, 1.1172877e7, 1.1184094e7, 1.1175273e7, 1.1190078e7, 1.1194575e7, 1.1177632e7, 1.1784054e7]
+    samples = 60
+    timesteps_per_second = 45535.10912551157
+    zero_heap = true
+
+    [configurations.projected]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [9.7032905e6, 9.753092e6, 9.822214e6, 9.869771e6, 9.8134865e6, 9.71657e6]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "projected"
+    independent_allocated_bytes = 0
+    median_ns = 9.7522115e6
+    memory_bytes = 0
+    minimum_ns = 9.686734e6
+    p95_ns = 1.00328564e7
+    raw_times_ns = [9.731896e6, 9.710456e6, 9.705064e6, 9.724745e6, 9.697511e6, 9.693344e6, 9.700379e6, 9.701517e6, 9.694107e6, 9.912906e6, 9.816371e6, 9.767361e6, 9.753123e6, 9.751362e6, 9.753061e6, 9.743147e6, 9.783743e6, 9.724858e6, 9.738018e6, 9.779295e6, 9.965472e6, 9.733088e6, 9.70777e6, 9.919556e6, 9.704453e6, 9.712259e6, 1.0449143e7, 1.0105596e7, 9.829017e6, 9.815411e6, 1.0302073e7, 9.873562e6, 9.84859e6, 9.871795e6, 1.0029028e7, 9.7913e6, 9.867747e6, 9.877349e6, 9.793903e6, 9.80964e6, 9.979649e6, 1.0006026e7, 9.951888e6, 9.813533e6, 9.686734e6, 9.994811e6, 9.784347e6, 9.81344e6, 9.724632e6, 9.741701e6, 9.726807e6, 9.709433e6, 9.720687e6, 9.708126e6, 9.714647e6, 9.712384e6, 9.721208e6, 9.705665e6, 9.718493e6, 9.736593e6]
+    samples = 60
+    timesteps_per_second = 52500.91222898519
+    zero_heap = true
+
+    [configurations.reference]
+    allocations = 6147
+    block_allocations = [6147, 6147, 6147, 6147, 6147, 6147]
+    block_medians_ns = [7.6072276e7, 7.5844455e7, 7.59127195e7, 7.5928776e7, 7.6176494e7, 7.60839745e7]
+    block_memory_bytes = [5392472, 5392472, 5392472, 5392472, 5392472, 5392472]
+    implementation = "reference"
+    median_ns = 7.5949916e7
+    memory_bytes = 5392472
+    minimum_ns = 7.5310316e7
+    p95_ns = 7.67047818e7
+    raw_times_ns = [7.6504153e7, 7.6239877e7, 7.6249744e7, 7.5791015e7, 7.5984929e7, 7.6751062e7, 7.6093507e7, 7.6051045e7, 7.579273e7, 7.5382275e7, 7.6438634e7, 7.573735e7, 7.6280363e7, 7.5889256e7, 7.537227e7, 7.5926552e7, 7.556235e7, 7.5799654e7, 7.6041604e7, 7.5768399e7, 7.6994148e7, 7.584204e7, 7.5859199e7, 7.629747e7, 7.596624e7, 7.578975e7, 7.6238868e7, 7.6065207e7, 7.5793344e7, 7.557007e7, 7.6815435e7, 7.58498e7, 7.6298261e7, 7.5986028e7, 7.5482225e7, 7.5871524e7, 7.5687281e7, 7.5310316e7, 7.643562e7, 7.6065368e7, 7.6419396e7, 7.6430087e7, 7.5605174e7, 7.6630642e7, 7.5933592e7, 7.575294e7, 7.5607015e7, 7.6596829e7, 7.6551781e7, 7.5463906e7, 7.638576e7, 7.5902588e7, 7.590676e7, 7.5669348e7, 7.6702346e7, 7.5872851e7, 7.6679449e7, 7.6261189e7, 7.5765478e7, 7.6585693e7]
+    samples = 60
+    timesteps_per_second = 6741.284611822349
+[[configurations]]
+additional_projection_bytes = 0
+blas_threads = 8
+execution_orders = [["preallocated", "projected", "reference"], ["projected", "reference", "preallocated"], ["projected", "preallocated", "reference"], ["reference", "projected", "preallocated"], ["preallocated", "reference", "projected"], ["reference", "preallocated", "projected"]]
+fastest = "projected"
+hidden_dim = 128
+history_bytes = 132096
+input_dim = 32
+paired_projection_speedup = 1.0601821885989215
+parameter_bytes = 164864
+parameter_count = 20608
+precision = "Float64"
+projected_maximum_error = 6.938893903907228e-16
+projected_speedup = 4.132636778115502
+projected_vs_sequential = 1.054632335749357
+sequence_length = 128
+sequential_maximum_error = 5.551115123125783e-16
+sequential_speedup = 3.9185568638753177
+zero_heap = true
+
+    [configurations.preallocated]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [360782.0, 360412.5, 358075.0, 361899.0, 365136.5, 368450.5]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "preallocated"
+    independent_allocated_bytes = 0
+    median_ns = 360853.0
+    memory_bytes = 0
+    minimum_ns = 355615.0
+    p95_ns = 397423.19999999995
+    raw_times_ns = [364455.0, 360518.0, 363741.0, 358851.0, 358704.0, 363166.0, 360335.0, 361461.0, 361046.0, 357510.0, 365660.0, 366453.0, 360418.0, 360330.0, 364077.0, 358723.0, 359244.0, 383662.0, 359425.0, 360407.0, 382042.0, 359541.0, 365218.0, 357233.0, 356693.0, 360160.0, 355886.0, 358917.0, 357153.0, 355615.0, 364273.0, 369587.0, 361640.0, 359981.0, 365138.0, 359448.0, 362158.0, 360660.0, 358707.0, 364096.0, 362594.0, 359358.0, 358232.0, 367679.0, 393065.0, 403906.0, 358545.0, 373656.0, 397082.0, 359660.0, 376675.0, 370899.0, 366002.0, 394180.0, 409189.0, 359380.0, 475800.0, 359775.0, 359246.0, 362151.0]
+    samples = 60
+    timesteps_per_second = 354715.0778849005
+    zero_heap = true
+
+    [configurations.projected]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [340905.5, 339352.5, 340534.5, 362915.5, 342959.0, 341032.0]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "projected"
+    independent_allocated_bytes = 0
+    median_ns = 342160.0
+    memory_bytes = 0
+    minimum_ns = 334729.0
+    p95_ns = 388296.0499999999
+    raw_times_ns = [345553.0, 344170.0, 344007.0, 338446.0, 341020.0, 336051.0, 335952.0, 340791.0, 334729.0, 342258.0, 354799.0, 344942.0, 339650.0, 343607.0, 338734.0, 339055.0, 339968.0, 335662.0, 335803.0, 337396.0, 362975.0, 341359.0, 337470.0, 374196.0, 423751.0, 339710.0, 361095.0, 334917.0, 338867.0, 334833.0, 364218.0, 380099.0, 376153.0, 444477.0, 361613.0, 366212.0, 336979.0, 353296.0, 346198.0, 344591.0, 351270.0, 375608.0, 342833.0, 343085.0, 339671.0, 341300.0, 364141.0, 386747.0, 341461.0, 342062.0, 382221.0, 346945.0, 346591.0, 341434.0, 336896.0, 417728.0, 336464.0, 340630.0, 336042.0, 334888.0]
+    samples = 60
+    timesteps_per_second = 374093.99111526774
+    zero_heap = true
+
+    [configurations.reference]
+    allocations = 1027
+    block_allocations = [1027, 1027, 1027, 1027, 1027, 1027]
+    block_medians_ns = [1.402218e6, 1.416473e6, 1.4094925e6, 1.414142e6, 1.421253e6, 1.4148875e6]
+    block_memory_bytes = [705624, 705624, 705624, 705624, 705624, 705624]
+    implementation = "reference"
+    median_ns = 1.414023e6
+    memory_bytes = 705624
+    minimum_ns = 1.397139e6
+    p95_ns = 1.5114340499999998e6
+    raw_times_ns = [1.795575e6, 1.409477e6, 1.402202e6, 1.400693e6, 1.402234e6, 1.398436e6, 1.403181e6, 1.398537e6, 1.397139e6, 1.403433e6, 1.534254e6, 1.430514e6, 1.431247e6, 1.415586e6, 1.404837e6, 1.40665e6, 1.414533e6, 1.407444e6, 1.41736e6, 1.430862e6, 1.473686e6, 1.429431e6, 1.405818e6, 1.411146e6, 1.398442e6, 1.407839e6, 1.417144e6, 1.400747e6, 1.419434e6, 1.407787e6, 1.510233e6, 1.489121e6, 1.412183e6, 1.40127e6, 1.414115e6, 1.408788e6, 1.479204e6, 1.414169e6, 1.408646e6, 1.417063e6, 1.502206e6, 1.41149e6, 1.443304e6, 1.404682e6, 1.399693e6, 1.418144e6, 1.424362e6, 1.406644e6, 1.466791e6, 1.433779e6, 1.572979e6, 1.445146e6, 1.414845e6, 1.41493e6, 1.39956e6, 1.413931e6, 1.412455e6, 1.400374e6, 1.461563e6, 1.431567e6]
+    samples = 60
+    timesteps_per_second = 90521.8656273625
+[[configurations]]
+additional_projection_bytes = 0
+blas_threads = 1
+execution_orders = [["projected", "reference", "preallocated"], ["projected", "preallocated", "reference"], ["reference", "projected", "preallocated"], ["preallocated", "reference", "projected"], ["reference", "preallocated", "projected"], ["preallocated", "projected", "reference"]]
+fastest = "projected"
+hidden_dim = 512
+history_bytes = 528384
+input_dim = 128
+paired_projection_speedup = 1.2282811041996897
+parameter_bytes = 2625536
+parameter_count = 328192
+precision = "Float64"
+projected_maximum_error = 2.886579864025407e-15
+projected_speedup = 4.449365649325503
+projected_vs_sequential = 1.227099420484465
+sequence_length = 128
+sequential_maximum_error = 2.55351295663786e-15
+sequential_speedup = 3.6259210745685717
+zero_heap = true
+
+    [configurations.preallocated]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [6.675586e6, 6.6872e6, 6.697695e6, 6.6998365e6, 6.699692e6, 6.694586e6]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "preallocated"
+    independent_allocated_bytes = 0
+    median_ns = 6.693812e6
+    memory_bytes = 0
+    minimum_ns = 6.653679e6
+    p95_ns = 6.7907701e6
+    raw_times_ns = [6.705824e6, 6.693444e6, 6.69418e6, 6.677538e6, 6.667111e6, 6.665909e6, 6.673634e6, 6.668692e6, 6.706129e6, 6.669277e6, 6.698011e6, 6.684184e6, 6.682283e6, 6.687933e6, 6.687811e6, 6.686589e6, 6.70494e6, 6.677904e6, 6.730565e6, 6.653679e6, 6.705074e6, 6.701823e6, 6.698171e6, 6.697219e6, 6.692898e6, 6.716222e6, 6.668508e6, 6.677891e6, 6.671768e6, 6.698985e6, 6.662093e6, 6.662616e6, 6.671868e6, 6.694287e6, 6.705386e6, 6.686414e6, 6.712051e6, 6.787818e6, 6.803625e6, 6.752863e6, 6.692901e6, 6.698921e6, 6.700463e6, 6.687433e6, 6.726709e6, 6.673818e6, 6.694779e6, 6.790704e6, 6.932741e6, 6.713784e6, 6.689857e6, 6.677918e6, 6.699315e6, 6.68866e6, 6.721102e6, 6.684386e6, 6.688503e6, 6.701346e6, 6.792026e6, 6.705346e6]
+    samples = 60
+    timesteps_per_second = 19122.13847655118
+    zero_heap = true
+
+    [configurations.projected]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [5.438881e6, 5.471121e6, 5.6786285e6, 5.4506555e6, 5.4476975e6, 5.437229e6]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "projected"
+    independent_allocated_bytes = 0
+    median_ns = 5.4549875e6
+    memory_bytes = 0
+    minimum_ns = 5.413552e6
+    p95_ns = 5.7127332e6
+    raw_times_ns = [5.466151e6, 5.43672e6, 5.451418e6, 5.441042e6, 5.464212e6, 5.42447e6, 5.431028e6, 5.418675e6, 5.432724e6, 5.454065e6, 5.515755e6, 5.483118e6, 5.528986e6, 5.431681e6, 5.475156e6, 5.444074e6, 5.475086e6, 5.436859e6, 5.42987e6, 5.467156e6, 5.677394e6, 5.679863e6, 5.675415e6, 5.689784e6, 5.802277e6, 5.711938e6, 5.547161e6, 5.538589e6, 5.743857e6, 5.481118e6, 5.727842e6, 5.447809e6, 5.453502e6, 5.436713e6, 5.447518e6, 5.455888e6, 5.474145e6, 5.428284e6, 5.464267e6, 5.413552e6, 5.477695e6, 5.435187e6, 5.486642e6, 5.430664e6, 5.440645e6, 5.460193e6, 5.472805e6, 5.434572e6, 5.436125e6, 5.45475e6, 5.602904e6, 5.458369e6, 5.43259e6, 5.437515e6, 5.455225e6, 5.421256e6, 5.43025e6, 5.434147e6, 5.485705e6, 5.436943e6]
+    samples = 60
+    timesteps_per_second = 23464.76504299964
+    zero_heap = true
+
+    [configurations.reference]
+    allocations = 1539
+    block_allocations = [1539, 1539, 1539, 1539, 1539, 1539]
+    block_medians_ns = [2.42714835e7, 2.4271234e7, 2.49489955e7, 2.4208003e7, 2.4191844e7, 2.4197315e7]
+    block_memory_bytes = [2662488, 2662488, 2662488, 2662488, 2662488, 2662488]
+    implementation = "reference"
+    median_ns = 2.4271234e7
+    memory_bytes = 2662488
+    minimum_ns = 2.3977783e7
+    p95_ns = 2.521116025e7
+    raw_times_ns = [2.4741293e7, 2.4287566e7, 2.4343755e7, 2.419968e7, 2.4248925e7, 2.4255401e7, 2.4658299e7, 2.451329e7, 2.4096088e7, 2.4082321e7, 2.4595659e7, 2.425857e7, 2.42479e7, 2.4530344e7, 2.4400123e7, 2.4238902e7, 2.4573803e7, 2.4283898e7, 2.4170436e7, 2.4101352e7, 2.5709466e7, 2.5206507e7, 2.5117118e7, 2.5299572e7, 2.4960261e7, 2.4556689e7, 2.4681556e7, 2.4590435e7, 2.493773e7, 2.4711151e7, 2.4826026e7, 2.4447145e7, 2.4424861e7, 2.4239741e7, 2.4176265e7, 2.4156585e7, 2.416791e7, 2.40763e7, 2.4041542e7, 2.4651642e7, 2.5426713e7, 2.4358697e7, 2.4182603e7, 2.4188939e7, 2.4171423e7, 2.4141479e7, 2.4502752e7, 2.4194749e7, 2.4145673e7, 2.4212761e7, 2.4632468e7, 2.4222686e7, 2.4100734e7, 2.4171944e7, 2.4140623e7, 2.4493706e7, 2.4642012e7, 2.422571e7, 2.4118915e7, 2.3977783e7]
+    samples = 60
+    timesteps_per_second = 5273.7326828953155
+[[configurations]]
+additional_projection_bytes = 0
+blas_threads = 1
+execution_orders = [["projected", "preallocated", "reference"], ["reference", "projected", "preallocated"], ["preallocated", "reference", "projected"], ["reference", "preallocated", "projected"], ["preallocated", "projected", "reference"], ["projected", "reference", "preallocated"]]
+fastest = "preallocated"
+hidden_dim = 256
+history_bytes = 2048
+input_dim = 64
+paired_projection_speedup = 0.5354606949184701
+parameter_bytes = 328704
+parameter_count = 82176
+precision = "Float32"
+projected_maximum_error = 2.384185791015625e-7
+projected_speedup = 2.454372252076209
+projected_vs_sequential = 0.5352711284807035
+sequence_length = 1
+sequential_maximum_error = 0.0
+sequential_speedup = 4.585287943780232
+zero_heap = true
+
+    [configurations.preallocated]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [11036.0, 10999.5, 10888.0, 10995.5, 10914.0, 10906.0]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "preallocated"
+    independent_allocated_bytes = 0
+    median_ns = 10957.0
+    memory_bytes = 0
+    minimum_ns = 10862.0
+    p95_ns = 12121.099999999993
+    raw_times_ns = [11128.0, 11050.0, 15554.0, 12021.0, 11076.0, 10938.0, 10898.0, 10931.0, 10904.0, 11022.0, 14023.0, 14607.0, 11643.0, 10995.0, 10962.0, 11004.0, 10923.0, 11030.0, 10934.0, 10919.0, 10877.0, 10873.0, 10900.0, 10869.0, 10875.0, 11391.0, 11665.0, 11023.0, 10878.0, 10898.0, 11258.0, 11050.0, 11005.0, 10992.0, 10999.0, 10968.0, 10961.0, 10940.0, 11038.0, 10931.0, 10914.0, 10914.0, 10896.0, 10922.0, 10887.0, 10885.0, 11169.0, 11868.0, 11331.0, 10909.0, 11189.0, 10981.0, 10972.0, 10929.0, 10953.0, 10883.0, 10864.0, 10876.0, 10863.0, 10862.0]
+    samples = 60
+    timesteps_per_second = 91265.85744273067
+    zero_heap = true
+
+    [configurations.projected]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [20471.0, 20458.5, 20433.0, 20476.5, 20440.5, 20523.0]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "projected"
+    independent_allocated_bytes = 0
+    median_ns = 20470.0
+    memory_bytes = 0
+    minimum_ns = 20315.0
+    p95_ns = 20763.899999999998
+    raw_times_ns = [20676.0, 20613.0, 20574.0, 20507.0, 20436.0, 20361.0, 20475.0, 20408.0, 20435.0, 20467.0, 20933.0, 20674.0, 20459.0, 20458.0, 20540.0, 20439.0, 20569.0, 20367.0, 20441.0, 20408.0, 20755.0, 20566.0, 20552.0, 20441.0, 20590.0, 20419.0, 20385.0, 20387.0, 20425.0, 20417.0, 20636.0, 20476.0, 20529.0, 20477.0, 20421.0, 20415.0, 20491.0, 20484.0, 20466.0, 20450.0, 20469.0, 20445.0, 20490.0, 20499.0, 24273.0, 20436.0, 20396.0, 20367.0, 20405.0, 20315.0, 20576.0, 20594.0, 20598.0, 20471.0, 20471.0, 20542.0, 20504.0, 20412.0, 20452.0, 24611.0]
+    samples = 60
+    timesteps_per_second = 48851.97850512946
+    zero_heap = true
+
+    [configurations.reference]
+    allocations = 11
+    block_allocations = [11, 11, 11, 11, 11, 11]
+    block_medians_ns = [50231.0, 50929.5, 50347.5, 50452.5, 42681.5, 49938.5]
+    block_memory_bytes = [6616, 6616, 6616, 6616, 6616, 6616]
+    implementation = "reference"
+    median_ns = 50241.0
+    memory_bytes = 6616
+    minimum_ns = 42356.0
+    p95_ns = 62285.85
+    raw_times_ns = [288278.0, 48723.0, 50371.0, 50127.0, 51187.0, 50335.0, 50661.0, 42589.0, 42886.0, 42683.0, 62701.0, 52288.0, 51482.0, 51157.0, 51092.0, 50243.0, 50767.0, 50217.0, 46861.0, 42794.0, 66516.0, 52739.0, 55372.0, 50505.0, 50107.0, 50282.0, 50413.0, 46303.0, 42496.0, 42495.0, 61560.0, 51621.0, 50124.0, 50612.0, 50293.0, 54023.0, 50674.0, 44399.0, 42478.0, 42792.0, 61131.0, 50535.0, 50239.0, 49749.0, 42507.0, 42438.0, 42856.0, 42356.0, 42442.0, 42402.0, 62264.0, 49673.0, 50204.0, 50490.0, 50463.0, 50418.0, 47678.0, 42412.0, 46584.0, 42837.0]
+    samples = 60
+    timesteps_per_second = 19904.062419139747
+[[configurations]]
+additional_projection_bytes = 0
+blas_threads = 8
+execution_orders = [["reference", "projected", "preallocated"], ["preallocated", "reference", "projected"], ["reference", "preallocated", "projected"], ["preallocated", "projected", "reference"], ["projected", "reference", "preallocated"], ["projected", "preallocated", "reference"]]
+fastest = "preallocated"
+hidden_dim = 256
+history_bytes = 2048
+input_dim = 64
+paired_projection_speedup = 0.5321745481578365
+parameter_bytes = 328704
+parameter_count = 82176
+precision = "Float32"
+projected_maximum_error = 2.384185791015625e-7
+projected_speedup = 2.460712363618572
+projected_vs_sequential = 0.5320710406575664
+sequence_length = 1
+sequential_maximum_error = 0.0
+sequential_speedup = 4.624781609195402
+zero_heap = true
+
+    [configurations.preallocated]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [10915.5, 10884.0, 10895.0, 10879.0, 10864.5, 10837.5]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "preallocated"
+    independent_allocated_bytes = 0
+    median_ns = 10875.0
+    memory_bytes = 0
+    minimum_ns = 10789.0
+    p95_ns = 11452.699999999999
+    raw_times_ns = [11171.0, 10942.0, 10917.0, 10914.0, 10932.0, 10873.0, 10830.0, 10872.0, 10950.0, 10904.0, 10915.0, 10905.0, 10863.0, 11171.0, 11725.0, 11166.0, 10820.0, 10834.0, 10840.0, 10828.0, 11220.0, 10958.0, 10896.0, 10915.0, 10913.0, 10842.0, 10823.0, 10894.0, 10825.0, 10858.0, 10863.0, 10885.0, 10877.0, 10876.0, 10860.0, 10859.0, 11439.0, 11793.0, 10904.0, 10881.0, 11234.0, 10974.0, 10949.0, 10874.0, 10901.0, 10855.0, 10839.0, 10850.0, 10822.0, 10855.0, 10853.0, 10833.0, 10842.0, 10816.0, 10848.0, 10825.0, 10789.0, 10795.0, 10868.0, 11713.0]
+    samples = 60
+    timesteps_per_second = 91954.02298850575
+    zero_heap = true
+
+    [configurations.projected]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [20437.0, 20465.0, 20500.5, 20429.5, 20377.0, 20416.5]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "projected"
+    independent_allocated_bytes = 0
+    median_ns = 20439.0
+    memory_bytes = 0
+    minimum_ns = 20313.0
+    p95_ns = 20974.39999999999
+    raw_times_ns = [20606.0, 20447.0, 20427.0, 23718.0, 24524.0, 20413.0, 20334.0, 20452.0, 20410.0, 20369.0, 20686.0, 20494.0, 20444.0, 20458.0, 20426.0, 20524.0, 20349.0, 20475.0, 20385.0, 20472.0, 20609.0, 20497.0, 20488.0, 20440.0, 20440.0, 20475.0, 26057.0, 20515.0, 20504.0, 20830.0, 20467.0, 20423.0, 20404.0, 20421.0, 20414.0, 20436.0, 20791.0, 20469.0, 20360.0, 20462.0, 20625.0, 20445.0, 20405.0, 20355.0, 20369.0, 20530.0, 20336.0, 20313.0, 20385.0, 20345.0, 20548.0, 20423.0, 20428.0, 20438.0, 20384.0, 20394.0, 20410.0, 20351.0, 20400.0, 20429.0]
+    samples = 60
+    timesteps_per_second = 48926.07270414404
+    zero_heap = true
+
+    [configurations.reference]
+    allocations = 11
+    block_allocations = [11, 11, 11, 11, 11, 11]
+    block_medians_ns = [42667.5, 50251.5, 50347.0, 50635.0, 50237.0, 50317.5]
+    block_memory_bytes = [6616, 6616, 6616, 6616, 6616, 6616]
+    implementation = "reference"
+    median_ns = 50294.5
+    memory_bytes = 6616
+    minimum_ns = 42230.0
+    p95_ns = 61774.99999999999
+    raw_times_ns = [61104.0, 51801.0, 48617.0, 42331.0, 42653.0, 42682.0, 81814.0, 42335.0, 42230.0, 42502.0, 61065.0, 61549.0, 66069.0, 51553.0, 50324.0, 50156.0, 50179.0, 46312.0, 42508.0, 42364.0, 60907.0, 52501.0, 50579.0, 50382.0, 50312.0, 50919.0, 43826.0, 42613.0, 42323.0, 42377.0, 61146.0, 52136.0, 50664.0, 50627.0, 50157.0, 54156.0, 50643.0, 44221.0, 42641.0, 42405.0, 61209.0, 52010.0, 50250.0, 50427.0, 50304.0, 50224.0, 43576.0, 42665.0, 42323.0, 42344.0, 66321.0, 52521.0, 50285.0, 50621.0, 50175.0, 52570.0, 50321.0, 50314.0, 50054.0, 49021.0]
+    samples = 60
+    timesteps_per_second = 19882.88977920051
+[[configurations]]
+additional_projection_bytes = 0
+blas_threads = 1
+execution_orders = [["preallocated", "reference", "projected"], ["reference", "preallocated", "projected"], ["preallocated", "projected", "reference"], ["projected", "reference", "preallocated"], ["projected", "preallocated", "reference"], ["reference", "projected", "preallocated"]]
+fastest = "projected"
+hidden_dim = 128
+history_bytes = 525312
+input_dim = 32
+paired_projection_speedup = 1.0601891198701132
+parameter_bytes = 164864
+parameter_count = 20608
+precision = "Float64"
+projected_maximum_error = 6.106226635438361e-16
+projected_speedup = 4.169945842415854
+projected_vs_sequential = 1.0576322131568143
+sequence_length = 512
+sequential_maximum_error = 6.661338147750939e-16
+sequential_speedup = 3.942718263061811
+zero_heap = true
+
+    [configurations.preallocated]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [1.430274e6, 1.4404425e6, 1.44234e6, 1.435852e6, 1.44569e6, 1.4310765e6]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "preallocated"
+    independent_allocated_bytes = 0
+    median_ns = 1.433511e6
+    memory_bytes = 0
+    minimum_ns = 1.424101e6
+    p95_ns = 1.4980952e6
+    raw_times_ns = [1.436892e6, 1.430471e6, 1.432421e6, 1.43234e6, 1.430077e6, 1.429343e6, 1.429971e6, 1.424101e6, 1.425932e6, 1.434942e6, 1.469266e6, 1.458524e6, 1.440759e6, 1.432332e6, 1.440126e6, 1.444472e6, 1.546301e6, 1.428624e6, 1.429652e6, 1.428205e6, 1.432869e6, 1.43211e6, 1.431421e6, 1.44827e6, 1.503305e6, 1.463706e6, 1.47132e6, 1.497821e6, 1.43641e6, 1.427054e6, 1.508125e6, 1.45574e6, 1.438168e6, 1.44642e6, 1.427085e6, 1.42773e6, 1.430412e6, 1.471167e6, 1.433536e6, 1.430357e6, 1.476509e6, 1.435266e6, 1.432369e6, 1.458203e6, 1.470425e6, 1.455504e6, 1.435876e6, 1.470298e6, 1.424944e6, 1.425634e6, 1.444193e6, 1.433552e6, 1.436293e6, 1.430767e6, 1.433486e6, 1.430511e6, 1.42845e6, 1.431386e6, 1.429584e6, 1.429727e6]
+    samples = 60
+    timesteps_per_second = 357165.0304741296
+    zero_heap = true
+
+    [configurations.projected]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [1.365033e6, 1.3557635e6, 1.347648e6, 1.357241e6, 1.3599705e6, 1.354272e6]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "projected"
+    independent_allocated_bytes = 0
+    median_ns = 1.3553965e6
+    memory_bytes = 0
+    minimum_ns = 1.342497e6
+    p95_ns = 1.39090355e6
+    raw_times_ns = [1.372733e6, 1.361507e6, 1.35081e6, 1.390251e6, 1.358451e6, 1.349671e6, 1.368559e6, 1.372381e6, 1.352438e6, 1.407722e6, 1.355274e6, 1.362085e6, 1.356253e6, 1.357267e6, 1.417336e6, 1.356338e6, 1.353796e6, 1.353282e6, 1.350753e6, 1.351291e6, 1.349637e6, 1.348119e6, 1.347312e6, 1.347067e6, 1.346105e6, 1.342497e6, 1.351449e6, 1.350139e6, 1.346003e6, 1.347984e6, 1.403131e6, 1.360399e6, 1.356569e6, 1.355772e6, 1.355519e6, 1.358972e6, 1.357913e6, 1.352168e6, 1.359945e6, 1.35413e6, 1.373779e6, 1.357578e6, 1.376283e6, 1.35256e6, 1.352315e6, 1.39026e6, 1.362345e6, 1.367947e6, 1.352501e6, 1.357596e6, 1.354781e6, 1.363172e6, 1.355032e6, 1.353452e6, 1.359379e6, 1.364774e6, 1.353763e6, 1.34925e6, 1.352115e6, 1.351923e6]
+    samples = 60
+    timesteps_per_second = 377749.2416425747
+    zero_heap = true
+
+    [configurations.reference]
+    allocations = 4099
+    block_allocations = [4099, 4099, 4099, 4099, 4099, 4099]
+    block_medians_ns = [5.6217195e6, 5.6425405e6, 5.6549205e6, 5.707372e6, 5.7015375e6, 5.6058525e6]
+    block_memory_bytes = [2819160, 2819160, 2819160, 2819160, 2819160, 2819160]
+    implementation = "reference"
+    median_ns = 5.65193e6
+    memory_bytes = 2819160
+    minimum_ns = 5.583923e6
+    p95_ns = 5.755404449999999e6
+    raw_times_ns = [5.755101e6, 5.623049e6, 5.59633e6, 5.620453e6, 5.617227e6, 5.612554e6, 5.630708e6, 5.616549e6, 5.622986e6, 5.665893e6, 5.695588e6, 5.604611e6, 5.614629e6, 5.615051e6, 5.59573e6, 5.595407e6, 5.725264e6, 5.931491e6, 5.744227e6, 5.67003e6, 5.678696e6, 5.654809e6, 5.633203e6, 5.615347e6, 5.655032e6, 5.655753e6, 5.589673e6, 5.699376e6, 5.668339e6, 5.649051e6, 5.746997e6, 5.63121e6, 5.615715e6, 5.678333e6, 5.742713e6, 5.64522e6, 5.777318e6, 5.752315e6, 5.736411e6, 5.627071e6, 5.76117e6, 5.685119e6, 5.716215e6, 5.686988e6, 5.683794e6, 5.701086e6, 5.722408e6, 5.703631e6, 5.701989e6, 5.685073e6, 5.703117e6, 5.618695e6, 5.595673e6, 5.583923e6, 5.593967e6, 5.63102e6, 5.6065e6, 5.640775e6, 5.596853e6, 5.605205e6]
+    samples = 60
+    timesteps_per_second = 90588.52462787047
+[[configurations]]
+additional_projection_bytes = 0
+blas_threads = 1
+execution_orders = [["reference", "preallocated", "projected"], ["preallocated", "projected", "reference"], ["projected", "reference", "preallocated"], ["projected", "preallocated", "reference"], ["reference", "projected", "preallocated"], ["preallocated", "reference", "projected"]]
+fastest = "projected"
+hidden_dim = 256
+history_bytes = 1050624
+input_dim = 64
+paired_projection_speedup = 1.0888634485195148
+parameter_bytes = 657408
+parameter_count = 82176
+precision = "Float64"
+projected_maximum_error = 1.2628786905111156e-15
+projected_speedup = 4.018446146224039
+projected_vs_sequential = 1.0877617218371232
+sequence_length = 512
+sequential_maximum_error = 1.0685896612017132e-15
+sequential_speedup = 3.694233824883336
+zero_heap = true
+
+    [configurations.preallocated]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [6.2835305e6, 6.2381375e6, 6.302496e6, 6.3296105e6, 6.2964545e6, 6.2396565e6]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "preallocated"
+    independent_allocated_bytes = 0
+    median_ns = 6.263927e6
+    memory_bytes = 0
+    minimum_ns = 6.225217e6
+    p95_ns = 6.378985399999999e6
+    raw_times_ns = [6.316422e6, 6.306876e6, 6.266997e6, 6.265729e6, 6.300064e6, 6.256191e6, 6.256692e6, 6.253332e6, 6.316001e6, 6.338355e6, 6.263315e6, 6.239518e6, 6.234798e6, 6.237637e6, 6.243735e6, 6.23236e6, 6.238638e6, 6.232692e6, 6.232238e6, 6.414568e6, 6.360591e6, 6.321274e6, 6.313647e6, 6.291345e6, 6.255503e6, 6.267294e6, 6.320756e6, 6.356396e6, 6.227792e6, 6.231985e6, 6.299956e6, 6.301164e6, 6.228428e6, 6.225217e6, 6.342937e6, 6.739197e6, 6.316284e6, 6.347341e6, 6.413744e6, 6.377156e6, 6.325842e6, 6.25798e6, 6.340661e6, 6.281465e6, 6.242718e6, 6.311444e6, 6.264539e6, 6.312313e6, 6.318602e6, 6.240437e6, 6.244206e6, 6.239091e6, 6.25031e6, 6.255954e6, 6.246436e6, 6.236132e6, 6.240222e6, 6.23646e6, 6.239043e6, 6.231364e6]
+    samples = 60
+    timesteps_per_second = 81737.86188759863
+    zero_heap = true
+
+    [configurations.projected]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [5.7497745e6, 5.7501845e6, 5.7603525e6, 5.752339e6, 5.8037395e6, 5.78788e6]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "projected"
+    independent_allocated_bytes = 0
+    median_ns = 5.758547e6
+    memory_bytes = 0
+    minimum_ns = 5.724409e6
+    p95_ns = 5.84833495e6
+    raw_times_ns = [5.775383e6, 5.745679e6, 5.751605e6, 5.729888e6, 5.755005e6, 5.803926e6, 5.745651e6, 5.747944e6, 5.760356e6, 5.731984e6, 5.877689e6, 5.731259e6, 5.787978e6, 5.760413e6, 5.824699e6, 5.757224e6, 5.732894e6, 5.735797e6, 5.743145e6, 5.724409e6, 5.771114e6, 5.768086e6, 5.756897e6, 5.788261e6, 5.736506e6, 5.747641e6, 5.789958e6, 5.743382e6, 5.763808e6, 5.74045e6, 5.755923e6, 5.794524e6, 5.758328e6, 5.750639e6, 5.736375e6, 5.726938e6, 5.758766e6, 5.743924e6, 5.754039e6, 5.744233e6, 5.890183e6, 5.828327e6, 5.79265e6, 5.814829e6, 5.84679e6, 5.772043e6, 5.747973e6, 5.760834e6, 5.777831e6, 5.89833e6, 5.810948e6, 5.79313e6, 5.795779e6, 5.784142e6, 5.758237e6, 5.753027e6, 5.806068e6, 5.747311e6, 5.791618e6, 5.769718e6]
+    samples = 60
+    timesteps_per_second = 88911.31738613924
+    zero_heap = true
+
+    [configurations.reference]
+    allocations = 6147
+    block_allocations = [6147, 6147, 6147, 6147, 6147, 6147]
+    block_medians_ns = [2.3181248e7, 2.310699e7, 2.31500785e7, 2.3127851e7, 2.3187823e7, 2.3117671e7]
+    block_memory_bytes = [5392472, 5392472, 5392472, 5392472, 5392472, 5392472]
+    implementation = "reference"
+    median_ns = 2.3140411e7
+    memory_bytes = 5392472
+    minimum_ns = 2.2974603e7
+    p95_ns = 2.365292995e7
+    raw_times_ns = [2.3443443e7, 2.3062709e7, 2.3009034e7, 2.3049833e7, 2.3325583e7, 2.3198335e7, 2.3172886e7, 2.309047e7, 2.318961e7, 2.3266392e7, 2.354865e7, 2.3144532e7, 2.3191029e7, 2.2974603e7, 2.301598e7, 2.3053969e7, 2.301427e7, 2.3069448e7, 2.3276748e7, 2.3291909e7, 2.3672955e7, 2.3283762e7, 2.3240018e7, 2.3044969e7, 2.3022071e7, 2.3060139e7, 2.3036321e7, 2.3039428e7, 2.3491809e7, 2.3303707e7, 2.3835566e7, 2.3299151e7, 2.3327451e7, 2.3048078e7, 2.3055031e7, 2.3028048e7, 2.3062022e7, 2.313629e7, 2.3306917e7, 2.3119412e7, 2.3972066e7, 2.3284678e7, 2.3074454e7, 2.3015195e7, 2.3012699e7, 2.3090968e7, 2.3071182e7, 2.3651876e7, 2.3452689e7, 2.3310213e7, 2.3558206e7, 2.3066754e7, 2.3085463e7, 2.3013971e7, 2.3037621e7, 2.3149879e7, 2.3535943e7, 2.3218398e7, 2.3216177e7, 2.303203e7]
+    samples = 60
+    timesteps_per_second = 22125.795432069033
+[[configurations]]
+additional_projection_bytes = 0
+blas_threads = 8
+execution_orders = [["preallocated", "projected", "reference"], ["projected", "reference", "preallocated"], ["projected", "preallocated", "reference"], ["reference", "projected", "preallocated"], ["preallocated", "reference", "projected"], ["reference", "preallocated", "projected"]]
+fastest = "projected"
+hidden_dim = 256
+history_bytes = 525312
+input_dim = 64
+paired_projection_speedup = 1.1683787909235819
+parameter_bytes = 328704
+parameter_count = 82176
+precision = "Float32"
+projected_maximum_error = 6.258487701416016e-7
+projected_speedup = 7.601697086795298
+projected_vs_sequential = 1.1689287618217323
+sequence_length = 512
+sequential_maximum_error = 3.5762786865234375e-7
+sequential_speedup = 6.503131187351686
+zero_heap = true
+
+    [configurations.preallocated]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [2.9769e6, 2.9826395e6, 2.970847e6, 2.978014e6, 2.9705515e6, 2.976703e6]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "preallocated"
+    independent_allocated_bytes = 0
+    median_ns = 2.9765865e6
+    memory_bytes = 0
+    minimum_ns = 2.959153e6
+    p95_ns = 3.06657555e6
+    raw_times_ns = [2.987809e6, 2.983181e6, 2.967089e6, 2.984028e6, 2.988935e6, 3.038756e6, 2.970619e6, 2.969117e6, 2.969251e6, 2.959153e6, 2.97787e6, 2.985529e6, 2.987283e6, 2.971155e6, 2.97975e6, 2.976855e6, 2.972512e6, 3.064636e6, 3.103427e6, 3.178654e6, 2.971665e6, 2.969098e6, 2.96513e6, 2.980482e6, 2.961291e6, 2.970508e6, 2.971186e6, 2.967203e6, 2.973878e6, 2.971866e6, 2.971632e6, 2.97992e6, 2.975669e6, 2.976487e6, 2.96825e6, 2.976857e6, 2.988191e6, 2.987727e6, 3.487174e6, 2.979171e6, 2.967746e6, 2.97136e6, 2.969743e6, 2.966126e6, 3.060998e6, 2.966024e6, 2.990803e6, 2.962134e6, 2.976987e6, 3.049607e6, 2.993103e6, 2.978496e6, 2.97157e6, 2.967369e6, 2.976737e6, 2.97749e6, 2.976686e6, 2.97672e6, 2.964502e6, 2.966894e6]
+    samples = 60
+    timesteps_per_second = 172009.11177955018
+    zero_heap = true
+
+    [configurations.projected]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [2.548018e6, 2.571445e6, 2.5425805e6, 2.5407245e6, 2.5631035e6, 2.5432255e6]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "projected"
+    independent_allocated_bytes = 0
+    median_ns = 2.5464225e6
+    memory_bytes = 0
+    minimum_ns = 2.51172e6
+    p95_ns = 2.7224353e6
+    raw_times_ns = [2.551643e6, 2.550745e6, 2.546231e6, 2.538461e6, 2.549805e6, 2.533637e6, 2.543469e6, 2.528827e6, 2.575976e6, 2.888469e6, 2.56673e6, 2.597821e6, 2.602001e6, 2.557518e6, 2.641168e6, 2.546614e6, 2.535086e6, 2.57616e6, 2.638906e6, 2.540823e6, 2.549784e6, 2.569194e6, 2.542405e6, 2.56606e6, 2.546623e6, 2.532974e6, 2.514044e6, 2.542756e6, 2.520278e6, 2.524937e6, 2.856643e6, 2.593477e6, 2.539463e6, 2.541986e6, 2.53231e6, 2.517181e6, 2.536766e6, 2.717849e6, 2.809575e6, 2.521233e6, 2.613353e6, 2.605524e6, 2.596195e6, 2.64634e6, 2.614471e6, 2.530012e6, 2.52037e6, 2.514895e6, 2.51172e6, 2.51469e6, 2.591754e6, 2.536352e6, 2.549068e6, 2.534403e6, 2.530473e6, 2.541656e6, 2.552407e6, 2.548179e6, 2.531544e6, 2.544795e6]
+    samples = 60
+    timesteps_per_second = 201066.39805452552
+    zero_heap = true
+
+    [configurations.reference]
+    allocations = 4099
+    block_allocations = [4099, 4099, 4099, 4099, 4099, 4099]
+    block_medians_ns = [1.93876075e7, 1.93335385e7, 1.94145395e7, 1.92880545e7, 1.93059835e7, 1.93631065e7]
+    block_memory_bytes = [2819160, 2819160, 2819160, 2819160, 2819160, 2819160]
+    implementation = "reference"
+    median_ns = 1.93571325e7
+    memory_bytes = 2819160
+    minimum_ns = 1.9082108e7
+    p95_ns = 1.9634468200000003e7
+    raw_times_ns = [1.9516689e7, 1.9390652e7, 1.9547728e7, 1.9374626e7, 1.917831e7, 1.9368296e7, 1.9087096e7, 1.9384563e7, 1.9459354e7, 1.9516917e7, 1.9358203e7, 1.9292354e7, 1.914623e7, 1.9365787e7, 1.9622056e7, 1.9565151e7, 1.9104484e7, 1.9152921e7, 1.941124e7, 1.9308874e7, 1.9465422e7, 1.9179622e7, 1.9452013e7, 1.9703157e7, 1.9377066e7, 1.9356062e7, 1.9334203e7, 1.9579643e7, 1.9630853e7, 1.9293957e7, 1.9852204e7, 1.9362246e7, 1.9343582e7, 1.9097066e7, 1.9511207e7, 1.92209e7, 1.9232527e7, 1.9122946e7, 1.9487078e7, 1.9082108e7, 1.9235304e7, 1.9218549e7, 1.9353897e7, 1.9310367e7, 1.9576333e7, 1.9315091e7, 1.93016e7, 1.9408912e7, 1.916626e7, 1.921613e7, 1.9354346e7, 1.9320951e7, 1.917547e7, 1.9734735e7, 1.9447795e7, 1.943772e7, 1.9428577e7, 1.9274243e7, 1.9371867e7, 1.9271817e7]
+    samples = 60
+    timesteps_per_second = 26450.19865416533
+[[configurations]]
+additional_projection_bytes = 0
+blas_threads = 8
+execution_orders = [["projected", "reference", "preallocated"], ["projected", "preallocated", "reference"], ["reference", "projected", "preallocated"], ["preallocated", "reference", "projected"], ["reference", "preallocated", "projected"], ["preallocated", "projected", "reference"]]
+fastest = "projected"
+hidden_dim = 128
+history_bytes = 525312
+input_dim = 32
+paired_projection_speedup = 1.133537499175243
+parameter_bytes = 164864
+parameter_count = 20608
+precision = "Float64"
+projected_maximum_error = 6.106226635438361e-16
+projected_speedup = 4.451183677756232
+projected_vs_sequential = 1.1317490088991373
+sequence_length = 512
+sequential_maximum_error = 6.661338147750939e-16
+sequential_speedup = 3.9330130998620794
+zero_heap = true
+
+    [configurations.preallocated]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [1.455357e6, 1.439626e6, 1.4468645e6, 1.439922e6, 1.445127e6, 1.4435065e6]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "preallocated"
+    independent_allocated_bytes = 0
+    median_ns = 1.4439465e6
+    memory_bytes = 0
+    minimum_ns = 1.435703e6
+    p95_ns = 1.4734462e6
+    raw_times_ns = [1.457103e6, 1.450303e6, 1.447567e6, 1.453611e6, 1.490702e6, 1.447068e6, 1.471142e6, 1.446678e6, 1.540404e6, 1.472538e6, 1.44126e6, 1.443698e6, 1.438907e6, 1.439472e6, 1.43978e6, 1.448558e6, 1.436046e6, 1.447893e6, 1.435703e6, 1.43606e6, 1.468278e6, 1.446173e6, 1.442407e6, 1.447348e6, 1.451427e6, 1.442736e6, 1.446707e6, 1.452574e6, 1.441995e6, 1.447022e6, 1.442549e6, 1.440455e6, 1.451377e6, 1.463625e6, 1.441184e6, 1.437954e6, 1.439389e6, 1.438681e6, 1.436286e6, 1.439131e6, 1.533538e6, 1.446848e6, 1.446059e6, 1.441773e6, 1.44345e6, 1.441367e6, 1.441598e6, 1.444195e6, 1.448046e6, 1.446434e6, 1.441294e6, 1.443691e6, 1.444915e6, 1.447368e6, 1.443666e6, 1.443124e6, 1.439993e6, 1.439529e6, 1.444768e6, 1.443347e6]
+    samples = 60
+    timesteps_per_second = 354583.7743988437
+    zero_heap = true
+
+    [configurations.projected]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [1.2774105e6, 1.291787e6, 1.278702e6, 1.27931e6, 1.2726065e6, 1.270509e6]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "projected"
+    independent_allocated_bytes = 0
+    median_ns = 1.275854e6
+    memory_bytes = 0
+    minimum_ns = 1.264397e6
+    p95_ns = 1.3392424499999997e6
+    raw_times_ns = [1.292645e6, 1.275447e6, 1.392983e6, 1.273482e6, 1.279726e6, 1.272637e6, 1.279374e6, 1.272699e6, 1.729856e6, 1.273363e6, 1.311485e6, 1.286081e6, 1.305822e6, 1.283135e6, 1.336414e6, 1.297493e6, 1.268229e6, 1.279036e6, 1.264397e6, 1.300379e6, 1.290565e6, 1.282051e6, 1.323176e6, 1.294414e6, 1.271894e6, 1.273296e6, 1.272081e6, 1.283369e6, 1.268766e6, 1.275353e6, 1.288238e6, 1.282359e6, 1.287522e6, 1.28878e6, 1.276261e6, 1.273498e6, 1.275429e6, 1.327648e6, 1.275355e6, 1.270149e6, 1.278221e6, 1.280923e6, 1.284682e6, 1.616664e6, 1.272249e6, 1.268584e6, 1.27224e6, 1.26956e6, 1.272964e6, 1.267801e6, 1.270675e6, 1.266171e6, 1.276675e6, 1.280344e6, 1.266612e6, 1.270343e6, 1.272631e6, 1.264904e6, 1.268329e6, 1.272722e6]
+    samples = 60
+    timesteps_per_second = 401299.8352476067
+    zero_heap = true
+
+    [configurations.reference]
+    allocations = 4099
+    block_allocations = [4099, 4099, 4099, 4099, 4099, 4099]
+    block_medians_ns = [5.676297e6, 5.662278e6, 5.705777e6, 5.6790605e6, 5.6843475e6, 5.671374e6]
+    block_memory_bytes = [2819160, 2819160, 2819160, 2819160, 2819160, 2819160]
+    implementation = "reference"
+    median_ns = 5.6790605e6
+    memory_bytes = 2819160
+    minimum_ns = 5.614689e6
+    p95_ns = 5.797711850000001e6
+    raw_times_ns = [5.839699e6, 5.76026e6, 5.748334e6, 5.66925e6, 5.650545e6, 5.659926e6, 5.683344e6, 5.756993e6, 5.640458e6, 5.634201e6, 5.779732e6, 5.629637e6, 5.669792e6, 5.737496e6, 5.646184e6, 5.658778e6, 5.647608e6, 5.680019e6, 5.645649e6, 5.665778e6, 5.801927e6, 5.731602e6, 5.706954e6, 5.73616e6, 5.7046e6, 5.6983e6, 5.694312e6, 5.757693e6, 5.660431e6, 5.700031e6, 5.79749e6, 5.679232e6, 5.682312e6, 5.666403e6, 5.742804e6, 5.673663e6, 5.643366e6, 5.705815e6, 5.648751e6, 5.678889e6, 5.917536e6, 5.713348e6, 5.647329e6, 5.740651e6, 5.667761e6, 5.678829e6, 5.674896e6, 5.70621e6, 5.676831e6, 5.689866e6, 5.780348e6, 5.654874e6, 5.662195e6, 5.68769e6, 5.720487e6, 5.629098e6, 5.672992e6, 5.674336e6, 5.614689e6, 5.669756e6]
+    samples = 60
+    timesteps_per_second = 90155.75727710596
+[[configurations]]
+additional_projection_bytes = 0
+blas_threads = 8
+execution_orders = [["projected", "preallocated", "reference"], ["reference", "projected", "preallocated"], ["preallocated", "reference", "projected"], ["reference", "preallocated", "projected"], ["preallocated", "projected", "reference"], ["projected", "reference", "preallocated"]]
+fastest = "projected"
+hidden_dim = 128
+history_bytes = 262656
+input_dim = 32
+paired_projection_speedup = 1.121715163768151
+parameter_bytes = 82432
+parameter_count = 20608
+precision = "Float32"
+projected_maximum_error = 2.682209014892578e-7
+projected_speedup = 8.09368405344269
+projected_vs_sequential = 1.1221270170214308
+sequence_length = 512
+sequential_maximum_error = 2.086162567138672e-7
+sequential_speedup = 7.212805618856348
+zero_heap = true
+
+    [configurations.preallocated]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [665923.5, 668067.0, 663360.5, 671771.0, 663285.0, 664169.5]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "preallocated"
+    independent_allocated_bytes = 0
+    median_ns = 665473.5
+    memory_bytes = 0
+    minimum_ns = 655038.0
+    p95_ns = 703042.45
+    raw_times_ns = [670879.0, 670655.0, 664239.0, 664730.0, 666689.0, 661124.0, 666636.0, 667381.0, 661692.0, 665211.0, 670998.0, 675391.0, 672793.0, 668746.0, 667388.0, 670015.0, 666067.0, 663164.0, 663672.0, 666987.0, 665539.0, 663771.0, 667361.0, 658854.0, 663358.0, 662478.0, 655038.0, 676777.0, 663363.0, 655370.0, 753318.0, 691707.0, 675618.0, 667608.0, 662542.0, 737386.0, 683379.0, 667924.0, 664789.0, 661119.0, 664936.0, 661634.0, 667428.0, 719125.0, 702196.0, 657080.0, 661524.0, 657436.0, 656562.0, 678902.0, 666707.0, 668017.0, 668201.0, 665408.0, 665381.0, 661710.0, 658107.0, 662958.0, 659466.0, 656179.0]
+    samples = 60
+    timesteps_per_second = 769376.9924722773
+    zero_heap = true
+
+    [configurations.projected]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [591771.5, 596295.5, 593813.0, 598157.0, 585743.5, 595941.5]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "projected"
+    independent_allocated_bytes = 0
+    median_ns = 593046.5
+    memory_bytes = 0
+    minimum_ns = 580102.0
+    p95_ns = 654501.3499999999
+    raw_times_ns = [609114.0, 591935.0, 591608.0, 585178.0, 594935.0, 581814.0, 592971.0, 587798.0, 583439.0, 1.12339e6, 895905.0, 631079.0, 590424.0, 599444.0, 588878.0, 592316.0, 695244.0, 604139.0, 588374.0, 593147.0, 602551.0, 603744.0, 594504.0, 601765.0, 584741.0, 593122.0, 583288.0, 608317.0, 583495.0, 586754.0, 603740.0, 611954.0, 601838.0, 599914.0, 592221.0, 596400.0, 589558.0, 602465.0, 582150.0, 590536.0, 586721.0, 587683.0, 596618.0, 584645.0, 580102.0, 604076.0, 584766.0, 590362.0, 580118.0, 581263.0, 604028.0, 605935.0, 601789.0, 593508.0, 589818.0, 594144.0, 591458.0, 652357.0, 588997.0, 597739.0]
+    samples = 60
+    timesteps_per_second = 863338.7095278363
+    zero_heap = true
+
+    [configurations.reference]
+    allocations = 4099
+    block_allocations = [4099, 4099, 4099, 4099, 4099, 4099]
+    block_medians_ns = [4.8118765e6, 4.8388215e6, 4.804036e6, 4.8081245e6, 4.794289e6, 4.7810425e6]
+    block_memory_bytes = [1442392, 1442392, 1442392, 1442392, 1442392, 1442392]
+    implementation = "reference"
+    median_ns = 4.799931e6
+    memory_bytes = 1442392
+    minimum_ns = 4.739967e6
+    p95_ns = 4.9946636e6
+    raw_times_ns = [4.994044e6, 4.833281e6, 4.829088e6, 4.778954e6, 4.793393e6, 4.780628e6, 4.826135e6, 4.797618e6, 4.765041e6, 4.832735e6, 4.850584e6, 5.006436e6, 4.827059e6, 4.91449e6, 4.821917e6, 5.00745e6, 4.773272e6, 4.871837e6, 4.810472e6, 4.786601e6, 4.985089e6, 4.81844e6, 4.802787e6, 4.805285e6, 4.742834e6, 4.779019e6, 4.811676e6, 4.866902e6, 4.800658e6, 4.7548e6, 4.832274e6, 4.795562e6, 4.757493e6, 4.775092e6, 4.820233e6, 4.884006e6, 4.896834e6, 4.759775e6, 5.011124e6, 4.796016e6, 4.868575e6, 4.755134e6, 4.813949e6, 4.786481e6, 4.797962e6, 4.782765e6, 4.8141e6, 4.790616e6, 4.799204e6, 4.77248e6, 4.840371e6, 4.782379e6, 4.798932e6, 4.785765e6, 4.802988e6, 4.761967e6, 4.74431e6, 4.739967e6, 4.76201e6, 4.779706e6]
+    samples = 60
+    timesteps_per_second = 106668.20002204199
+[[configurations]]
+additional_projection_bytes = 0
+blas_threads = 1
+execution_orders = [["reference", "projected", "preallocated"], ["preallocated", "reference", "projected"], ["reference", "preallocated", "projected"], ["preallocated", "projected", "reference"], ["projected", "reference", "preallocated"], ["projected", "preallocated", "reference"]]
+fastest = "projected"
+hidden_dim = 512
+history_bytes = 1050624
+input_dim = 128
+paired_projection_speedup = 1.0786121910030482
+parameter_bytes = 1312768
+parameter_count = 328192
+precision = "Float32"
+projected_maximum_error = 1.4044344425201416e-6
+projected_speedup = 7.321470298831104
+projected_vs_sequential = 1.0772728867747035
+sequence_length = 512
+sequential_maximum_error = 1.1324882507324219e-6
+sequential_speedup = 6.796300536952329
+zero_heap = true
+
+    [configurations.preallocated]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [1.1192073e7, 1.12009115e7, 1.12337085e7, 1.1245281e7, 1.125419e7, 1.1217017e7]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "preallocated"
+    independent_allocated_bytes = 0
+    median_ns = 1.1205464e7
+    memory_bytes = 0
+    minimum_ns = 1.1162622e7
+    p95_ns = 1.138865365e7
+    raw_times_ns = [1.12056e7, 1.1195454e7, 1.1231204e7, 1.1193097e7, 1.1198877e7, 1.1174541e7, 1.1178531e7, 1.1187198e7, 1.1175536e7, 1.1191049e7, 1.1405139e7, 1.1224095e7, 1.1257113e7, 1.1198894e7, 1.1165964e7, 1.1178855e7, 1.1202929e7, 1.1286209e7, 1.1168969e7, 1.1162622e7, 1.1197579e7, 1.1181088e7, 1.118047e7, 1.1188115e7, 1.1177123e7, 1.1269838e7, 1.1579197e7, 1.1364044e7, 1.1290168e7, 1.1285824e7, 1.1187417e7, 1.1241622e7, 1.1261444e7, 1.1387786e7, 1.1192948e7, 1.1451579e7, 1.1179538e7, 1.1210153e7, 1.124894e7, 1.1270498e7, 1.1278298e7, 1.1311148e7, 1.12168e7, 1.1250411e7, 1.1187801e7, 1.1205328e7, 1.1257969e7, 1.1200028e7, 1.1267313e7, 1.1265875e7, 1.1190212e7, 1.117918e7, 1.1191146e7, 1.1172917e7, 1.1371758e7, 1.1272402e7, 1.1268343e7, 1.1242888e7, 1.1260897e7, 1.1181695e7]
+    samples = 60
+    timesteps_per_second = 45691.9945483739
+    zero_heap = true
+
+    [configurations.projected]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [1.0441927e7, 1.03714675e7, 1.03727605e7, 1.04388705e7, 1.0397702e7, 1.04234955e7]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "projected"
+    independent_allocated_bytes = 0
+    median_ns = 1.0401695e7
+    memory_bytes = 0
+    minimum_ns = 1.0354192e7
+    p95_ns = 1.06344349e7
+    raw_times_ns = [1.0487534e7, 1.0528931e7, 1.0461139e7, 1.045588e7, 1.0391707e7, 1.0440335e7, 1.0420618e7, 1.0406213e7, 1.0443519e7, 1.03991e7, 1.059514e7, 1.041113e7, 1.0364708e7, 1.0359554e7, 1.0369706e7, 1.0366969e7, 1.0375892e7, 1.0370236e7, 1.0385648e7, 1.0372699e7, 1.0456067e7, 1.0509468e7, 1.0376959e7, 1.0379489e7, 1.036987e7, 1.0355696e7, 1.0354192e7, 1.0367076e7, 1.0357612e7, 1.0375651e7, 1.040668e7, 1.0425398e7, 1.042863e7, 1.0367926e7, 1.0390166e7, 1.0449111e7, 1.0498653e7, 1.0469189e7, 1.0515638e7, 1.0526247e7, 1.0391114e7, 1.03783e7, 1.040429e7, 1.0382164e7, 1.0363925e7, 1.0422224e7, 1.0379623e7, 1.0705474e7, 1.0786075e7, 1.0442194e7, 1.0449801e7, 1.0476178e7, 1.104697e7, 1.0565707e7, 1.0630696e7, 1.0392656e7, 1.039719e7, 1.039286e7, 1.0380987e7, 1.0368929e7]
+    samples = 60
+    timesteps_per_second = 49222.746869620765
+    zero_heap = true
+
+    [configurations.reference]
+    allocations = 6147
+    block_allocations = [6147, 6147, 6147, 6147, 6147, 6147]
+    block_medians_ns = [7.6153305e7, 7.62953305e7, 7.60856285e7, 7.60342285e7, 7.6180509e7, 7.6209745e7]
+    block_memory_bytes = [5392472, 5392472, 5392472, 5392472, 5392472, 5392472]
+    implementation = "reference"
+    median_ns = 7.6155701e7
+    memory_bytes = 5392472
+    minimum_ns = 7.5342872e7
+    p95_ns = 7.684946e7
+    raw_times_ns = [7.7052218e7, 7.628794e7, 7.7150215e7, 7.6114627e7, 7.5507302e7, 7.6111099e7, 7.6191983e7, 7.5930097e7, 7.5342872e7, 7.6275933e7, 7.6368559e7, 7.626639e7, 7.646415e7, 7.6426058e7, 7.6019366e7, 7.6324271e7, 7.6112109e7, 7.5946579e7, 7.5504953e7, 7.6329387e7, 7.6443951e7, 7.6104371e7, 7.5889211e7, 7.5917857e7, 7.5523202e7, 7.6842893e7, 7.6066886e7, 7.625403e7, 7.6974233e7, 7.6061071e7, 7.634325e7, 7.5926111e7, 7.5616305e7, 7.6562619e7, 7.6142346e7, 7.564976e7, 7.642991e7, 7.6159836e7, 7.5776561e7, 7.5522276e7, 7.6630343e7, 7.5925235e7, 7.5514841e7, 7.6376271e7, 7.606582e7, 7.5420751e7, 7.6597105e7, 7.5758939e7, 7.6295198e7, 7.657633e7, 7.6623119e7, 7.6530642e7, 7.6578003e7, 7.5422583e7, 7.6151566e7, 7.6198706e7, 7.6220784e7, 7.559681e7, 7.6605365e7, 7.6030026e7]
+    samples = 60
+    timesteps_per_second = 6723.068572371227
+[[configurations]]
+additional_projection_bytes = 0
+blas_threads = 8
+execution_orders = [["preallocated", "reference", "projected"], ["reference", "preallocated", "projected"], ["preallocated", "projected", "reference"], ["projected", "reference", "preallocated"], ["projected", "preallocated", "reference"], ["reference", "projected", "preallocated"]]
+fastest = "projected"
+hidden_dim = 512
+history_bytes = 528384
+input_dim = 128
+paired_projection_speedup = 1.1996633769211176
+parameter_bytes = 2625536
+parameter_count = 328192
+precision = "Float64"
+projected_maximum_error = 2.886579864025407e-15
+projected_speedup = 4.598763687536976
+projected_vs_sequential = 1.2022439811090777
+sequence_length = 128
+sequential_maximum_error = 2.55351295663786e-15
+sequential_speedup = 3.8251501024730334
+zero_heap = true
+
+    [configurations.preallocated]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [6.0899885e6, 6.078435e6, 6.078586e6, 6.090468e6, 6.139029e6, 6.085276e6]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "preallocated"
+    independent_allocated_bytes = 0
+    median_ns = 6.0852595e6
+    memory_bytes = 0
+    minimum_ns = 6.049262e6
+    p95_ns = 6.1961375e6
+    raw_times_ns = [6.073062e6, 6.09533e6, 6.102421e6, 6.082213e6, 6.076715e6, 6.091552e6, 6.066527e6, 6.105516e6, 6.103419e6, 6.088425e6, 6.095711e6, 6.10176e6, 6.106377e6, 6.08101e6, 6.07885e6, 6.073483e6, 6.07802e6, 6.077495e6, 6.061534e6, 6.063897e6, 6.082565e6, 6.067614e6, 6.083644e6, 6.07997e6, 6.064304e6, 6.063448e6, 6.077202e6, 6.069497e6, 6.090364e6, 6.100822e6, 6.14328e6, 6.157298e6, 6.113599e6, 6.211385e6, 6.072573e6, 6.070775e6, 6.085593e6, 6.081049e6, 6.095343e6, 6.085549e6, 6.073604e6, 6.066951e6, 6.294407e6, 6.42095e6, 6.078201e6, 6.195335e6, 6.150855e6, 6.151344e6, 6.127203e6, 6.120257e6, 6.085582e6, 6.098422e6, 6.083714e6, 6.099864e6, 6.082407e6, 6.121092e6, 6.08497e6, 6.049262e6, 6.049304e6, 6.090962e6]
+    samples = 60
+    timesteps_per_second = 21034.435754136695
+    zero_heap = true
+
+    [configurations.projected]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [5.056975e6, 5.0437765e6, 5.0864625e6, 5.17795e6, 5.035397e6, 5.149057e6]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "projected"
+    independent_allocated_bytes = 0
+    median_ns = 5.0615845e6
+    memory_bytes = 0
+    minimum_ns = 5.007409e6
+    p95_ns = 5.35415355e6
+    raw_times_ns = [5.149118e6, 5.046325e6, 5.042952e6, 5.023159e6, 5.068646e6, 5.017568e6, 5.115191e6, 5.080449e6, 5.067625e6, 5.020544e6, 6.298299e6, 5.15077e6, 5.02734e6, 5.021276e6, 5.041974e6, 5.04064e6, 5.041449e6, 5.045579e6, 5.053679e6, 5.066977e6, 5.092689e6, 5.372879e6, 5.353168e6, 5.100902e6, 5.059414e6, 5.061884e6, 5.080236e6, 5.047675e6, 5.131004e6, 5.031925e6, 5.323624e6, 5.186296e6, 5.169604e6, 5.21805e6, 5.157703e6, 5.225326e6, 5.247677e6, 5.047389e6, 5.028897e6, 5.03891e6, 5.02002e6, 5.04709e6, 5.052857e6, 5.083396e6, 5.035621e6, 5.074229e6, 5.035173e6, 5.015731e6, 5.016331e6, 5.007409e6, 5.159922e6, 5.175416e6, 5.138192e6, 5.163664e6, 5.046489e6, 5.755752e6, 5.251338e6, 5.059131e6, 5.061285e6, 5.023977e6]
+    samples = 60
+    timesteps_per_second = 25288.523781436426
+    zero_heap = true
+
+    [configurations.reference]
+    allocations = 1539
+    block_allocations = [1539, 1539, 1539, 1539, 1539, 1539]
+    block_medians_ns = [2.3372876e7, 2.31747085e7, 2.3249128e7, 2.32968565e7, 2.3224937e7, 2.33227955e7]
+    block_memory_bytes = [2662488, 2662488, 2662488, 2662488, 2662488, 2662488]
+    implementation = "reference"
+    median_ns = 2.3277031e7
+    memory_bytes = 2662488
+    minimum_ns = 2.3026202e7
+    p95_ns = 2.3947036599999998e7
+    raw_times_ns = [2.4035337e7, 2.3418057e7, 2.3387255e7, 2.3387946e7, 2.3339671e7, 2.3393011e7, 2.327711e7, 2.3358497e7, 2.3220567e7, 2.3167267e7, 2.4023162e7, 2.3240273e7, 2.3158409e7, 2.3143461e7, 2.3103227e7, 2.3191008e7, 2.3532292e7, 2.3299951e7, 2.3143063e7, 2.3031929e7, 2.3789369e7, 2.3480035e7, 2.3325398e7, 2.3123749e7, 2.3172858e7, 2.3152916e7, 2.3149189e7, 2.3170789e7, 2.3557414e7, 2.3426681e7, 2.4122926e7, 2.3363163e7, 2.3479545e7, 2.3153156e7, 2.315428e7, 2.3026202e7, 2.3148758e7, 2.323055e7, 2.3677269e7, 2.3444296e7, 2.3885089e7, 2.3455696e7, 2.3276952e7, 2.322952e7, 2.3317715e7, 2.3174617e7, 2.3220354e7, 2.3108219e7, 2.3057604e7, 2.3138515e7, 2.394303e7, 2.3787849e7, 2.3355896e7, 2.3265439e7, 2.3418821e7, 2.3388595e7, 2.3070478e7, 2.3183296e7, 2.3289695e7, 2.3192346e7]
+    samples = 60
+    timesteps_per_second = 5498.983096254845
+[[configurations]]
+additional_projection_bytes = 0
+blas_threads = 8
+execution_orders = [["reference", "preallocated", "projected"], ["preallocated", "projected", "reference"], ["projected", "reference", "preallocated"], ["projected", "preallocated", "reference"], ["reference", "projected", "preallocated"], ["preallocated", "reference", "projected"]]
+fastest = "preallocated"
+hidden_dim = 256
+history_bytes = 4096
+input_dim = 64
+paired_projection_speedup = 0.8163673193642789
+parameter_bytes = 657408
+parameter_count = 82176
+precision = "Float64"
+projected_maximum_error = 2.220446049250313e-16
+projected_speedup = 2.1292227137311546
+projected_vs_sequential = 0.8174415455448226
+sequence_length = 1
+sequential_maximum_error = 0.0
+sequential_speedup = 2.604740027388788
+zero_heap = true
+
+    [configurations.preallocated]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [22550.0, 22631.5, 22589.5, 27983.0, 22649.5, 22625.0]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "preallocated"
+    independent_allocated_bytes = 0
+    median_ns = 22637.0
+    memory_bytes = 0
+    minimum_ns = 22499.0
+    p95_ns = 29761.249999999996
+    raw_times_ns = [22859.0, 22584.0, 22531.0, 22550.0, 22527.0, 22565.0, 22550.0, 22499.0, 22519.0, 22585.0, 22588.0, 22599.0, 22671.0, 22664.0, 22691.0, 22591.0, 22550.0, 22593.0, 28177.0, 22668.0, 22762.0, 22640.0, 22544.0, 22581.0, 22634.0, 22511.0, 22576.0, 22584.0, 22595.0, 26275.0, 36207.0, 30564.0, 29719.0, 22642.0, 22646.0, 22673.0, 30662.0, 29030.0, 26936.0, 22589.0, 23019.0, 22708.0, 22659.0, 22619.0, 22647.0, 22616.0, 22640.0, 22671.0, 22652.0, 22571.0, 22729.0, 22685.0, 22610.0, 22605.0, 22580.0, 22694.0, 22559.0, 22640.0, 22605.0, 22662.0]
+    samples = 60
+    timesteps_per_second = 44175.46494676857
+    zero_heap = true
+
+    [configurations.projected]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [27674.0, 28662.0, 27668.0, 27712.0, 27608.0, 27717.0]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "projected"
+    independent_allocated_bytes = 0
+    median_ns = 27692.5
+    memory_bytes = 0
+    minimum_ns = 27531.0
+    p95_ns = 34590.0
+    raw_times_ns = [28011.0, 27698.0, 27679.0, 27659.0, 27684.0, 27669.0, 27622.0, 27661.0, 27685.0, 27536.0, 28732.0, 28709.0, 28700.0, 28625.0, 28674.0, 28636.0, 28552.0, 28650.0, 28609.0, 28712.0, 31697.0, 27890.0, 27689.0, 27687.0, 27663.0, 27673.0, 27583.0, 27531.0, 27570.0, 27561.0, 34549.0, 45754.0, 75262.0, 27653.0, 27576.0, 27749.0, 27713.0, 27711.0, 27698.0, 27644.0, 27940.0, 35369.0, 27696.0, 27571.0, 27623.0, 27595.0, 27571.0, 27620.0, 27584.0, 27596.0, 28026.0, 27765.0, 27658.0, 27665.0, 27810.0, 27723.0, 27659.0, 27762.0, 27711.0, 27668.0]
+    samples = 60
+    timesteps_per_second = 36110.86034124763
+    zero_heap = true
+
+    [configurations.reference]
+    allocations = 15
+    block_allocations = [15, 15, 15, 15, 15, 15]
+    block_medians_ns = [58315.0, 56072.0, 58953.5, 58786.0, 68642.0, 64476.5]
+    block_memory_bytes = [12664, 12664, 12664, 12664, 12664, 12664]
+    implementation = "reference"
+    median_ns = 58963.5
+    memory_bytes = 12664
+    minimum_ns = 55298.0
+    p95_ns = 106045.25
+    raw_times_ns = [319678.0, 59375.0, 58552.0, 57896.0, 58270.0, 58360.0, 57825.0, 58043.0, 57747.0, 60547.0, 105999.0, 72515.0, 60595.0, 55298.0, 56059.0, 55735.0, 55561.0, 56085.0, 55355.0, 56127.0, 106924.0, 70337.0, 59692.0, 57630.0, 58215.0, 56587.0, 61635.0, 55778.0, 69900.0, 55435.0, 105198.0, 67102.0, 58102.0, 57647.0, 58168.0, 59404.0, 61231.0, 63643.0, 57538.0, 56573.0, 105326.0, 70198.0, 68591.0, 84228.0, 85296.0, 68693.0, 66760.0, 60568.0, 55463.0, 55580.0, 108298.0, 70378.0, 68442.0, 68311.0, 72885.0, 60642.0, 55484.0, 55753.0, 55644.0, 55508.0]
+    samples = 60
+    timesteps_per_second = 16959.644525850737
+[[configurations]]
+additional_projection_bytes = 0
+blas_threads = 8
+execution_orders = [["preallocated", "projected", "reference"], ["projected", "reference", "preallocated"], ["projected", "preallocated", "reference"], ["reference", "projected", "preallocated"], ["preallocated", "reference", "projected"], ["reference", "preallocated", "projected"]]
+fastest = "projected"
+hidden_dim = 256
+history_bytes = 1050624
+input_dim = 64
+paired_projection_speedup = 1.1471312549552426
+parameter_bytes = 657408
+parameter_count = 82176
+precision = "Float64"
+projected_maximum_error = 1.2628786905111156e-15
+projected_speedup = 4.216004371748079
+projected_vs_sequential = 1.1446012192765285
+sequence_length = 512
+sequential_maximum_error = 1.0685896612017132e-15
+sequential_speedup = 3.6833827369264043
+zero_heap = true
+
+    [configurations.preallocated]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [6.264892e6, 6.300454e6, 6.331616e6, 6.256378e6, 6.316297e6, 6.269488e6]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "preallocated"
+    independent_allocated_bytes = 0
+    median_ns = 6.2783895e6
+    memory_bytes = 0
+    minimum_ns = 6.237988e6
+    p95_ns = 6.5332743e6
+    raw_times_ns = [6.284502e6, 6.256857e6, 6.263631e6, 6.280554e6, 6.273551e6, 6.255875e6, 6.252952e6, 6.266153e6, 6.249538e6, 6.276225e6, 6.729873e6, 6.330473e6, 6.321917e6, 6.320273e6, 6.337263e6, 6.264549e6, 6.248301e6, 6.265681e6, 6.280635e6, 6.261511e6, 6.770722e6, 6.258858e6, 6.275891e6, 6.374834e6, 6.270573e6, 6.522927e6, 6.327914e6, 6.315876e6, 6.335318e6, 6.392436e6, 6.303244e6, 6.258486e6, 6.24758e6, 6.261815e6, 6.263463e6, 6.250919e6, 6.25427e6, 6.244185e6, 6.249831e6, 6.426823e6, 6.384894e6, 6.345738e6, 6.330037e6, 6.253075e6, 6.310939e6, 6.288341e6, 6.300458e6, 6.298405e6, 6.321655e6, 6.340634e6, 6.282316e6, 6.254152e6, 6.257471e6, 6.26092e6, 6.237988e6, 6.266343e6, 6.287994e6, 6.461081e6, 6.750733e6, 6.272633e6]
+    samples = 60
+    timesteps_per_second = 81549.57573116482
+    zero_heap = true
+
+    [configurations.projected]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [5.467107e6, 5.4592785e6, 5.4674165e6, 5.501574e6, 5.5003815e6, 5.572687e6]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "projected"
+    independent_allocated_bytes = 0
+    median_ns = 5.48522e6
+    memory_bytes = 0
+    minimum_ns = 5.40517e6
+    p95_ns = 5.7525908e6
+    raw_times_ns = [5.449271e6, 5.440097e6, 5.419456e6, 5.459159e6, 5.40517e6, 6.035709e6, 5.618927e6, 5.503071e6, 5.475055e6, 5.605995e6, 5.507544e6, 5.492113e6, 5.463477e6, 5.48516e6, 5.462535e6, 5.431788e6, 5.456022e6, 5.425058e6, 5.438522e6, 5.435702e6, 5.903766e6, 5.467271e6, 5.467562e6, 5.505857e6, 5.467862e6, 5.59059e6, 5.451975e6, 5.466926e6, 5.440722e6, 5.429719e6, 5.591749e6, 5.579643e6, 5.557014e6, 5.537191e6, 5.447571e6, 5.465957e6, 5.431565e6, 5.455232e6, 5.443002e6, 5.636156e6, 5.434971e6, 5.433546e6, 5.41772e6, 5.450572e6, 5.572607e6, 5.748565e6, 5.57438e6, 5.48528e6, 5.515483e6, 5.829081e6, 5.613882e6, 5.586785e6, 5.588874e6, 5.717425e6, 5.550168e6, 5.586415e6, 5.552607e6, 5.537728e6, 5.557313e6, 5.558959e6]
+    samples = 60
+    timesteps_per_second = 93341.74381337485
+    zero_heap = true
+
+    [configurations.reference]
+    allocations = 6147
+    block_allocations = [6147, 6147, 6147, 6147, 6147, 6147]
+    block_medians_ns = [2.31800635e7, 2.3154605e7, 2.304518e7, 2.3161185e7, 2.3073731e7, 2.3082231e7]
+    block_memory_bytes = [5392472, 5392472, 5392472, 5392472, 5392472, 5392472]
+    implementation = "reference"
+    median_ns = 2.31257115e7
+    memory_bytes = 5392472
+    minimum_ns = 2.293793e7
+    p95_ns = 2.360992155e7
+    raw_times_ns = [2.3626747e7, 2.3243057e7, 2.3078052e7, 2.3001055e7, 2.3015156e7, 2.301024e7, 2.3122218e7, 2.3334998e7, 2.3237909e7, 2.3351857e7, 2.3891081e7, 2.3240906e7, 2.3288651e7, 2.3254297e7, 2.3609036e7, 2.3054054e7, 2.3005272e7, 2.3068304e7, 2.3061313e7, 2.298956e7, 2.3911702e7, 2.3257528e7, 2.3344845e7, 2.3093301e7, 2.3177602e7, 2.2988235e7, 2.2978494e7, 2.2997059e7, 2.2990309e7, 2.293793e7, 2.3558077e7, 2.3382894e7, 2.3218306e7, 2.314565e7, 2.3079893e7, 2.3136021e7, 2.3018097e7, 2.3139057e7, 2.3374158e7, 2.317672e7, 2.3504264e7, 2.3062436e7, 2.3085026e7, 2.3554002e7, 2.3233405e7, 2.3129205e7, 2.2993845e7, 2.2963201e7, 2.2972882e7, 2.2949124e7, 2.3503538e7, 2.3073742e7, 2.309072e7, 2.3014217e7, 2.3193656e7, 2.343453e7, 2.3283488e7, 2.2975952e7, 2.2963392e7, 2.2947503e7]
+    samples = 60
+    timesteps_per_second = 22139.859350922026
+[[configurations]]
+additional_projection_bytes = 0
+blas_threads = 1
+execution_orders = [["projected", "reference", "preallocated"], ["projected", "preallocated", "reference"], ["reference", "projected", "preallocated"], ["preallocated", "reference", "projected"], ["reference", "preallocated", "projected"], ["preallocated", "projected", "reference"]]
+fastest = "preallocated"
+hidden_dim = 128
+history_bytes = 1024
+input_dim = 32
+paired_projection_speedup = 0.5351417852839808
+parameter_bytes = 82432
+parameter_count = 20608
+precision = "Float32"
+projected_maximum_error = 7.450580596923828e-8
+projected_speedup = 2.450935029882398
+projected_vs_sequential = 0.6229034123770966
+sequence_length = 1
+sequential_maximum_error = 0.0
+sequential_speedup = 3.9346951408232744
+zero_heap = true
+
+    [configurations.preallocated]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [3262.0, 2751.5, 3255.5, 2773.0, 3241.5, 2751.0]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "preallocated"
+    independent_allocated_bytes = 0
+    median_ns = 3231.0
+    memory_bytes = 0
+    minimum_ns = 2731.0
+    p95_ns = 3338.8999999999996
+    raw_times_ns = [3413.0, 3394.0, 3336.0, 3258.0, 3258.0, 3289.0, 3260.0, 3257.0, 3264.0, 3237.0, 2782.0, 2783.0, 2806.0, 2805.0, 2760.0, 2743.0, 2734.0, 2740.0, 2742.0, 2731.0, 3317.0, 3265.0, 3264.0, 3260.0, 3250.0, 3266.0, 3233.0, 3249.0, 3251.0, 3244.0, 3273.0, 3433.0, 3047.0, 2782.0, 2844.0, 2764.0, 2749.0, 2745.0, 2750.0, 2748.0, 3329.0, 3292.0, 3321.0, 3237.0, 3255.0, 3229.0, 3236.0, 3234.0, 3246.0, 3223.0, 2830.0, 2774.0, 2753.0, 2749.0, 2733.0, 2742.0, 2766.0, 2735.0, 2754.0, 2745.0]
+    samples = 60
+    timesteps_per_second = 309501.70225936244
+    zero_heap = true
+
+    [configurations.projected]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [5143.0, 5639.5, 6132.5, 5161.0, 5202.0, 5161.5]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "projected"
+    independent_allocated_bytes = 0
+    median_ns = 5187.0
+    memory_bytes = 0
+    minimum_ns = 5099.0
+    p95_ns = 6198.55
+    raw_times_ns = [5228.0, 5302.0, 5158.0, 5157.0, 5162.0, 5129.0, 5112.0, 5121.0, 5114.0, 5114.0, 6359.0, 6209.0, 6143.0, 6151.0, 6090.0, 5138.0, 5142.0, 5119.0, 5128.0, 5189.0, 6411.0, 6198.0, 6089.0, 6086.0, 6140.0, 6138.0, 6183.0, 6063.0, 6048.0, 6127.0, 5297.0, 5325.0, 5187.0, 5132.0, 5207.0, 5162.0, 5146.0, 5133.0, 5117.0, 5160.0, 6145.0, 5768.0, 5221.0, 5208.0, 5180.0, 5159.0, 5196.0, 5167.0, 5217.0, 5120.0, 5256.0, 5259.0, 5169.0, 5187.0, 5162.0, 5126.0, 5110.0, 5161.0, 5099.0, 5133.0]
+    samples = 60
+    timesteps_per_second = 192789.666473877
+    zero_heap = true
+
+    [configurations.reference]
+    allocations = 10
+    block_allocations = [10, 10, 10, 10, 10, 10]
+    block_medians_ns = [12767.5, 12731.5, 12741.0, 12680.0, 12669.5, 12660.5]
+    block_memory_bytes = [3440, 3440, 3440, 3440, 3440, 3440]
+    implementation = "reference"
+    median_ns = 12713.0
+    memory_bytes = 3440
+    minimum_ns = 11102.0
+    p95_ns = 17524.05
+    raw_times_ns = [17522.0, 11576.0, 11362.0, 12770.0, 12781.0, 12752.0, 12917.0, 12699.0, 13250.0, 12765.0, 17682.0, 11209.0, 11469.0, 12657.0, 12716.0, 13038.0, 12747.0, 12774.0, 12710.0, 12880.0, 17983.0, 11281.0, 11402.0, 12745.0, 12613.0, 12703.0, 12737.0, 13027.0, 12756.0, 12882.0, 16995.0, 11190.0, 11102.0, 12784.0, 12667.0, 12693.0, 12794.0, 12801.0, 12591.0, 12620.0, 17238.0, 11276.0, 11163.0, 12727.0, 12617.0, 12594.0, 12850.0, 12719.0, 12705.0, 12634.0, 17563.0, 11178.0, 11908.0, 12638.0, 12654.0, 12674.0, 12649.0, 13010.0, 12667.0, 12738.0]
+    samples = 60
+    timesteps_per_second = 78659.63973884999
+[[configurations]]
+additional_projection_bytes = 0
+blas_threads = 8
+execution_orders = [["projected", "preallocated", "reference"], ["reference", "projected", "preallocated"], ["preallocated", "reference", "projected"], ["reference", "preallocated", "projected"], ["preallocated", "projected", "reference"], ["projected", "reference", "preallocated"]]
+fastest = "projected"
+hidden_dim = 256
+history_bytes = 264192
+input_dim = 64
+paired_projection_speedup = 1.121088583732603
+parameter_bytes = 657408
+parameter_count = 82176
+precision = "Float64"
+projected_maximum_error = 1.2212453270876722e-15
+projected_speedup = 4.138844192208267
+projected_vs_sequential = 1.1215706718117113
+sequence_length = 128
+sequential_maximum_error = 8.465450562766819e-16
+sequential_speedup = 3.6902214869105396
+zero_heap = true
+
+    [configurations.preallocated]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [1.597324e6, 1.5675455e6, 1.560044e6, 1.563893e6, 1.5651715e6, 1.562263e6]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "preallocated"
+    independent_allocated_bytes = 0
+    median_ns = 1.5651715e6
+    memory_bytes = 0
+    minimum_ns = 1.549416e6
+    p95_ns = 1.6197622e6
+    raw_times_ns = [1.655999e6, 1.561602e6, 1.927504e6, 1.617855e6, 1.717478e6, 1.606433e6, 1.588215e6, 1.569801e6, 1.561605e6, 1.558001e6, 1.585478e6, 1.571483e6, 1.578093e6, 1.590516e6, 1.56717e6, 1.55995e6, 1.561158e6, 1.567921e6, 1.566942e6, 1.560084e6, 1.559985e6, 1.558907e6, 1.556863e6, 1.565378e6, 1.579324e6, 1.561217e6, 1.557461e6, 1.556627e6, 1.564024e6, 1.560103e6, 1.569978e6, 1.564249e6, 1.563537e6, 1.570999e6, 1.561148e6, 1.558797e6, 1.566127e6, 1.557945e6, 1.574761e6, 1.561205e6, 1.578694e6, 1.565293e6, 1.568055e6, 1.568867e6, 1.573263e6, 1.560723e6, 1.559439e6, 1.56505e6, 1.55952e6, 1.556199e6, 1.580634e6, 1.581906e6, 1.583967e6, 1.568645e6, 1.569177e6, 1.555881e6, 1.552767e6, 1.555773e6, 1.549416e6, 1.553264e6]
+    samples = 60
+    timesteps_per_second = 81780.1755270908
+    zero_heap = true
+
+    [configurations.projected]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [1.3865215e6, 1.4008245e6, 1.3889765e6, 1.4046775e6, 1.366447e6, 1.4125455e6]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "projected"
+    independent_allocated_bytes = 0
+    median_ns = 1.3955175e6
+    memory_bytes = 0
+    minimum_ns = 1.359043e6
+    p95_ns = 1.5294153499999999e6
+    raw_times_ns = [1.392542e6, 1.380501e6, 1.395433e6, 1.395529e6, 1.374247e6, 1.3762e6, 1.379402e6, 1.372976e6, 2.261412e6, 1.409891e6, 1.452105e6, 1.408995e6, 1.403091e6, 1.417116e6, 1.424873e6, 1.392382e6, 1.395506e6, 1.398558e6, 1.393502e6, 1.397972e6, 1.391316e6, 1.383345e6, 1.578398e6, 1.39349e6, 1.378824e6, 1.386637e6, 1.48629e6, 1.392732e6, 1.365963e6, 1.364716e6, 1.421815e6, 1.429957e6, 1.404554e6, 1.404801e6, 1.455169e6, 1.492071e6, 1.404087e6, 1.385977e6, 1.3716e6, 1.3674e6, 1.361045e6, 1.365007e6, 1.382983e6, 1.359043e6, 1.379882e6, 1.368601e6, 1.360585e6, 1.365786e6, 1.367108e6, 1.527238e6, 1.418535e6, 1.415067e6, 1.421177e6, 1.410024e6, 1.40886e6, 1.570785e6, 1.429989e6, 1.40127e6, 1.405155e6, 1.402933e6]
+    samples = 60
+    timesteps_per_second = 91722.2464067989
+    zero_heap = true
+
+    [configurations.reference]
+    allocations = 1539
+    block_allocations = [1539, 1539, 1539, 1539, 1539, 1539]
+    block_medians_ns = [5.771212e6, 5.766656e6, 5.786706e6, 5.8048265e6, 5.7984215e6, 5.7714705e6]
+    block_memory_bytes = [1349720, 1349720, 1349720, 1349720, 1349720, 1349720]
+    implementation = "reference"
+    median_ns = 5.7758295e6
+    memory_bytes = 1349720
+    minimum_ns = 5.738155e6
+    p95_ns = 6.21349565e6
+    raw_times_ns = [6.172845e6, 5.818035e6, 5.852566e6, 5.771552e6, 5.774989e6, 5.770872e6, 5.76843e6, 5.755799e6, 5.753217e6, 5.763421e6, 6.278417e6, 5.800815e6, 5.779156e6, 5.812386e6, 5.764538e6, 5.768774e6, 5.762264e6, 5.74502e6, 5.751346e6, 5.748345e6, 6.218695e6, 5.813012e6, 5.825417e6, 5.776267e6, 5.815116e6, 5.758723e6, 5.797145e6, 5.757169e6, 5.738155e6, 5.751522e6, 6.354215e6, 6.022087e6, 5.985873e6, 5.784912e6, 5.835986e6, 5.772019e6, 5.824741e6, 5.752201e6, 5.742256e6, 5.754635e6, 6.213222e6, 5.805222e6, 5.791621e6, 5.765441e6, 5.825062e6, 5.901106e6, 5.956687e6, 5.788596e6, 5.761726e6, 5.778605e6, 6.134367e6, 5.780666e6, 5.780707e6, 5.77338e6, 5.755941e6, 5.775392e6, 5.769561e6, 5.755844e6, 5.749712e6, 5.753719e6]
+    samples = 60
+    timesteps_per_second = 22161.318993228593
+[[configurations]]
+additional_projection_bytes = 0
+blas_threads = 1
+execution_orders = [["reference", "projected", "preallocated"], ["preallocated", "reference", "projected"], ["reference", "preallocated", "projected"], ["preallocated", "projected", "reference"], ["projected", "reference", "preallocated"], ["projected", "preallocated", "reference"]]
+fastest = "projected"
+hidden_dim = 128
+history_bytes = 132096
+input_dim = 32
+paired_projection_speedup = 1.0620669311620414
+parameter_bytes = 164864
+parameter_count = 20608
+precision = "Float64"
+projected_maximum_error = 6.938893903907228e-16
+projected_speedup = 4.189931912010733
+projected_vs_sequential = 1.0618057887364154
+sequence_length = 128
+sequential_maximum_error = 5.551115123125783e-16
+sequential_speedup = 3.9460435763840516
+zero_heap = true
+
+    [configurations.preallocated]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [361209.0, 356818.5, 360443.5, 357338.0, 362845.0, 356666.0]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "preallocated"
+    independent_allocated_bytes = 0
+    median_ns = 358910.0
+    memory_bytes = 0
+    minimum_ns = 354287.0
+    p95_ns = 389843.75
+    raw_times_ns = [371272.0, 361522.0, 359370.0, 359666.0, 357430.0, 389808.0, 390523.0, 356122.0, 360896.0, 432227.0, 355500.0, 357078.0, 359170.0, 354616.0, 358854.0, 356559.0, 364999.0, 358931.0, 354734.0, 354868.0, 367115.0, 367351.0, 360124.0, 360763.0, 362316.0, 359082.0, 359759.0, 361108.0, 359361.0, 358359.0, 363163.0, 358171.0, 356505.0, 359222.0, 355145.0, 354287.0, 358687.0, 354859.0, 354796.0, 358889.0, 392236.0, 364089.0, 381462.0, 358563.0, 359237.0, 371324.0, 358624.0, 358445.0, 363838.0, 361852.0, 356113.0, 360301.0, 354897.0, 357953.0, 357126.0, 355320.0, 358036.0, 356206.0, 355265.0, 358000.0]
+    samples = 60
+    timesteps_per_second = 356635.36819815554
+    zero_heap = true
+
+    [configurations.projected]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [341533.0, 338085.0, 334865.5, 330600.5, 340213.0, 341442.0]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "projected"
+    independent_allocated_bytes = 0
+    median_ns = 338018.5
+    memory_bytes = 0
+    minimum_ns = 329159.0
+    p95_ns = 367399.05
+    raw_times_ns = [342983.0, 347518.0, 393607.0, 340083.0, 353052.0, 336459.0, 334223.0, 338879.0, 343771.0, 336262.0, 342459.0, 342456.0, 338042.0, 340801.0, 336159.0, 335527.0, 339742.0, 335633.0, 334923.0, 338128.0, 342230.0, 345093.0, 338232.0, 335255.0, 335373.0, 332525.0, 333616.0, 334476.0, 331201.0, 332891.0, 334596.0, 331038.0, 329159.0, 334646.0, 329765.0, 329735.0, 334206.0, 329660.0, 330163.0, 334642.0, 343670.0, 352287.0, 339231.0, 340657.0, 339769.0, 335940.0, 338316.0, 343806.0, 335264.0, 369015.0, 349037.0, 344590.0, 337995.0, 336345.0, 371610.0, 335645.0, 349489.0, 367314.0, 336135.0, 338294.0]
+    samples = 60
+    timesteps_per_second = 378677.49842094444
+    zero_heap = true
+
+    [configurations.reference]
+    allocations = 1027
+    block_allocations = [1027, 1027, 1027, 1027, 1027, 1027]
+    block_medians_ns = [1.4422155e6, 1.408898e6, 1.4149115e6, 1.4190865e6, 1.448647e6, 1.408824e6]
+    block_memory_bytes = [705624, 705624, 705624, 705624, 705624, 705624]
+    implementation = "reference"
+    median_ns = 1.4162745e6
+    memory_bytes = 705624
+    minimum_ns = 1.396887e6
+    p95_ns = 1.5114932499999998e6
+    raw_times_ns = [1.80098e6, 1.448107e6, 1.450392e6, 1.443167e6, 1.441264e6, 1.47598e6, 1.415214e6, 1.422247e6, 1.396986e6, 1.431995e6, 1.493186e6, 1.414666e6, 1.407753e6, 1.401146e6, 1.410043e6, 1.411064e6, 1.403899e6, 1.400414e6, 1.396887e6, 1.413216e6, 1.499595e6, 1.43351e6, 1.417957e6, 1.410805e6, 1.412004e6, 1.415289e6, 1.414534e6, 1.49639e6, 1.413027e6, 1.411792e6, 1.471924e6, 1.412674e6, 1.404954e6, 1.424047e6, 1.420971e6, 1.417202e6, 1.404897e6, 1.440307e6, 1.428447e6, 1.398504e6, 1.56257e6, 1.465932e6, 1.46324e6, 1.508805e6, 1.432267e6, 1.570764e6, 1.415881e6, 1.40623e6, 1.416668e6, 1.434054e6, 1.500374e6, 1.413141e6, 1.397787e6, 1.406859e6, 1.421396e6, 1.426289e6, 1.410248e6, 1.405986e6, 1.4074e6, 1.397177e6]
+    samples = 60
+    timesteps_per_second = 90377.95992231731
+[[configurations]]
+additional_projection_bytes = 0
+blas_threads = 8
+execution_orders = [["preallocated", "reference", "projected"], ["reference", "preallocated", "projected"], ["preallocated", "projected", "reference"], ["projected", "reference", "preallocated"], ["projected", "preallocated", "reference"], ["reference", "projected", "preallocated"]]
+fastest = "projected"
+hidden_dim = 256
+history_bytes = 132096
+input_dim = 64
+paired_projection_speedup = 1.1024583608118042
+parameter_bytes = 328704
+parameter_count = 82176
+precision = "Float32"
+projected_maximum_error = 5.662441253662109e-7
+projected_speedup = 7.227686617490839
+projected_vs_sequential = 1.1030208221434454
+sequence_length = 128
+sequential_maximum_error = 3.725290298461914e-7
+sequential_speedup = 6.552629354218024
+zero_heap = true
+
+    [configurations.preallocated]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [742699.0, 737894.5, 730639.0, 746650.5, 730781.5, 745001.5]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "preallocated"
+    independent_allocated_bytes = 0
+    median_ns = 739297.5
+    memory_bytes = 0
+    minimum_ns = 719618.0
+    p95_ns = 763977.2999999999
+    raw_times_ns = [753505.0, 742688.0, 741027.0, 742917.0, 738823.0, 740762.0, 742710.0, 744705.0, 742745.0, 736141.0, 757840.0, 767840.0, 742118.0, 737571.0, 744554.0, 738218.0, 733981.0, 732916.0, 731719.0, 732094.0, 729930.0, 732429.0, 785133.0, 730785.0, 725803.0, 733410.0, 730493.0, 730091.0, 726982.0, 740407.0, 762772.0, 754554.0, 753999.0, 739302.0, 737188.0, 739293.0, 759445.0, 730476.0, 763774.0, 737517.0, 734471.0, 727998.0, 732719.0, 731324.0, 792532.0, 727472.0, 735379.0, 730239.0, 725517.0, 719618.0, 750422.0, 750032.0, 746766.0, 744499.0, 740427.0, 745007.0, 744996.0, 749015.0, 734305.0, 740239.0]
+    samples = 60
+    timesteps_per_second = 173137.3364579212
+    zero_heap = true
+
+    [configurations.projected]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [681023.5, 682612.0, 673103.5, 656486.5, 655789.5, 656459.0]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "projected"
+    independent_allocated_bytes = 0
+    median_ns = 670248.0
+    memory_bytes = 0
+    minimum_ns = 642176.0
+    p95_ns = 704815.7999999999
+    raw_times_ns = [693654.0, 704183.0, 681060.0, 682719.0, 666518.0, 679719.0, 684594.0, 680987.0, 664733.0, 669813.0, 694725.0, 691650.0, 676035.0, 690836.0, 681513.0, 690148.0, 670107.0, 680314.0, 671305.0, 683711.0, 673079.0, 687509.0, 668206.0, 683455.0, 667787.0, 679245.0, 673128.0, 685605.0, 670389.0, 672892.0, 665976.0, 665717.0, 691817.0, 655176.0, 657797.0, 644653.0, 652134.0, 722964.0, 652542.0, 642176.0, 662561.0, 677534.0, 662641.0, 647797.0, 647816.0, 887108.0, 652634.0, 658945.0, 646500.0, 646193.0, 716839.0, 671451.0, 663158.0, 649645.0, 656246.0, 665840.0, 654688.0, 650656.0, 656672.0, 645497.0]
+    samples = 60
+    timesteps_per_second = 190974.08720354256
+    zero_heap = true
+
+    [configurations.reference]
+    allocations = 1027
+    block_allocations = [1027, 1027, 1027, 1027, 1027, 1027]
+    block_medians_ns = [4.836096e6, 4.862619e6, 4.809946e6, 4.876771e6, 4.8580405e6, 4.8207285e6]
+    block_memory_bytes = [705624, 705624, 705624, 705624, 705624, 705624]
+    implementation = "reference"
+    median_ns = 4.8443425e6
+    memory_bytes = 705624
+    minimum_ns = 4.741362e6
+    p95_ns = 5.02377195e6
+    raw_times_ns = [5.023284e6, 4.987405e6, 4.864063e6, 4.752094e6, 4.796083e6, 4.885708e6, 4.808129e6, 4.774122e6, 4.944413e6, 4.768966e6, 4.847447e6, 4.85804e6, 4.831904e6, 5.136962e6, 4.860205e6, 4.865033e6, 4.812055e6, 4.881401e6, 5.045787e6, 5.033043e6, 4.840008e6, 4.758831e6, 4.837388e6, 4.843557e6, 4.742546e6, 4.782504e6, 4.845905e6, 4.933758e6, 4.741362e6, 4.748825e6, 4.896904e6, 4.776468e6, 4.945728e6, 4.952517e6, 4.83536e6, 4.786125e6, 4.856638e6, 4.940736e6, 4.907613e6, 4.840369e6, 4.877111e6, 4.843177e6, 4.773315e6, 4.761859e6, 4.872904e6, 4.979008e6, 4.816271e6, 4.792563e6, 4.880964e6, 4.945824e6, 4.836613e6, 4.769111e6, 4.754798e6, 4.792441e6, 4.852923e6, 4.911565e6, 4.804844e6, 4.934094e6, 4.845128e6, 4.770979e6]
+    samples = 60
+    timesteps_per_second = 26422.57437412817
+[[configurations]]
+additional_projection_bytes = 0
+blas_threads = 1
+execution_orders = [["reference", "preallocated", "projected"], ["preallocated", "projected", "reference"], ["projected", "reference", "preallocated"], ["projected", "preallocated", "reference"], ["reference", "projected", "preallocated"], ["preallocated", "reference", "projected"]]
+fastest = "projected"
+hidden_dim = 512
+history_bytes = 2101248
+input_dim = 128
+paired_projection_speedup = 1.3503388665596097
+parameter_bytes = 2625536
+parameter_count = 328192
+precision = "Float64"
+projected_maximum_error = 3.4104663537704027e-15
+projected_speedup = 4.66409392152085
+projected_vs_sequential = 1.3502964308709267
+sequence_length = 512
+sequential_maximum_error = 2.6922908347160046e-15
+sequential_speedup = 3.454125934786452
+zero_heap = true
+
+    [configurations.preallocated]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [2.9719546e7, 2.9739779e7, 2.97612675e7, 2.97467865e7, 2.98282295e7, 2.9717894e7]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "preallocated"
+    independent_allocated_bytes = 0
+    median_ns = 2.97528515e7
+    memory_bytes = 0
+    minimum_ns = 2.9657875e7
+    p95_ns = 3.016375675e7
+    raw_times_ns = [2.9724657e7, 2.9688921e7, 2.9670801e7, 2.9806677e7, 2.9890695e7, 2.9661763e7, 2.971343e7, 2.9714435e7, 2.9878799e7, 3.0163228e7, 2.9749586e7, 2.9762408e7, 2.9807801e7, 2.9729972e7, 2.9688981e7, 2.9678892e7, 2.9657875e7, 2.9949889e7, 3.0173803e7, 2.9696755e7, 2.9733536e7, 2.9756724e7, 2.9681671e7, 2.9697461e7, 3.0213881e7, 2.9775312e7, 2.9755138e7, 2.9765811e7, 2.9801065e7, 2.9979566e7, 2.9815016e7, 2.9735607e7, 2.9718202e7, 2.9750565e7, 2.9955784e7, 3.01038e7, 2.9746246e7, 2.9701244e7, 2.9747327e7, 2.9708216e7, 2.9750038e7, 2.9956607e7, 2.9783102e7, 2.979935e7, 2.9771681e7, 2.9875369e7, 3.0176622e7, 2.9857109e7, 3.0013872e7, 2.973843e7, 2.9660371e7, 2.988651e7, 2.9864173e7, 2.9692351e7, 2.9676084e7, 2.9711057e7, 3.011912e7, 2.9822864e7, 2.9671218e7, 2.9724731e7]
+    samples = 60
+    timesteps_per_second = 17208.434626845767
+    zero_heap = true
+
+    [configurations.projected]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [2.2011174e7, 2.1993547e7, 2.2052072e7, 2.20269055e7, 2.20387545e7, 2.21720295e7]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "projected"
+    independent_allocated_bytes = 0
+    median_ns = 2.2034311e7
+    memory_bytes = 0
+    minimum_ns = 2.1951379e7
+    p95_ns = 2.238940905e7
+    raw_times_ns = [2.2016983e7, 2.2004097e7, 2.1985601e7, 2.2388048e7, 2.1951379e7, 2.2038446e7, 2.2039466e7, 2.2003246e7, 2.2005365e7, 2.204409e7, 2.1994817e7, 2.1976615e7, 2.2471505e7, 2.2030176e7, 2.196838e7, 2.1975053e7, 2.198908e7, 2.1992277e7, 2.211764e7, 2.2264893e7, 2.1987302e7, 2.2060129e7, 2.2044015e7, 2.2017457e7, 2.195502e7, 2.2415269e7, 2.2273503e7, 2.208091e7, 2.2064071e7, 2.1979705e7, 2.2026531e7, 2.2025076e7, 2.2134558e7, 2.2187761e7, 2.2175524e7, 2.2055955e7, 2.202728e7, 2.2002146e7, 2.1994303e7, 2.2012199e7, 2.2441037e7, 2.2108576e7, 2.1962813e7, 2.1966741e7, 2.1986637e7, 2.205513e7, 2.2022379e7, 2.2279206e7, 2.2298766e7, 2.1999518e7, 2.21125e7, 2.2361596e7, 2.2356692e7, 2.220952e7, 2.2311517e7, 2.2137051e7, 2.2207008e7, 2.2054031e7, 2.1995589e7, 2.2016442e7]
+    samples = 60
+    timesteps_per_second = 23236.487857505505
+    zero_heap = true
+
+    [configurations.reference]
+    allocations = 6147
+    block_allocations = [6147, 6147, 6147, 6147, 6147, 6147]
+    block_medians_ns = [1.02863698e8, 1.0306157e8, 1.030474985e8, 1.024862415e8, 1.026784055e8, 1.02914398e8]
+    block_memory_bytes = [10637400, 10637400, 10637400, 10637400, 10637400, 10637400]
+    implementation = "reference"
+    median_ns = 1.02770096e8
+    memory_bytes = 10637400
+    minimum_ns = 9.9892706e7
+    p95_ns = 1.048253039e8
+    raw_times_ns = [1.00988014e8, 1.00057932e8, 1.01289806e8, 1.02019849e8, 1.01334236e8, 1.03854504e8, 1.04178145e8, 1.03707547e8, 1.04824751e8, 1.04115673e8, 1.00895291e8, 1.00082841e8, 9.9892706e7, 1.02074634e8, 1.00919672e8, 1.04126266e8, 1.04077757e8, 1.04351545e8, 1.04048506e8, 1.04095628e8, 1.00619154e8, 1.01723761e8, 1.0075181e8, 1.0224435e8, 1.01291328e8, 1.03850647e8, 1.04673774e8, 1.04835809e8, 1.05172844e8, 1.04798793e8, 1.00100297e8, 1.01676641e8, 1.00663584e8, 1.01137897e8, 1.01523247e8, 1.03295842e8, 1.04527668e8, 1.03463902e8, 1.04285101e8, 1.03748348e8, 1.00390213e8, 1.01585355e8, 1.00903593e8, 1.01979634e8, 1.01297609e8, 1.03377177e8, 1.04992443e8, 1.03548135e8, 1.04389292e8, 1.03854552e8, 1.01298523e8, 1.00999327e8, 1.01993795e8, 1.0123865e8, 1.01692063e8, 1.03835001e8, 1.03881392e8, 1.04171088e8, 1.03882115e8, 1.03846865e8]
+    samples = 60
+    timesteps_per_second = 4981.99398393089
+[[configurations]]
+additional_projection_bytes = 0
+blas_threads = 8
+execution_orders = [["preallocated", "projected", "reference"], ["projected", "reference", "preallocated"], ["projected", "preallocated", "reference"], ["reference", "projected", "preallocated"], ["preallocated", "reference", "projected"], ["reference", "preallocated", "projected"]]
+fastest = "preallocated"
+hidden_dim = 128
+history_bytes = 2048
+input_dim = 32
+paired_projection_speedup = 0.7711836331904272
+parameter_bytes = 164864
+parameter_count = 20608
+precision = "Float64"
+projected_maximum_error = 2.220446049250313e-16
+projected_speedup = 2.3181448882870686
+projected_vs_sequential = 0.7737305348679756
+sequence_length = 1
+sequential_maximum_error = 0.0
+sequential_speedup = 2.996062303115156
+zero_heap = true
+
+    [configurations.preallocated]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [5546.5, 6812.5, 5740.5, 5542.0, 5540.0, 6915.5]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "preallocated"
+    independent_allocated_bytes = 0
+    median_ns = 5714.0
+    memory_bytes = 0
+    minimum_ns = 5514.0
+    p95_ns = 6986.25
+    raw_times_ns = [5601.0, 5557.0, 5593.0, 5553.0, 5581.0, 5526.0, 5523.0, 5540.0, 5522.0, 5522.0, 6991.0, 6820.0, 6830.0, 6793.0, 6795.0, 6817.0, 6828.0, 6808.0, 6807.0, 5782.0, 5795.0, 5799.0, 5737.0, 5742.0, 5741.0, 5738.0, 5740.0, 5701.0, 5727.0, 5747.0, 6912.0, 5599.0, 5573.0, 5539.0, 5545.0, 5553.0, 5530.0, 5533.0, 5514.0, 5536.0, 5562.0, 5568.0, 5522.0, 5517.0, 5522.0, 5542.0, 5559.0, 5584.0, 5538.0, 5534.0, 7011.0, 6908.0, 6923.0, 7025.0, 6951.0, 6886.0, 6884.0, 6894.0, 6882.0, 6986.0]
+    samples = 60
+    timesteps_per_second = 175008.75043752187
+    zero_heap = true
+
+    [configurations.projected]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [7177.0, 7207.0, 7467.0, 8836.5, 7199.0, 8843.0]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "projected"
+    independent_allocated_bytes = 0
+    median_ns = 7385.0
+    memory_bytes = 0
+    minimum_ns = 7122.0
+    p95_ns = 8930.0
+    raw_times_ns = [7209.0, 7253.0, 7185.0, 7150.0, 7184.0, 7200.0, 7147.0, 7170.0, 7122.0, 7163.0, 7327.0, 7284.0, 7200.0, 7237.0, 7154.0, 7215.0, 7139.0, 7181.0, 7214.0, 7172.0, 7710.0, 7611.0, 7451.0, 7463.0, 7489.0, 7491.0, 7449.0, 7447.0, 7459.0, 7471.0, 8930.0, 8849.0, 8930.0, 8816.0, 8866.0, 8783.0, 8816.0, 8816.0, 8833.0, 8840.0, 8113.0, 7918.0, 7443.0, 7214.0, 7152.0, 7186.0, 7203.0, 7195.0, 7125.0, 7183.0, 9099.0, 8899.0, 8931.0, 8908.0, 8783.0, 8809.0, 8877.0, 7233.0, 7214.0, 7215.0]
+    samples = 60
+    timesteps_per_second = 135409.61408259987
+    zero_heap = true
+
+    [configurations.reference]
+    allocations = 11
+    block_allocations = [11, 11, 11, 11, 11, 11]
+    block_medians_ns = [17185.0, 17113.5, 18269.0, 17048.5, 17052.0, 17158.0]
+    block_memory_bytes = [6616, 6616, 6616, 6616, 6616, 6616]
+    implementation = "reference"
+    median_ns = 17119.5
+    memory_bytes = 6616
+    minimum_ns = 16084.0
+    p95_ns = 28110.449999999997
+    raw_times_ns = [199097.0, 16084.0, 16687.0, 16959.0, 17121.0, 17281.0, 17375.0, 17144.0, 17233.0, 17226.0, 28442.0, 17970.0, 16669.0, 17223.0, 16811.0, 17003.0, 17510.0, 17004.0, 17335.0, 16957.0, 28093.0, 19221.0, 24146.0, 24726.0, 22325.0, 17023.0, 17317.0, 17255.0, 17096.0, 17029.0, 28076.0, 17565.0, 16687.0, 17124.0, 16656.0, 16737.0, 17073.0, 17024.0, 17014.0, 17118.0, 28501.0, 17047.0, 16716.0, 16985.0, 16925.0, 16839.0, 17470.0, 17084.0, 17105.0, 17057.0, 27831.0, 22002.0, 16609.0, 16877.0, 16811.0, 17022.0, 17567.0, 17218.0, 17139.0, 17177.0]
+    samples = 60
+    timesteps_per_second = 58412.92093811151
+[[configurations]]
+additional_projection_bytes = 0
+blas_threads = 1
+execution_orders = [["projected", "reference", "preallocated"], ["projected", "preallocated", "reference"], ["reference", "projected", "preallocated"], ["preallocated", "reference", "projected"], ["reference", "preallocated", "projected"], ["preallocated", "projected", "reference"]]
+fastest = "preallocated"
+hidden_dim = 512
+history_bytes = 4096
+input_dim = 128
+paired_projection_speedup = 0.5020796062765442
+parameter_bytes = 1312768
+parameter_count = 328192
+precision = "Float32"
+projected_maximum_error = 3.5762786865234375e-7
+projected_speedup = 2.047465823263993
+projected_vs_sequential = 0.502109524303796
+sequence_length = 1
+sequential_maximum_error = 0.0
+sequential_speedup = 4.077727515929763
+zero_heap = true
+
+    [configurations.preallocated]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [41117.5, 41106.5, 41133.5, 41134.5, 41133.0, 41099.0]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "preallocated"
+    independent_allocated_bytes = 0
+    median_ns = 41118.0
+    memory_bytes = 0
+    minimum_ns = 41008.0
+    p95_ns = 42308.3
+    raw_times_ns = [41641.0, 41151.0, 41118.0, 41070.0, 41076.0, 42466.0, 41126.0, 41092.0, 41117.0, 41052.0, 41259.0, 41110.0, 41065.0, 41098.0, 41131.0, 41143.0, 41103.0, 41074.0, 41074.0, 41162.0, 41628.0, 41108.0, 41068.0, 41109.0, 41148.0, 41128.0, 41139.0, 42185.0, 41050.0, 41149.0, 44453.0, 41134.0, 41118.0, 41192.0, 41151.0, 41157.0, 41135.0, 41115.0, 41044.0, 41114.0, 41462.0, 41145.0, 41041.0, 41097.0, 41133.0, 42300.0, 41433.0, 41008.0, 41133.0, 41088.0, 41129.0, 41096.0, 44049.0, 41218.0, 41102.0, 41083.0, 41107.0, 41094.0, 41040.0, 41045.0]
+    samples = 60
+    timesteps_per_second = 24320.24903935016
+    zero_heap = true
+
+    [configurations.projected]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [82029.5, 81825.0, 81942.0, 81912.5, 81947.0, 81801.0]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "projected"
+    independent_allocated_bytes = 0
+    median_ns = 81890.5
+    memory_bytes = 0
+    minimum_ns = 81704.0
+    p95_ns = 85096.55
+    raw_times_ns = [82260.0, 82057.0, 82002.0, 81801.0, 81820.0, 81864.0, 85259.0, 81903.0, 83400.0, 82323.0, 83440.0, 82749.0, 81805.0, 81720.0, 81817.0, 81833.0, 81815.0, 81915.0, 82062.0, 81738.0, 83340.0, 82002.0, 82262.0, 81851.0, 81933.0, 81770.0, 85901.0, 81951.0, 81819.0, 81872.0, 83247.0, 82893.0, 82621.0, 81825.0, 81730.0, 81985.0, 81840.0, 81704.0, 81757.0, 85088.0, 88332.0, 82737.0, 82335.0, 81901.0, 81836.0, 81993.0, 81711.0, 81815.0, 83022.0, 81880.0, 81792.0, 81795.0, 81844.0, 82378.0, 81707.0, 81764.0, 84596.0, 81851.0, 81776.0, 81807.0]
+    samples = 60
+    timesteps_per_second = 12211.42867609796
+    zero_heap = true
+
+    [configurations.reference]
+    allocations = 15
+    block_allocations = [15, 15, 15, 15, 15, 15]
+    block_medians_ns = [168174.5, 167267.0, 166959.0, 175661.5, 167348.0, 166804.5]
+    block_memory_bytes = [12664, 12664, 12664, 12664, 12664, 12664]
+    implementation = "reference"
+    median_ns = 167668.0
+    memory_bytes = 12664
+    minimum_ns = 165295.0
+    p95_ns = 275143.1
+    raw_times_ns = [295913.0, 182839.0, 166901.0, 169448.0, 166155.0, 186744.0, 165863.0, 170828.0, 165950.0, 166142.0, 272546.0, 187411.0, 166290.0, 171042.0, 166101.0, 168200.0, 166334.0, 165304.0, 165696.0, 168953.0, 271552.0, 167685.0, 173340.0, 166426.0, 165652.0, 167492.0, 165933.0, 165295.0, 168764.0, 165454.0, 275076.0, 177417.0, 166950.0, 170494.0, 190963.0, 184293.0, 183303.0, 173906.0, 165913.0, 173616.0, 282376.0, 169092.0, 170815.0, 166540.0, 165548.0, 167045.0, 165513.0, 165528.0, 169543.0, 167651.0, 276418.0, 169335.0, 166351.0, 171141.0, 166082.0, 167258.0, 165502.0, 166035.0, 165903.0, 173224.0]
+    samples = 60
+    timesteps_per_second = 5964.167282963953
+[[configurations]]
+additional_projection_bytes = 0
+blas_threads = 1
+execution_orders = [["projected", "preallocated", "reference"], ["reference", "projected", "preallocated"], ["preallocated", "reference", "projected"], ["reference", "preallocated", "projected"], ["preallocated", "projected", "reference"], ["projected", "reference", "preallocated"]]
+fastest = "projected"
+hidden_dim = 256
+history_bytes = 264192
+input_dim = 64
+paired_projection_speedup = 1.0859239401057763
+parameter_bytes = 657408
+parameter_count = 82176
+precision = "Float64"
+projected_maximum_error = 1.2212453270876722e-15
+projected_speedup = 4.019068210771489
+projected_vs_sequential = 1.087651547953163
+sequence_length = 128
+sequential_maximum_error = 8.465450562766819e-16
+sequential_speedup = 3.6951799667227245
+zero_heap = true
+
+    [configurations.preallocated]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [1.562113e6, 1.569934e6, 1.570702e6, 1.5696375e6, 1.553193e6, 1.5660135e6]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "preallocated"
+    independent_allocated_bytes = 0
+    median_ns = 1.566234e6
+    memory_bytes = 0
+    minimum_ns = 1.547289e6
+    p95_ns = 1.5850566e6
+    raw_times_ns = [1.566047e6, 1.574416e6, 1.555649e6, 1.572635e6, 1.569787e6, 1.565111e6, 1.557499e6, 1.553438e6, 1.557786e6, 1.559115e6, 1.587988e6, 1.580791e6, 1.578974e6, 1.593169e6, 1.566421e6, 1.573447e6, 1.561712e6, 1.562263e6, 1.562728e6, 1.562347e6, 1.585022e6, 1.573781e6, 1.567623e6, 1.576985e6, 1.576927e6, 1.585714e6, 1.558696e6, 1.563134e6, 1.563287e6, 1.567614e6, 1.583185e6, 1.567034e6, 1.576626e6, 1.582836e6, 1.56911e6, 1.575376e6, 1.563689e6, 1.568745e6, 1.570165e6, 1.561115e6, 1.553188e6, 1.554746e6, 1.553394e6, 1.553198e6, 1.550058e6, 1.550651e6, 1.552674e6, 1.547289e6, 1.553402e6, 1.569268e6, 1.57149e6, 1.56775e6, 1.578125e6, 1.575213e6, 1.561001e6, 1.561771e6, 1.566835e6, 1.558552e6, 1.557751e6, 1.565192e6]
+    samples = 60
+    timesteps_per_second = 81724.69758669521
+    zero_heap = true
+
+    [configurations.projected]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [1.434256e6, 1.4345825e6, 1.462437e6, 1.4428145e6, 1.437803e6, 1.444731e6]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "projected"
+    independent_allocated_bytes = 0
+    median_ns = 1.4400145e6
+    memory_bytes = 0
+    minimum_ns = 1.426602e6
+    p95_ns = 1.47962815e6
+    raw_times_ns = [1.437887e6, 1.434829e6, 1.432294e6, 1.453753e6, 1.43002e6, 1.433386e6, 1.426602e6, 1.433683e6, 1.439836e6, 1.43649e6, 1.447729e6, 1.441558e6, 1.432967e6, 1.436561e6, 1.434225e6, 1.433686e6, 1.42703e6, 1.43494e6, 1.433837e6, 1.435349e6, 1.460961e6, 1.488797e6, 1.445047e6, 1.468117e6, 1.445578e6, 1.486642e6, 1.443648e6, 1.479259e6, 1.430229e6, 1.463913e6, 1.503627e6, 1.440442e6, 1.439157e6, 1.44628e6, 1.44377e6, 1.442663e6, 1.436896e6, 1.442966e6, 1.452016e6, 1.440193e6, 1.437583e6, 1.44079e6, 1.441615e6, 1.449376e6, 1.434148e6, 1.435769e6, 1.437989e6, 1.437617e6, 1.43341e6, 1.439278e6, 1.448237e6, 1.436904e6, 1.449064e6, 1.450723e6, 1.473604e6, 1.440764e6, 1.435728e6, 1.428541e6, 1.441225e6, 1.450065e6]
+    samples = 60
+    timesteps_per_second = 88887.99383617318
+    zero_heap = true
+
+    [configurations.reference]
+    allocations = 1539
+    block_allocations = [1539, 1539, 1539, 1539, 1539, 1539]
+    block_medians_ns = [5.790642e6, 5.760953e6, 5.791651e6, 5.7843285e6, 5.8481895e6, 5.764506e6]
+    block_memory_bytes = [1349720, 1349720, 1349720, 1349720, 1349720, 1349720]
+    implementation = "reference"
+    median_ns = 5.7875165e6
+    memory_bytes = 1349720
+    minimum_ns = 5.746787e6
+    p95_ns = 6.12874225e6
+    raw_times_ns = [6.050317e6, 5.842041e6, 5.824671e6, 5.785929e6, 5.78313e6, 5.795355e6, 5.772102e6, 5.768263e6, 5.749175e6, 5.833652e6, 6.254828e6, 5.789646e6, 5.799511e6, 5.759187e6, 5.787595e6, 5.757417e6, 5.75507e6, 5.762719e6, 5.74806e6, 5.746787e6, 6.114286e6, 5.78916e6, 5.905742e6, 5.870517e6, 5.794142e6, 5.787438e6, 5.916098e6, 5.783458e6, 5.759853e6, 5.775971e6, 6.198325e6, 5.784453e6, 5.78401e6, 5.784204e6, 5.799106e6, 5.774434e6, 5.77497e6, 5.835971e6, 5.804192e6, 5.778861e6, 6.124672e6, 5.796185e6, 5.877407e6, 6.076701e6, 6.19884e6, 5.797594e6, 5.846025e6, 5.850354e6, 5.78838e6, 5.78329e6, 6.12508e6, 5.791644e6, 5.778354e6, 5.763694e6, 5.760162e6, 5.763726e6, 5.765286e6, 5.7596e6, 5.774657e6, 5.751901e6]
+    samples = 60
+    timesteps_per_second = 22116.567615833148
+[[configurations]]
+additional_projection_bytes = 0
+blas_threads = 1
+execution_orders = [["reference", "projected", "preallocated"], ["preallocated", "reference", "projected"], ["reference", "preallocated", "projected"], ["preallocated", "projected", "reference"], ["projected", "reference", "preallocated"], ["projected", "preallocated", "reference"]]
+fastest = "projected"
+hidden_dim = 256
+history_bytes = 132096
+input_dim = 64
+paired_projection_speedup = 1.0851046464851914
+parameter_bytes = 328704
+parameter_count = 82176
+precision = "Float32"
+projected_maximum_error = 5.364418029785156e-7
+projected_speedup = 7.066080522689858
+projected_vs_sequential = 1.0842558745778994
+sequence_length = 128
+sequential_maximum_error = 3.725290298461914e-7
+sequential_speedup = 6.516986154620266
+zero_heap = true
+
+    [configurations.preallocated]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [744087.5, 744490.0, 744643.0, 731291.0, 737554.5, 730025.5]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "preallocated"
+    independent_allocated_bytes = 0
+    median_ns = 739308.0
+    memory_bytes = 0
+    minimum_ns = 726229.0
+    p95_ns = 766933.25
+    raw_times_ns = [793988.0, 743957.0, 744218.0, 739430.0, 733501.0, 742782.0, 767071.0, 760979.0, 735340.0, 751394.0, 766926.0, 739186.0, 746282.0, 753386.0, 755908.0, 742698.0, 767302.0, 735302.0, 730986.0, 738647.0, 753578.0, 758832.0, 754524.0, 752415.0, 741590.0, 740045.0, 735870.0, 747696.0, 736478.0, 735692.0, 731623.0, 751663.0, 730959.0, 753314.0, 728852.0, 753223.0, 730151.0, 747655.0, 726229.0, 726291.0, 750949.0, 750488.0, 744454.0, 739956.0, 735065.0, 737619.0, 737145.0, 737490.0, 733439.0, 735874.0, 748591.0, 735654.0, 735053.0, 734572.0, 728701.0, 727719.0, 729679.0, 728760.0, 730247.0, 729804.0]
+    samples = 60
+    timesteps_per_second = 173134.87748002185
+    zero_heap = true
+
+    [configurations.projected]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [687417.5, 681312.0, 678134.0, 680999.0, 678042.5, 685382.0]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "projected"
+    independent_allocated_bytes = 0
+    median_ns = 681857.5
+    memory_bytes = 0
+    minimum_ns = 664592.0
+    p95_ns = 729677.3
+    raw_times_ns = [693181.0, 730956.0, 732438.0, 673678.0, 682093.0, 670925.0, 692742.0, 679780.0, 707559.0, 668082.0, 698305.0, 689187.0, 680639.0, 672743.0, 736089.0, 681985.0, 682506.0, 666927.0, 679874.0, 664592.0, 725740.0, 693511.0, 677010.0, 679258.0, 676119.0, 698051.0, 671135.0, 689600.0, 673281.0, 672005.0, 698684.0, 681545.0, 680263.0, 668899.0, 683646.0, 671837.0, 677540.0, 729610.0, 707377.0, 680453.0, 687626.0, 683014.0, 704684.0, 682673.0, 670857.0, 683913.0, 668849.0, 673412.0, 668489.0, 669657.0, 686267.0, 685718.0, 685109.0, 681730.0, 680265.0, 697177.0, 675265.0, 685655.0, 700658.0, 676903.0]
+    samples = 60
+    timesteps_per_second = 187722.50800203855
+    zero_heap = true
+
+    [configurations.reference]
+    allocations = 1027
+    block_allocations = [1027, 1027, 1027, 1027, 1027, 1027]
+    block_medians_ns = [4.817044e6, 4.7845085e6, 4.826121e6, 4.850279e6, 4.8224125e6, 4.771052e6]
+    block_memory_bytes = [705624, 705624, 705624, 705624, 705624, 705624]
+    implementation = "reference"
+    median_ns = 4.81806e6
+    memory_bytes = 705624
+    minimum_ns = 4.73985e6
+    p95_ns = 5.044667550000001e6
+    raw_times_ns = [5.164332e6, 4.886858e6, 4.827593e6, 4.771759e6, 4.784721e6, 4.816121e6, 4.78904e6, 4.77671e6, 4.898736e6, 4.817967e6, 5.052633e6, 4.834444e6, 4.782207e6, 4.78681e6, 4.777603e6, 4.747678e6, 4.788497e6, 4.747921e6, 4.787584e6, 4.73985e6, 4.862385e6, 4.789312e6, 4.829046e6, 5.016654e6, 4.823196e6, 4.740793e6, 4.939987e6, 4.765767e6, 4.76191e6, 4.832286e6, 5.044489e6, 4.826545e6, 4.957034e6, 5.006117e6, 4.867562e6, 4.797322e6, 4.832996e6, 4.825487e6, 4.821001e6, 5.04806e6, 4.818153e6, 4.755171e6, 4.814357e6, 4.836131e6, 4.759271e6, 4.746465e6, 4.835248e6, 4.861369e6, 4.853063e6, 4.826672e6, 4.85276e6, 4.76729e6, 4.773629e6, 4.921665e6, 4.768475e6, 4.743751e6, 4.774299e6, 4.758299e6, 4.74468e6, 4.863554e6]
+    samples = 60
+    timesteps_per_second = 26566.709422464643
+[[configurations]]
+additional_projection_bytes = 0
+blas_threads = 1
+execution_orders = [["preallocated", "reference", "projected"], ["reference", "preallocated", "projected"], ["preallocated", "projected", "reference"], ["projected", "reference", "preallocated"], ["projected", "preallocated", "reference"], ["reference", "projected", "preallocated"]]
+fastest = "preallocated"
+hidden_dim = 128
+history_bytes = 2048
+input_dim = 32
+paired_projection_speedup = 0.7118679115967506
+parameter_bytes = 164864
+parameter_count = 20608
+precision = "Float64"
+projected_maximum_error = 2.220446049250313e-16
+projected_speedup = 2.088463181013971
+projected_vs_sequential = 0.6854981392227442
+sequence_length = 1
+sequential_maximum_error = 0.0
+sequential_speedup = 3.046635813456746
+zero_heap = true
+
+    [configurations.preallocated]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [5847.0, 5606.5, 5612.5, 5601.5, 6867.0, 5598.0]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "preallocated"
+    independent_allocated_bytes = 0
+    median_ns = 5618.0
+    memory_bytes = 0
+    minimum_ns = 5570.0
+    p95_ns = 7281.5
+    raw_times_ns = [5975.0, 5845.0, 5837.0, 5852.0, 5851.0, 5849.0, 5849.0, 5827.0, 5804.0, 5840.0, 5795.0, 5665.0, 5674.0, 5595.0, 5618.0, 5618.0, 5591.0, 5575.0, 5579.0, 5585.0, 5600.0, 5625.0, 5647.0, 5621.0, 5584.0, 5622.0, 5614.0, 5611.0, 5582.0, 5586.0, 5759.0, 5604.0, 5608.0, 5583.0, 5604.0, 5607.0, 5570.0, 5599.0, 5574.0, 5584.0, 6897.0, 6334.0, 7757.0, 6402.0, 7367.0, 6837.0, 6468.0, 7277.0, 11072.0, 5574.0, 5756.0, 5619.0, 5605.0, 5601.0, 5597.0, 5582.0, 5599.0, 5593.0, 5576.0, 5587.0]
+    samples = 60
+    timesteps_per_second = 177999.28800284798
+    zero_heap = true
+
+    [configurations.projected]
+    allocations = 0
+    block_allocations = [0, 0, 0, 0, 0, 0]
+    block_medians_ns = [8937.0, 7286.0, 7226.5, 8938.0, 7265.0, 8917.5]
+    block_memory_bytes = [0, 0, 0, 0, 0, 0]
+    implementation = "projected"
+    independent_allocated_bytes = 0
+    median_ns = 8195.5
+    memory_bytes = 0
+    minimum_ns = 7190.0
+    p95_ns = 9228.150000000001
+    raw_times_ns = [9162.0, 8982.0, 8955.0, 8919.0, 8837.0, 9376.0, 9227.0, 8845.0, 8882.0, 8898.0, 7445.0, 7320.0, 7351.0, 7329.0, 7269.0, 7254.0, 7226.0, 7300.0, 7227.0, 7272.0, 7276.0, 7284.0, 7295.0, 7256.0, 7230.0, 7190.0, 7212.0, 7198.0, 7215.0, 7223.0, 9250.0, 9014.0, 8911.0, 8958.0, 8948.0, 8934.0, 8922.0, 8855.0, 8942.0, 7422.0, 7566.0, 7329.0, 7263.0, 7248.0, 7207.0, 9004.0, 7272.0, 7254.0, 7267.0, 7261.0, 9184.0, 9037.0, 8922.0, 8863.0, 8875.0, 12723.0, 8979.0, 8876.0, 8825.0, 8913.0]
+    samples = 60
+    timesteps_per_second = 122018.18070892563
+    zero_heap = true
+
+    [configurations.reference]
+    allocations = 11
+    block_allocations = [11, 11, 11, 11, 11, 11]
+    block_medians_ns = [17263.0, 17116.0, 17078.5, 17099.0, 17142.0, 17047.5]
+    block_memory_bytes = [6616, 6616, 6616, 6616, 6616, 6616]
+    implementation = "reference"
+    median_ns = 17116.0
+    memory_bytes = 6616
+    minimum_ns = 16279.0
+    p95_ns = 27682.35
+    raw_times_ns = [29235.0, 16279.0, 16738.0, 45477.0, 17698.0, 17302.0, 17436.0, 17104.0, 17179.0, 17224.0, 27309.0, 18455.0, 17159.0, 16847.0, 16847.0, 17042.0, 17223.0, 17116.0, 16959.0, 17116.0, 27689.0, 18746.0, 16667.0, 17058.0, 16843.0, 16979.0, 17099.0, 17373.0, 17036.0, 17185.0, 27682.0, 18228.0, 16983.0, 17024.0, 16789.0, 16992.0, 17180.0, 17196.0, 17064.0, 17134.0, 27591.0, 17494.0, 16560.0, 17203.0, 16670.0, 16701.0, 17190.0, 17022.0, 17094.0, 17209.0, 27433.0, 17672.0, 16943.0, 16905.0, 16866.0, 16953.0, 17140.0, 17107.0, 17194.0, 16988.0]
+    samples = 60
+    timesteps_per_second = 58424.86562280907

@@ -40,9 +40,9 @@ The direct `julia --project=. test/runtests.jl ...` route assumes `Test`, `TOML`
 | --- | --- |
 | `smoke` | `smoke.jl` |
 | `tokenizers` | `tokenizers/character.jl` |
-| `bigram` | `models/bigram.jl`, `generation/bigram.jl` |
+| `bigram` | `models/bigram/bigram.jl`, `generation/bigram.jl` |
 | `evaluation` | `evaluation/statistical.jl`, `evaluation/neural.jl` |
-| `neural` | `models/neural_bigram.jl`, `models/automatic_gradients.jl` |
+| `neural` | `models/bigram/neural_bigram.jl`, `models/automatic_gradients.jl` |
 | `training` | `training/pairs.jl`, `training/experiments.jl`, `training/neural.jl` |
 | `generation` | `generation/neural.jl` |
 | `data` | `data/discovery.jl`, `data/manifests.jl`, `data/paths.jl`, `data/splits.jl` |
