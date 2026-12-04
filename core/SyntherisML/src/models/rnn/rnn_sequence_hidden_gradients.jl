@@ -129,7 +129,6 @@ function rnn_sequence_hidden_gradients!(
         # δₜ = (gₜ + rₜ) ⊙ (1 - hₜ²)
         delta_t .= (direct_gradient .+ grad_carry) .* (one(T) .- hidden.^2)
 
-
         # Overwrite grad_carry with the recurrent gradient using mul!.
         # rₜ₋₁ = Wₕₕᵀδₜ
         mul!(grad_carry, recurrent_weights', delta_t)
