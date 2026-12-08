@@ -1,16 +1,20 @@
 module SyntherisML
 
 using LinearAlgebra
+using Random: AbstractRNG, randn
 using CUDA
 
 # Tokenization
 include("tokenizers/character.jl")
+include("tokenizers/byte_tokenizer.jl")
 
 # Kernel utilities
 include("kernels/validation.jl")
 include("kernels/embedding_gather.jl")
 include("kernels/embedding_scatter.jl")
 include("kernels/softmax.jl")
+include("kernels/gradient_norm.jl")
+include("kernels/gradient_clipping.jl")
 
 # Language models
 # Bigram architectures
@@ -24,6 +28,7 @@ include("training/workspaces/workspace.jl")
 include("training/workspaces/context_workspace.jl")
 include("training/workspaces/context_training_workspace.jl")
 include("training/workspaces/rnn_backward_workspace.jl")
+include("training/workspaces/rnn_training_workspace.jl")
 
 # Context-aware architectures
 include("models/context/context_embeddings.jl")
@@ -38,6 +43,15 @@ include("models/rnn/rnn_cell_backward.jl")
 include("models/rnn/rnn_sequence_hidden_gradients.jl")
 include("models/rnn/rnn_sequence_parameter_gradients.jl")
 include("models/rnn/rnn_sequence_backward.jl")
+include("models/rnn/rnn_initialization.jl")
+include("models/rnn/rnn_embeddings.jl")
+include("models/rnn/rnn_output.jl")
+include("models/rnn/rnn_language_forward.jl")
+include("models/rnn/rnn_language_loss.jl")
+include("models/rnn/rnn_output_backward.jl")
+include("models/rnn/rnn_embedding_backward.jl")
+include("models/rnn/rnn_language_backward.jl")
+include("models/rnn/rnn_train_step.jl")
 
 # Backpropagation primitives
 include("models/context/context_hidden_gradients.jl")
@@ -78,5 +92,13 @@ include("training/trainer.jl")
 include("training/gpu_sgd.jl")
 include("training/context_windows.jl")
 
+# Recurrent corpus training and evaluation
+include("training/rnn_corpus.jl")
+include("training/rnn_train_epoch.jl")
+include("training/rnn_evaluate.jl")
+
+# Syntheris-0.3 release components
+include("models/rnn/rnn_generate.jl")
+include("models/rnn/rnn_checkpoint.jl")
 
 end # module SyntherisML

@@ -15,6 +15,7 @@ const TEST_GROUPS = [
     ],
     "tokenizers" => [
         "tokenizers/character.jl",
+        "tokenizers/byte_tokenizer.jl",
     ],
     "bigram" => [
         "models/bigram/bigram.jl",
@@ -23,6 +24,7 @@ const TEST_GROUPS = [
     "evaluation" => [
         "evaluation/statistical.jl",
         "evaluation/neural.jl",
+        "training/rnn_evaluate.jl",
     ],
     "neural" => [
         "models/bigram/neural_bigram.jl",
@@ -32,6 +34,8 @@ const TEST_GROUPS = [
         "training/pairs.jl",
         "training/experiments.jl",
         "training/neural.jl",
+        "training/rnn_corpus.jl",
+        "training/rnn_train_epoch.jl",
     ],
     "minibatch" => [
         "training/minibatch.jl",
@@ -61,6 +65,7 @@ const TEST_GROUPS = [
         "training/workspaces/context_workspace.jl",
         "training/workspaces/context_training_workspace.jl",
         "training/workspaces/rnn_backward_workspace.jl",
+        "training/workspaces/rnn_training_workspace.jl",
     ],
     "cuda" => [
         "evaluation/cuda.jl",
@@ -89,6 +94,8 @@ const TEST_GROUPS = [
         "kernels/validation.jl",
         "kernels/embedding_gather.jl",
         "kernels/embedding_scatter.jl",
+        "kernels/gradient_norm.jl",
+        "kernels/gradient_clipping.jl",
     ],
     "performance" => [
         "performance/zero_heap.jl",
@@ -106,8 +113,30 @@ const TEST_GROUPS = [
         "models/rnn/rnn_sequence_hidden_gradients_inplace.jl",
         "models/rnn/rnn_sequence_parameter_gradients_inplace.jl",
         "models/rnn/rnn_sequence_backward_inplace.jl",
+        "models/rnn/rnn_initialization.jl",
+        "models/rnn/rnn_language_model_initialization.jl",
+        "models/rnn/rnn_embeddings.jl",
+        "models/rnn/rnn_output.jl",
+        "models/rnn/rnn_language_forward.jl",
+        "models/rnn/rnn_language_loss.jl",
+        "models/rnn/rnn_output_backward.jl",
+        "models/rnn/rnn_embedding_backward.jl",
+        "models/rnn/rnn_language_backward.jl",
+        "models/rnn/rnn_language_finite_difference.jl",
+        "models/rnn/rnn_train_step.jl",
+        "models/rnn/rnn_release_03.jl",
     ],
 ]
+
+for (group, files) in TEST_GROUPS
+    for file in files
+        path = joinpath(@__DIR__, file)
+
+        isfile(path) || error(
+            "Missing test file [$group]: $file"
+        )
+    end
+end
 
 available = Set(first.(TEST_GROUPS))
 requested = Set(ARGS)
