@@ -2,27 +2,22 @@
 <rect width="1130" height="700" fill="#100d1b"/>
 <text x="565.0" y="78" fill="#dab5ff" font-family="system-ui,sans-serif" text-anchor="middle" font-size="34" font-weight="800">Syntheris-0.4</text>
 <text x="565.0" y="120" fill="#a9a2bc" font-family="system-ui,sans-serif" text-anchor="middle" font-size="18">Concept only · dimensions not finalized · no trained checkpoint</text>
-<rect x="30.0" y="260" width="190" height="170" rx="20" fill="#4e3f67" stroke="#8c71b6"/>
-<text x="125.0" y="324" text-anchor="middle" fill="#f4eaff" font-family="system-ui" font-weight="700" font-size="17">Token context</text>
-<text x="125.0" y="361" text-anchor="middle" fill="#c7b9dc" font-family="system-ui" font-size="13">causal sequence</text>
-<path d="M 223.0 345 h 21" stroke="#d7b3ff" stroke-width="3" fill="none"/>
-<path d="M 240.0 339 l 9 6 -9 6" stroke="#d7b3ff" stroke-width="2" fill="none"/>
-<rect x="250.0" y="260" width="190" height="170" rx="20" fill="#2b2741" stroke="#8c71b6"/>
-<text x="345.0" y="324" text-anchor="middle" fill="#f4eaff" font-family="system-ui" font-weight="700" font-size="17">Token + position</text>
-<text x="345.0" y="361" text-anchor="middle" fill="#c7b9dc" font-family="system-ui" font-size="13">vector representations</text>
-<path d="M 443.0 345 h 21" stroke="#d7b3ff" stroke-width="3" fill="none"/>
-<path d="M 460.0 339 l 9 6 -9 6" stroke="#d7b3ff" stroke-width="2" fill="none"/>
-<rect x="470.0" y="260" width="190" height="170" rx="20" fill="#2b2741" stroke="#8c71b6"/>
-<text x="565.0" y="324" text-anchor="middle" fill="#f4eaff" font-family="system-ui" font-weight="700" font-size="17">Causal attention</text>
-<text x="565.0" y="361" text-anchor="middle" fill="#c7b9dc" font-family="system-ui" font-size="13">look backward</text>
-<path d="M 663.0 345 h 21" stroke="#d7b3ff" stroke-width="3" fill="none"/>
-<path d="M 680.0 339 l 9 6 -9 6" stroke="#d7b3ff" stroke-width="2" fill="none"/>
-<rect x="690.0" y="260" width="190" height="170" rx="20" fill="#2b2741" stroke="#8c71b6"/>
-<text x="785.0" y="324" text-anchor="middle" fill="#f4eaff" font-family="system-ui" font-weight="700" font-size="17">Feed-forward + residual</text>
-<text x="785.0" y="361" text-anchor="middle" fill="#c7b9dc" font-family="system-ui" font-size="13">feature transformation</text>
-<path d="M 883.0 345 h 21" stroke="#d7b3ff" stroke-width="3" fill="none"/>
-<path d="M 900.0 339 l 9 6 -9 6" stroke="#d7b3ff" stroke-width="2" fill="none"/>
-<rect x="910.0" y="260" width="190" height="170" rx="20" fill="#673e68" stroke="#8c71b6"/>
-<text x="1005.0" y="324" text-anchor="middle" fill="#f4eaff" font-family="system-ui" font-weight="700" font-size="17">Output logits</text>
-<text x="1005.0" y="361" text-anchor="middle" fill="#c7b9dc" font-family="system-ui" font-size="13">next-token prediction</text>
+<rect x="32.5" y="260" width="225" height="170" rx="20" fill="#4e3f67" stroke="#8c71b6"/>
+<text x="145.0" y="324" text-anchor="middle" fill="#f4eaff" font-family="system-ui" font-weight="700" font-size="17">Token sequence</text>
+<text x="145.0" y="361" text-anchor="middle" fill="#c7b9dc" font-family="system-ui" font-size="13">one step at a time</text>
+<path d="M 260.5 345 h 46" stroke="#d7b3ff" stroke-width="3" fill="none"/>
+<path d="M 302.5 339 l 9 6 -9 6" stroke="#d7b3ff" stroke-width="2" fill="none"/>
+<rect x="312.5" y="260" width="225" height="170" rx="20" fill="#2b2741" stroke="#8c71b6"/>
+<text x="425.0" y="324" text-anchor="middle" fill="#f4eaff" font-family="system-ui" font-weight="700" font-size="17">Embeddings</text>
+<text x="425.0" y="361" text-anchor="middle" fill="#c7b9dc" font-family="system-ui" font-size="13">learned token vectors</text>
+<path d="M 540.5 345 h 46" stroke="#d7b3ff" stroke-width="3" fill="none"/>
+<path d="M 582.5 339 l 9 6 -9 6" stroke="#d7b3ff" stroke-width="2" fill="none"/>
+<rect x="592.5" y="260" width="225" height="170" rx="20" fill="#2b2741" stroke="#8c71b6"/>
+<text x="705.0" y="324" text-anchor="middle" fill="#f4eaff" font-family="system-ui" font-weight="700" font-size="17">GRU recurrent cell</text>
+<text x="705.0" y="361" text-anchor="middle" fill="#c7b9dc" font-family="system-ui" font-size="13">hidden state across time</text>
+<path d="M 820.5 345 h 46" stroke="#d7b3ff" stroke-width="3" fill="none"/>
+<path d="M 862.5 339 l 9 6 -9 6" stroke="#d7b3ff" stroke-width="2" fill="none"/>
+<rect x="872.5" y="260" width="225" height="170" rx="20" fill="#673e68" stroke="#8c71b6"/>
+<text x="985.0" y="324" text-anchor="middle" fill="#f4eaff" font-family="system-ui" font-weight="700" font-size="17">Output projection</text>
+<text x="985.0" y="361" text-anchor="middle" fill="#c7b9dc" font-family="system-ui" font-size="13">next-token logits</text>
 <text x="565.0" y="552" text-anchor="middle" fill="#c9b9e6" font-family="system-ui" font-size="20">Architecture blueprint, not an implemented network</text></svg>

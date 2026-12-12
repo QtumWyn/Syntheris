@@ -1,0 +1,7 @@
+[package]
+name = "impulse"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+strong_force = { path = "../strong_force" }

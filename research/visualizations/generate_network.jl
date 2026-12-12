@@ -17,7 +17,7 @@ end
 
 const VISIBLE_UNITS = 12
 const SUPPORTED_ARCHITECTURES = Set([
-    "statistical_bigram", "neural_bigram", "mlp_ngram", "gru", "transformer"
+    "statistical_bigram", "neural_bigram", "mlp_ngram", "vanilla_rnn", "gru", "transformer"
 ])
 
 escape_xml(value) = replace(string(value),
@@ -39,16 +39,21 @@ function validate_model(model)
         throw(ArgumentError("Unsupported architecture for $id: $(model["architecture"])"))
     get(model, "status", "") in ("archived", "trained", "planned", "concept") ||
         throw(ArgumentError("Unknown status for $id"))
-    if model["architecture"] in ("statistical_bigram", "neural_bigram", "mlp_ngram")
+    if model["architecture"] in ("statistical_bigram", "neural_bigram", "mlp_ngram", "vanilla_rnn")
         Int(model["vocab_size"]) > 0 || throw(ArgumentError("$id needs a vocabulary"))
         Int(model["context_size"]) > 0 || throw(ArgumentError("$id needs positive context"))
     end
-    if model["architecture"] in ("neural_bigram", "mlp_ngram")
+    if model["architecture"] in ("neural_bigram", "mlp_ngram", "vanilla_rnn")
         Int(model["embedding_dim"]) > 0 || throw(ArgumentError("$id needs positive embedding_dim"))
     end
     if model["architecture"] == "neural_bigram"
         Int(model["context_size"]) == 1 ||
             throw(ArgumentError("Neural bigram $id must have context_size 1"))
+    elseif model["architecture"] == "vanilla_rnn"
+        Int(model["hidden_dim"]) > 0 || throw(ArgumentError("Invalid recurrent width"))
+        model["hidden_layers"] == [model["hidden_dim"]] || throw(DimensionMismatch("RNN hidden inventory"))
+        Int(model["sequence_length"]) > 0 || throw(ArgumentError("Invalid training sequence length"))
+        Int(model["context_size"]) == 1 || throw(ArgumentError("RNN consumes one token per step"))
     elseif model["architecture"] == "mlp_ngram"
         !isempty(get(model, "hidden_layers", Int[])) ||
             throw(ArgumentError("MLP $id needs at least one hidden layer"))
@@ -95,6 +100,9 @@ end
 
 function parameter_breakdown(model)::Vector{Pair{String,Int}}
     arch = model["architecture"]
+    if arch == "vanilla_rnn"
+        return Pair{String,Int}[first(t) => prod(last(t)) for t in parameter_tensors(model)]
+    end
     arch in ("neural_bigram", "mlp_ngram") || return Pair{String,Int}[]
     v = Int(model["vocab_size"])
     d = Int(model["embedding_dim"])
@@ -116,7 +124,7 @@ function model_total(model)
     arch = model["architecture"]
     if arch == "statistical_bigram"
         return 0
-    elseif arch in ("neural_bigram", "mlp_ngram")
+    elseif arch in ("neural_bigram", "mlp_ngram", "vanilla_rnn")
         return sum(last(item) for item in parameter_breakdown(model); init=0)
     else
         return nothing
@@ -297,7 +305,12 @@ function render_concept_svg(model)::String
     return String(take!(io))
 end
 
+function render_rnn_svg(model)::String
+    return """<svg xmlns="http://www.w3.org/2000/svg" class="network-svg" viewBox="0 0 1130 700" role="img" aria-label="Vanilla recurrent network schematic"><rect width="1130" height="700" fill="#100d1b"/><g font-family="system-ui,sans-serif" text-anchor="middle" fill="#eee6f7"><text x="565" y="65" font-size="33" font-weight="700">Syntheris-0.3 · Vanilla RNN</text><text x="565" y="105" font-size="16" fill="#b9a7d4">One recurrent timestep · shared parameters across time</text><g stroke="#8c71b6" stroke-width="2"><rect x="40" y="295" width="190" height="105" rx="14" fill="#30243d"/><rect x="300" y="295" width="190" height="105" rx="14" fill="#30243d"/><rect x="570" y="295" width="190" height="105" rx="14" fill="#173b39"/><rect x="850" y="295" width="230" height="105" rx="14" fill="#3e2746"/><rect x="570" y="145" width="190" height="90" rx="14" fill="#29283f"/></g><g font-size="19" font-weight="700"><text x="135" y="333">Input byte</text><text x="395" y="333">Embedding</text><text x="665" y="333">Current state</text><text x="965" y="333">Output logits</text><text x="665" y="180">Previous state</text></g><g font-size="15" fill="#c7b9dc"><text x="135" y="365">$(model["vocab_size"]) possible IDs</text><text x="395" y="365">$(model["embedding_dim"]) dimensions</text><text x="665" y="365">$(model["hidden_dim"]) tanh units</text><text x="965" y="365">$(model["vocab_size"]) byte scores</text><text x="665" y="209">$(model["hidden_dim"]) units at t−1</text></g><g stroke="#c7a0ff" stroke-width="3" fill="none"><path d="M230 347 H300 l-9 -6 m9 6 l-9 6"/><path d="M490 347 H570 l-9 -6 m9 6 l-9 6"/><path d="M760 347 H850 l-9 -6 m9 6 l-9 6"/><path d="M665 235 V295 l-6 -9 m6 9 l6 -9"/><path d="M760 390 H805 V190 H760 l9 -6 m-9 6 l9 6" stroke-dasharray="5 5"/></g><g font-size="13" fill="#d5c6f1"><text x="265" y="278">E</text><text x="530" y="278">Wₓ</text><text x="805" y="278">Wᵧ</text><text x="628" y="265">Wₕ</text><text x="930" y="178">State carried to next step</text></g><text x="565" y="482" font-size="24">hₜ = tanh(Wₓ eₜ + Wₕ hₜ₋₁ + bₕ)</text><text x="565" y="522" font-size="21">zₜ = Wᵧ hₜ + bᵧ</text><text x="565" y="606" font-size="23" fill="#d5b8ff">$(model_total(model)) trainable parameters · six tensors</text><text x="565" y="637" font-size="14" fill="#a9a2bc">Schematic only. Full neural web renders every parameter position; no learned values invented.</text></g></svg>"""
+end
+
 function render_svg(model)::String
+    model["architecture"] == "vanilla_rnn" && return render_rnn_svg(model)
     if model["architecture"] in ("gru", "transformer")
         return render_concept_svg(model)
     end
@@ -308,26 +321,29 @@ function render_loss_chart(model)::String
     if haskey(model, "training_eval_losses")
         train = Float64.(model["training_eval_losses"])
         val = Float64.(model["validation_losses"])
-        length(train) == length(val) == Int(model["epochs"]) || throw(DimensionMismatch("Epoch history mismatch"))
+        first_epoch = Int(get(model, "history_start_epoch", 1))
+        first_epoch in (0, 1) || throw(ArgumentError("Invalid first epoch"))
+        length(train) == length(val) == Int(model["epochs"]) - first_epoch + 1 || throw(DimensionMismatch("Epoch history mismatch"))
         all(isfinite, train) && all(isfinite, val) || throw(ArgumentError("Nonfinite loss history"))
         top = max(maximum(train), maximum(val), 1e-6) * 1.08
         x(i) = 42 + (i-1)*550/max(1,length(train)-1)
         y(v) = 160 - 120*v/top
         points(a) = join(["$(x(i)),$(y(v))" for (i,v) in enumerate(a)], " ")
-        best = Int(model["best_epoch"])
+        best_epoch = Int(model["best_epoch"])
+        best = best_epoch - first_epoch + 1
         1 <= best <= length(val) || throw(ArgumentError("Invalid best epoch"))
-        return """<div class="loss-chart" role="img" aria-label="Fixed-parameter training and validation loss by epoch; best epoch $best">
+        return """<div class="loss-chart" role="img" aria-label="Fixed-parameter training and validation loss by epoch; best epoch $best_epoch">
         <svg viewBox="0 0 640 200">
         <path d="M42 35 V160 H592" fill="none" stroke="#625570"/>
         <polyline points="$(points(train))" fill="none" stroke="#ad91ff" stroke-width="3"/>
         <polyline points="$(points(val))" fill="none" stroke="#74dbc8" stroke-width="3"/>
         <path d="M$(x(best)) 35 V160" stroke="#edba61" stroke-dasharray="4 4"/>
-        <circle cx="$(x(best))" cy="$(y(val[best]))" r="5" fill="#edba61"><title>Best epoch $best: $(val[best])</title></circle>
+        <circle cx="$(x(best))" cy="$(y(val[best]))" r="5" fill="#edba61"><title>Best epoch $best_epoch: $(val[best])</title></circle>
         <text x="42" y="22" fill="#ad91ff" font-size="13">Training</text>
         <text x="145" y="22" fill="#74dbc8" font-size="13">Validation</text>
-        <text x="270" y="22" fill="#edba61" font-size="13">Selected epoch $best</text>
-        <text x="42" y="185" fill="#aaa1bc" font-size="13">Epoch 1</text>
-        <text x="592" y="185" text-anchor="end" fill="#aaa1bc" font-size="13">Epoch $(length(train))</text>
+        <text x="270" y="22" fill="#edba61" font-size="13">Selected epoch $best_epoch</text>
+        <text x="42" y="185" fill="#aaa1bc" font-size="13">Epoch $first_epoch</text>
+        <text x="592" y="185" text-anchor="end" fill="#aaa1bc" font-size="13">Epoch $(model["epochs"])</text>
         </svg></div>"""
     end
     history = get(model, "online_epoch_losses", Any[])
@@ -360,6 +376,17 @@ end
 # numerical values when the user explicitly imports a weight snapshot.
 function parameter_tensors(model)
     arch = model["architecture"]
+    if arch == "vanilla_rnn"
+        v, d, h = Int(model["vocab_size"]), Int(model["embedding_dim"]), Int(model["hidden_dim"])
+        return Pair{String,Vector{Int}}[
+            "Embedding table" => [d,v],
+            "Input weights" => [h,d],
+            "Recurrent weights" => [h,h],
+            "Hidden bias" => [h],
+            "Output projection weights" => [v,h],
+            "Output projection bias" => [v]
+        ]
+    end
     arch in ("neural_bigram", "mlp_ngram") || return Pair{String,Vector{Int}}[]
     v = Int(model["vocab_size"])
     d = Int(model["embedding_dim"])
@@ -432,8 +459,9 @@ function render_model_profile(model, svg)::String
     end
     metrics = IOBuffer()
     println(metrics, metric("Architecture", replace(String(model["architecture"]), "_" => " ")))
-    println(metrics, metric("Context", haskey(model,"context_size") ? "$(model["context_size"]) token(s)" : "Undecided"))
-    println(metrics, metric("Vocabulary", haskey(model,"vocab_size") ? "$(model["vocab_size"]) chars" : "Undecided"))
+    recurrent = model["architecture"] == "vanilla_rnn"
+    println(metrics, metric("Context", recurrent ? "Recurrent state" : haskey(model,"context_size") ? "$(model["context_size"]) token(s)" : "Undecided"))
+    println(metrics, metric("Vocabulary", haskey(model,"vocab_size") ? "$(model["vocab_size"]) $(recurrent ? "bytes" : "chars")" : "Undecided"))
     println(metrics, metric("Embedding width", haskey(model,"embedding_dim") ? string(model["embedding_dim"]) : "Undecided"))
     println(metrics, metric("Parameter count", params_label))
     if haskey(model, "training_examples")
@@ -451,7 +479,14 @@ function render_model_profile(model, svg)::String
         ("best_epoch", "Selected epoch"), ("validation_examples", "Validation examples"),
         ("validation_loss", "Selected validation loss"), ("validation_perplexity", "Validation perplexity"),
         ("validation_accuracy", "Validation accuracy (%)"), ("training_examples_per_second", "Training examples/sec"),
-        ("end_to_end_examples_per_second", "End-to-end examples/sec"), ("checkpoint_kib", "Checkpoint KiB")]
+        ("end_to_end_examples_per_second", "End-to-end examples/sec"), ("checkpoint_kib", "Checkpoint KiB"),
+        ("sequence_length", "Training sequence length"), ("hidden_dim", "Recurrent hidden units"),
+        ("precision", "Precision"), ("test_examples", "Held-out prediction pairs"),
+        ("validation_bpb", "Validation bits/byte"), ("test_loss", "Held-out loss"),
+        ("test_perplexity", "Held-out perplexity"), ("test_bpb", "Held-out bits/byte"),
+        ("test_accuracy", "Held-out accuracy (%)"), ("parameter_storage_kib", "Raw weights KiB"),
+        ("training_storage_kib", "Numerical training KiB"), ("training_updates", "Updates"),
+        ("clipped_updates", "Clipped updates"), ("maximum_gradient_norm", "Maximum pre-clip norm")]
         haskey(model, key) && println(metrics, metric(label, model[key]))
     end
 
@@ -481,7 +516,7 @@ function render_model_profile(model, svg)::String
     sample_label = get(model, "sample_type", "Generation history")
     notes = get(model, "notes", "")
     main_visual = if totals !== nothing && totals > 0
-        web_html(model) * """<details class="architecture-details"><summary>Show simplified neuron architecture (sampled nodes)</summary><div class="diagram-wrap">$svg</div></details>"""
+        web_html(model) * """<details class="architecture-details"><summary>Show simplified architecture$(recurrent ? " (one timestep)" : " (sampled nodes)")</summary><div class="diagram-wrap">$svg</div></details>"""
     else
         """<div class="diagram-wrap">$svg</div>""" * web_html(model)
     end

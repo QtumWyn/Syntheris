@@ -15,7 +15,8 @@ The viewer is standalone/offline, needs no CDN, and loads on a modern desktop br
 | Syntheris-0.1 (full essay) | 2,145 | Recorded trained |
 | Syntheris-0.2 (Shakespeare) | 43,361 | Trained, checkpoint recorded |
 | Syntheris-0.2 (full essay) | 43,361 | Trained, epoch 21 selected |
-| Syntheris-0.3 GRU / 0.4 Transformer | Undetermined | Conceptual only |
+| Syntheris-0.3 vanilla RNN | 61,824 | Trained, epoch 9 selected |
+| Syntheris-0.4 GRU | Undetermined | Conceptual only |
 
 For neural bigrams, connection counts include the V×D embedding lookup parameters, V×D output-weight parameters, and V output biases. For the trained context MLP, counts include the shared embedding table, all hidden-layer weight and bias parameters, and all output weights and biases. The 8-context MLP **shares one embedding table**: its lookup is reused across contexts, and the non-trainable context routing is shown with dashed lines but **is not counted as extra weights**.
 
@@ -69,7 +70,7 @@ Import the generated `.json` through the **Load real weights** button while the 
 
 ## December 1, 2026 update
 
-Separate trained profiles for Experiments 019 and 020 retain the same architecture but different learned parameters and vocabulary mappings. The Shakespeare profile is the default, and the essay profile is available for comparison. Both curves are fixed-parameter training and validation evaluations, not online batch loss. The selected epoch is marked in gold. Previous versions and the GRU/Transformer concepts remain intact.
+Separate trained profiles for Experiments 019 and 020 retain the same architecture but different learned parameters and vocabulary mappings. The Shakespeare profile is the default, and the essay profile is available for comparison. Both curves are fixed-parameter training and validation evaluations, not online batch loss. The selected epoch is marked in gold.
 
 Export the actual Shakespeare weights from your trusted local checkpoint:
 
@@ -86,3 +87,15 @@ Catalog and HTML tensor inventories, SVG XML and edge endpoints, JavaScript synt
 ## Full-screen workspace
 
 The neural canvas fills the viewport. Timeline, tensor controls and research drawers float above it. Use Hide overlays for an uncluttered view and Show overlays or Escape to restore controls. Comparison splits the viewport into two interactive canvases (stacked on narrow screens). Reset view fits both visible networks. The simplified SVG and all experiment records remain available in Research details.
+
+## December 7, 2026 · Recurrent Ascension
+
+Syntheris-0.3 is now the default trained profile: 61,824 FP32 parameter positions, six tensors, 256-byte vocabulary, 32 embedding dimensions and 128 hidden units. The previous hidden state and current hidden state are shown separately, with one recurrent matrix shared over timesteps. The embedding tensor is D×V in this model; no transpose is used. Epoch-zero through epoch-ten fixed losses are shown, and epoch nine is selected. Syntheris-0.4 is a GRU concept; Transformer remains future work.
+
+The RNN research link opens `research/performance/dashboard/recurrent.html`; original CPU/GPU and kernel dashboards remain independent. The recorded run was dirty and CUDA tests were skipped. The checkpoint's actual weights are not included. To inspect them locally:
+
+```bash
+julia --project=core/SyntherisML research/visualizations/export_rnn_checkpoint.jl artifacts/models/wikitext-037-20261208-025045/epoch-009.s03
+```
+
+Choose 0.3 and load `research/visualizations/output/syntheris-0.3-weights.json`. The exporter checks the checkpoint SHA-256 against the archived run before invoking the model's verified checkpoint reader.

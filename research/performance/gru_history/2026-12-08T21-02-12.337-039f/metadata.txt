@@ -1,0 +1,16 @@
+Experiment: SYN-EXP-039F
+Timestamp UTC: 2026-12-08T21-02-12.337
+Julia: 1.13.4
+CPU: arrowlake-s
+Julia threads: 1
+BLAS threads: 1
+BLAS configuration: LBTConfig([ILP64] libopenblas64_.so)
+Seed: 351
+Samples per trial limit: 500
+Seconds per trial budget: 0.5
+Evaluations per sample: 1
+Rounds: 6
+Dimensions: ((16, 32), (16, 64), (32, 128), (64, 256), (128, 512), (256, 1024), (512, 2048))
+Precisions: (Float32, Float64)
+FP32 parity tolerance: 2e-5
+FP64 parity tolerance: 1e-12

@@ -1,6 +1,7 @@
 [workspace]
 members = [
     "native/tokenizer",
-    "native/inference"
-]
+    "native/inference",
+    "gluons/strong_force"
+, "gluons/impulse", "apps/cli"]
 resolver = "3"

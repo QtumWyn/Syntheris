@@ -1,0 +1,2 @@
+precision,input_dim,hidden_dim,parameters,prevalidated_us,packed_us,accumulating_us,packed_speedup,accumulating_speedup,accumulating_speedup_min,accumulating_speedup_max,packed_wins,accumulating_wins,winner,zero_heap,maximum_absolute_error,total_samples
+Float32,32,128,61824,5.71275,5.85875,5.66675,0.9752494937904805,1.0088197907883119,1.0032622112502205,1.009448123620309,0,6,accumulating,true,2.4586915969848633e-7,1800

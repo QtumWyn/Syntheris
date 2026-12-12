@@ -1,0 +1,172 @@
+best_checkpoint = "epoch-002.s03"
+best_checkpoint_sha256 = "97e207c5cb0f624eeaf57c06ca60bca4f6686803556c5bc508d0b8f54c6ecb4f"
+best_epoch = 2
+best_validation_loss = 3.1499437023954595
+blas_config = "LBTConfig([ILP64] libopenblas64_.so)"
+blas_threads = 1
+completed_utc = "2026-12-08T02:38:02.865"
+cpu = "arrowlake-s"
+embedding_dim = 32
+evaluation_tail_policy = "include-all-pairs"
+experiment = "037"
+git_dirty = true
+git_revision = "532b14fa730ccd5f093a66bbf785a563144fe200"
+hidden_dim = 128
+hidden_state_policy = "reset-to-zero-per-chunk"
+julia_threads = 1
+julia_version = "1.13.4"
+learning_gate = true
+learning_rate = 0.1
+max_norm = 5.0
+model_version = "Syntheris-0.3"
+order = "sequential"
+parameter_count = 61824
+patience = 0
+precision = "Float32"
+requested_epochs = 2
+seed = 320
+selection = "strictly-lowest-validation-loss"
+sequence_length = 128
+smoke = true
+started_utc = "2026-12-08T02:38:01.784"
+status = "smoke-complete"
+training_tail_policy = "omit-incomplete-sequence"
+vocab_size = 256
+
+[[epochs]]
+epoch = 0
+generalization_gap = -0.007370705500124863
+new_best = true
+train_eval_seconds = 0.033693254
+validation_eval_seconds = 0.033088023
+
+    [epochs.fixed_train]
+    accuracy = 0.0086669921875
+    bits_per_byte = 8.043124668687726
+    correct_predictions = 71
+    mean_loss = 5.5750691869930415
+    perplexity = 263.76780430688757
+    processed_pairs = 8192
+    sequence_count = 64
+
+    [epochs.fixed_validation]
+    accuracy = 0.0052490234375
+    bits_per_byte = 8.032490988414843
+    correct_predictions = 43
+    mean_loss = 5.567698481492917
+    perplexity = 261.83079682613055
+    processed_pairs = 8192
+    sequence_count = 64
+[[epochs]]
+epoch = 1
+generalization_gap = 0.09454356228030436
+new_best = true
+tokens_per_second = 128938.88866451201
+train_eval_seconds = 0.037575193
+train_seconds = 0.063533974
+validation_eval_seconds = 0.037310967
+
+    [epochs.fixed_train]
+    accuracy = 0.1951904296875
+    bits_per_byte = 4.548282672378539
+    correct_predictions = 1599
+    mean_loss = 3.1526293107488375
+    perplexity = 23.39750308144073
+    processed_pairs = 8192
+    sequence_count = 64
+
+    [epochs.fixed_validation]
+    accuracy = 0.2078857421875
+    bits_per_byte = 4.684680200828311
+    correct_predictions = 1703
+    mean_loss = 3.247172873029142
+    perplexity = 25.71753032110709
+    processed_pairs = 8192
+    sequence_count = 64
+
+    [epochs.online_training]
+    clipped_steps = 0
+    maximum_gradient_norm = 1.9073498870492245
+    mean_gradient_norm = 1.109107042387858
+    mean_loss = 3.5239700707441552
+    processed_pairs = 8192
+    remaining_pairs = 0
+    sequence_count = 64
+[[epochs]]
+epoch = 2
+generalization_gap = 0.11352295214379815
+new_best = true
+tokens_per_second = 128754.29294270405
+train_eval_seconds = 0.036368071
+train_seconds = 0.063625063
+validation_eval_seconds = 0.036065294
+
+    [epochs.fixed_train]
+    accuracy = 0.2142333984375
+    bits_per_byte = 4.380629158440418
+    correct_predictions = 1755
+    mean_loss = 3.0364207502516614
+    perplexity = 20.83055189771923
+    processed_pairs = 8192
+    sequence_count = 64
+
+    [epochs.fixed_validation]
+    accuracy = 0.2220458984375
+    bits_per_byte = 4.54440815852535
+    correct_predictions = 1819
+    mean_loss = 3.1499437023954595
+    perplexity = 23.334750853387607
+    processed_pairs = 8192
+    sequence_count = 64
+
+    [epochs.online_training]
+    clipped_steps = 0
+    maximum_gradient_norm = 2.153064502632929
+    mean_gradient_norm = 1.0976984142780593
+    mean_loss = 3.101093225779715
+    processed_pairs = 8192
+    remaining_pairs = 0
+    sequence_count = 64
+
+[[generation_samples]]
+continuation_bytes = 256
+display_escaped = "\"The history of a t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t\""
+prompt = "The history of"
+raw_file = "sample-1.bin"
+seed = 321
+temperature = 0.0
+[[generation_samples]]
+continuation_bytes = 256
+display_escaped = "\"The history of�a cnn trce pi ar ed it lra dn cias or t ,n aa dosat taeai irar pimayssd t an an t anialft cyir t,aunaieeiaiterssaenlyrranhiae hivrr a ht ea rn thraidin  nsepmaiatmra or i irpe n aat tioan inhnhs toc sbtttarfasrgoaes  m�t flro t se antdis late r mark aarpr\""
+prompt = "The history of"
+raw_file = "sample-2.bin"
+seed = 322
+temperature = 0.7
+[[generation_samples]]
+continuation_bytes = 256
+display_escaped = "\"The history ofsnt �mt auoyphrn@lnT\\\"na wtnri a\\\"tu|aGisa tridaa inlme�rhe nld ahrmislca styrai,elwehn kctmea,0n �amim viiarc�dteraone \\vttnrhfvAstre� sarpdiec a ersi oanwlt ,uhcar fiLlnatylhmlurrn hnsiin rcnoant�diel �wwagpiwe�rdhllnhfc�uee srelh siedrlia rpoaLreitp�ai�e n\""
+prompt = "The history of"
+raw_file = "sample-3.bin"
+seed = 323
+temperature = 1.0
+
+[restored_validation]
+accuracy = 0.2220458984375
+bits_per_byte = 4.54440815852535
+correct_predictions = 1819
+mean_loss = 3.1499437023954595
+perplexity = 23.334750853387607
+processed_pairs = 8192
+sequence_count = 64
+
+[train]
+bytes = 8193
+path = "datasets/raw/general/wikitext-2-raw-v1/train.txt"
+prefix_only = true
+sha256 = "4b7a78f53c56b59009bcd860e15be9df773e32f1bdfa3d8d97db25cf9a8ee3e8"
+
+[validation]
+bytes = 8193
+path = "datasets/raw/general/wikitext-2-raw-v1/validation.txt"
+prefix_only = true
+sha256 = "6cccb5d189bd460415cb7940203165a2d5a5a76ff069598647e62018b603fef3"

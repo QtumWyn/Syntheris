@@ -160,7 +160,8 @@ body.clean-map .header,body.clean-map .workspace-nav,body.clean-map .drawer-togg
       <div class="subtitle">Architecture evolution · recorded runs · future blueprints</div>
     </div></div>
     <div class="actions">
-      <a class="action" style="text-decoration:none" href="../../performance/dashboard/index.html">Performance Observatory</a>
+      <a class="action" style="text-decoration:none" href="../../performance/dashboard/index.html">Performance Observatory</a> <a data-syntheris-chamber="1" class="action" style="text-decoration:none" href="Interaction-Chamber.html">Interaction Chamber</a>
+      <a class="action" style="text-decoration:none" href="../../performance/dashboard/recurrent.html">RNN research</a>
       <label><input type="checkbox" id="edges-toggle" checked> SVG connections</label>
       <button class="action" type="button" id="clean-map">Hide overlays</button>
       <button class="action" type="button" id="reset-view">Reset view</button>
@@ -171,36 +172,15 @@ body.clean-map .header,body.clean-map .workspace-nav,body.clean-map .drawer-togg
   <main class="container"><div class="workspace-nav">
     <div class="section-label">MODEL EVOLUTION TIMELINE</div>
     <nav class="timeline" id="timeline" aria-label="Model versions">
-      <button class="timeline-step" type="button" data-version="syntheris-0.0" aria-pressed="false">
-<span class="timeline-dot archived"></span><span class="timeline-version">0.0</span>
-<strong>Syntheris-0.0</strong><span class="timeline-arch">statistical bigram</span>
-<small>ARCHIVED</small></button>
-<button class="timeline-step" type="button" data-version="syntheris-0.1" aria-pressed="false">
-<span class="timeline-dot trained"></span><span class="timeline-version">0.1</span>
-<strong>Syntheris-0.1</strong><span class="timeline-arch">neural bigram</span>
-<small>TRAINED</small></button>
-<button class="timeline-step" type="button" data-version="syntheris-0.1-essay" aria-pressed="false">
-<span class="timeline-dot trained"></span><span class="timeline-version">0.1 · essay</span>
-<strong>Syntheris-0.1 · Full Essay</strong><span class="timeline-arch">neural bigram</span>
-<small>TRAINED</small></button>
-<button class="timeline-step" type="button" data-version="syntheris-0.2-essay" aria-pressed="false">
-<span class="timeline-dot trained"></span><span class="timeline-version">0.2 · essay</span>
-<strong>Syntheris-0.2 · Full Essay</strong><span class="timeline-arch">mlp ngram</span>
-<small>TRAINED</small></button>
-<button class="timeline-step" type="button" data-version="syntheris-0.2" aria-pressed="false">
-<span class="timeline-dot trained"></span><span class="timeline-version">0.2</span>
-<strong>Syntheris-0.2 · Shakespeare</strong><span class="timeline-arch">mlp ngram</span>
-<small>TRAINED</small></button>
-<button class="timeline-step" type="button" data-version="syntheris-0.3" aria-pressed="false">
-<span class="timeline-dot concept"></span><span class="timeline-version">0.3</span>
-<strong>Syntheris-0.3</strong><span class="timeline-arch">gru</span>
-<small>CONCEPT</small></button>
-<button class="timeline-step" type="button" data-version="syntheris-0.4" aria-pressed="false">
-<span class="timeline-dot concept"></span><span class="timeline-version">0.4</span>
-<strong>Syntheris-0.4</strong><span class="timeline-arch">transformer</span>
-<small>CONCEPT</small></button>
+      <button class="timeline-step" type="button" data-version="syntheris-0.0" aria-pressed="false"><span class="timeline-dot archived"></span><span class="timeline-version">0.0</span><strong>Syntheris-0.0</strong><span class="timeline-arch">statistical bigram</span><small>ARCHIVED</small></button>
+<button class="timeline-step" type="button" data-version="syntheris-0.1" aria-pressed="false"><span class="timeline-dot trained"></span><span class="timeline-version">0.1</span><strong>Syntheris-0.1</strong><span class="timeline-arch">neural bigram</span><small>TRAINED</small></button>
+<button class="timeline-step" type="button" data-version="syntheris-0.1-essay" aria-pressed="false"><span class="timeline-dot trained"></span><span class="timeline-version">0.1 · essay</span><strong>Syntheris-0.1 · Full Essay</strong><span class="timeline-arch">neural bigram</span><small>TRAINED</small></button>
+<button class="timeline-step" type="button" data-version="syntheris-0.2-essay" aria-pressed="false"><span class="timeline-dot trained"></span><span class="timeline-version">0.2 · essay</span><strong>Syntheris-0.2 · Full Essay</strong><span class="timeline-arch">mlp ngram</span><small>TRAINED</small></button>
+<button class="timeline-step" type="button" data-version="syntheris-0.2" aria-pressed="false"><span class="timeline-dot trained"></span><span class="timeline-version">0.2</span><strong>Syntheris-0.2 · Shakespeare</strong><span class="timeline-arch">mlp ngram</span><small>TRAINED</small></button>
+<button class="timeline-step" type="button" data-version="syntheris-0.3" aria-pressed="false"><span class="timeline-dot trained"></span><span class="timeline-version">0.3</span><strong>Syntheris-0.3 · Recurrent Ascension</strong><span class="timeline-arch">vanilla rnn</span><small>TRAINED</small></button>
+<button class="timeline-step" type="button" data-version="syntheris-0.4" aria-pressed="false"><span class="timeline-dot concept"></span><span class="timeline-version">0.4</span><strong>Syntheris-0.4 · GRU</strong><span class="timeline-arch">gru</span><small>CONCEPT</small></button>
     </nav>
-    <p class="help-note">Versions marked <strong>planned</strong> or <strong>concept</strong> are architectural previews, not trained models. Sizes and recorded results for trained 0.1 and 0.2 runs come from the model catalog; future runs can update that catalog from actual parameter arrays.</p>
+    <p class="help-note">Versions marked <strong>planned</strong> or <strong>concept</strong> are architectural previews, not trained models. Sizes and recorded results for trained 0.1–0.3 runs come from the model catalog; future runs can update that catalog from actual parameter arrays.</p>
     <div class="comparison-tools">
       <label><input type="checkbox" id="compare-toggle"> Compare two versions</label>
       <select id="compare-select" aria-label="Version to compare" disabled>
@@ -209,8 +189,8 @@ body.clean-map .header,body.clean-map .workspace-nav,body.clean-map .drawer-togg
 <option value="syntheris-0.1-essay">Syntheris-0.1 · Full Essay · trained</option>
 <option value="syntheris-0.2-essay">Syntheris-0.2 · Full Essay · trained</option>
 <option value="syntheris-0.2">Syntheris-0.2 · Shakespeare · trained</option>
-<option value="syntheris-0.3">Syntheris-0.3 · concept</option>
-<option value="syntheris-0.4">Syntheris-0.4 · concept</option>
+<option value="syntheris-0.3">Syntheris-0.3 · Recurrent Ascension · trained</option>
+<option value="syntheris-0.4">Syntheris-0.4 · GRU · concept</option>
       </select>
     </div>
     </div>
@@ -329,7 +309,6 @@ body.clean-map .header,body.clean-map .workspace-nav,body.clean-map .drawer-togg
 <div class="metric"><span>Vocabulary</span><strong>45 chars</strong></div>
 <div class="metric"><span>Embedding width</span><strong>Undecided</strong></div>
 <div class="metric"><span>Parameter count</span><strong>0</strong></div>
-<div class="metric"><span>Corpus</span><strong>Galactic evolution literature-review abstract</strong></div>
 </div></section>
     <section class="panel"><h3>Parameter breakdown</h3><p class="muted">Empirical transition counts; no SGD-trained neural parameters.</p></section>
     <section class="panel"><h3>Training history</h3><p class="muted">No training-loss history recorded for this version.</p></section>
@@ -670,7 +649,6 @@ gers owirion, er tho</pre></section>
 <div class="metric"><span>Training pairs</span><strong>1087</strong></div>
 <div class="metric"><span>Epochs</span><strong>5</strong></div>
 <div class="metric"><span>Final training-corpus loss</span><strong>2.72643</strong></div>
-<div class="metric"><span>Corpus</span><strong>Galactic evolution literature-review abstract</strong></div>
 </div></section>
     <section class="panel"><h3>Parameter breakdown</h3><div class="breakdown-row"><span>Shared embedding table</span><b>720</b></div>
 <div class="breakdown-row"><span>Output projection (weights + bias)</span><b>765</b></div><div class="breakdown-row sum"><span>Total</span><b>1485</b></div></section>
@@ -1018,7 +996,6 @@ the .m Tgng aldineom</pre></section>
 <div class="metric"><span>Training pairs</span><strong>7175</strong></div>
 <div class="metric"><span>Epochs</span><strong>5</strong></div>
 <div class="metric"><span>Final training-corpus loss</span><strong>2.5124</strong></div>
-<div class="metric"><span>Corpus</span><strong>Full galactic evolution literature review</strong></div>
 </div></section>
     <section class="panel"><h3>Parameter breakdown</h3><div class="breakdown-row"><span>Shared embedding table</span><b>1040</b></div>
 <div class="breakdown-row"><span>Output projection (weights + bias)</span><b>1105</b></div><div class="breakdown-row sum"><span>Total</span><b>2145</b></div></section>
@@ -1092,18 +1069,30 @@ the .m Tgng aldineom</pre></section>
 <text class="subheading" x="757" y="179">128 units · 12 shown</text>
 <text class="heading" x="1053" y="152" font-size="21">Output logits</text>
 <text class="subheading" x="1053" y="179">65 units · 12 shown</text>
-<line class="edge lookup" data-source="l1-u1" data-target="l2-u1" x1="186" y1="298.0" x2="440" y2="212.0"/>
-<line class="edge lookup" data-source="l1-u1" data-target="l2-u24" x1="186" y1="298.0" x2="440" y2="255.0"/>
-<line class="edge lookup" data-source="l1-u2" data-target="l2-u47" x1="186" y1="341.0" x2="440" y2="298.0"/>
-<line class="edge lookup" data-source="l1-u3" data-target="l2-u71" x1="186" y1="384.0" x2="440" y2="341.0"/>
-<line class="edge lookup" data-source="l1-u3" data-target="l2-u94" x1="186" y1="384.0" x2="440" y2="384.0"/>
-<line class="edge lookup" data-source="l1-u4" data-target="l2-u117" x1="186" y1="427.0" x2="440" y2="427.0"/>
-<line class="edge lookup" data-source="l1-u5" data-target="l2-u140" x1="186" y1="470.0" x2="440" y2="470.0"/>
-<line class="edge lookup" data-source="l1-u6" data-target="l2-u163" x1="186" y1="513.0" x2="440" y2="513.0"/>
-<line class="edge lookup" data-source="l1-u6" data-target="l2-u186" x1="186" y1="513.0" x2="440" y2="556.0"/>
-<line class="edge lookup" data-source="l1-u7" data-target="l2-u210" x1="186" y1="556.0" x2="440" y2="599.0"/>
-<line class="edge lookup" data-source="l1-u8" data-target="l2-u233" x1="186" y1="599.0" x2="440" y2="642.0"/>
-<line class="edge lookup" data-source="l1-u8" data-target="l2-u256" x1="186" y1="599.0" x2="440" y2="685.0"/>
+
+
+
+
+
+
+
+
+
+
+
+
+<line class="edge lookup" data-source="l1-u1" data-target="l2-u1" x1="186" y1="298" x2="440" y2="212"/>
+<line class="edge lookup" data-source="l1-u1" data-target="l2-u24" x1="186" y1="298" x2="440" y2="255"/>
+<line class="edge lookup" data-source="l1-u2" data-target="l2-u47" x1="186" y1="341" x2="440" y2="298"/>
+<line class="edge lookup" data-source="l1-u3" data-target="l2-u71" x1="186" y1="384" x2="440" y2="341"/>
+<line class="edge lookup" data-source="l1-u3" data-target="l2-u94" x1="186" y1="384" x2="440" y2="384"/>
+<line class="edge lookup" data-source="l1-u4" data-target="l2-u117" x1="186" y1="427" x2="440" y2="427"/>
+<line class="edge lookup" data-source="l1-u5" data-target="l2-u140" x1="186" y1="470" x2="440" y2="470"/>
+<line class="edge lookup" data-source="l1-u6" data-target="l2-u163" x1="186" y1="513" x2="440" y2="513"/>
+<line class="edge lookup" data-source="l1-u6" data-target="l2-u186" x1="186" y1="513" x2="440" y2="556"/>
+<line class="edge lookup" data-source="l1-u7" data-target="l2-u210" x1="186" y1="556" x2="440" y2="599"/>
+<line class="edge lookup" data-source="l1-u8" data-target="l2-u233" x1="186" y1="599" x2="440" y2="642"/>
+<line class="edge lookup" data-source="l1-u8" data-target="l2-u256" x1="186" y1="599" x2="440" y2="685"/>
 <line class="edge" data-source="l2-u1" data-target="l3-u1" x1="482" y1="212.0" x2="736" y2="212.0"/>
 <line class="edge" data-source="l2-u1" data-target="l3-u13" x1="482" y1="212.0" x2="736" y2="255.0"/>
 <line class="edge" data-source="l2-u1" data-target="l3-u24" x1="482" y1="212.0" x2="736" y2="298.0"/>
@@ -1572,56 +1561,14 @@ the .m Tgng aldineom</pre></section>
   <text x="614.0" y="787" fill="#e4cdff" font-family="system-ui,sans-serif" text-anchor="middle" font-weight="700" font-size="22">43361 trainable neural parameters</text>
   <text x="614.0" y="815" fill="#aaa4bd" font-family="system-ui,sans-serif" text-anchor="middle" font-size="13">Gold lines: embedding lookup · Gray lines: dense projections · Only visible connections drawn</text>
 </svg>
-</div></details>
-  <div class="detail-grid">
-    <section class="panel"><h3>Neuron inspector</h3>
-      <p class="selection muted">Click a visible node to highlight its connections. Scroll to zoom; drag to pan.</p>
-      <p class="micro muted">Structural information only. Live weights, activations and gradients require checkpoint/snapshot data.</p>
-    </section>
-    <section class="panel"><h3>Model metadata</h3><div class="metric-list"><div class="metric"><span>Architecture</span><strong>mlp ngram</strong></div>
-<div class="metric"><span>Context</span><strong>8 token(s)</strong></div>
-<div class="metric"><span>Vocabulary</span><strong>65 chars</strong></div>
-<div class="metric"><span>Embedding width</span><strong>32</strong></div>
-<div class="metric"><span>Parameter count</span><strong>43361</strong></div>
-<div class="metric"><span>Training pairs</span><strong>5732</strong></div>
-<div class="metric"><span>Epochs</span><strong>26</strong></div>
-<div class="metric"><span>Final training-corpus loss</span><strong>1.54976</strong></div>
-<div class="metric"><span>Corpus</span><strong>Galactic evolution</strong></div>
-<div class="metric"><span>Activation</span><strong>tanh</strong></div>
-<div class="metric"><span>Batch size</span><strong>32</strong></div>
-<div class="metric"><span>Selected epoch</span><strong>21</strong></div>
-<div class="metric"><span>Validation examples</span><strong>1428</strong></div>
-<div class="metric"><span>Selected validation loss</span><strong>2.2577732709609495</strong></div>
-<div class="metric"><span>Validation perplexity</span><strong>9.561773964230463</strong></div>
-<div class="metric"><span>Validation accuracy (%)</span><strong>39.78</strong></div>
-</div></section>
-    <section class="panel"><h3>Parameter breakdown</h3><div class="breakdown-row"><span>Shared embedding table</span><b>2080</b></div>
-<div class="breakdown-row"><span>Hidden layer 1 (weights + bias)</span><b>32896</b></div>
-<div class="breakdown-row"><span>Output projection (weights + bias)</span><b>8385</b></div><div class="breakdown-row sum"><span>Total</span><b>43361</b></div></section>
-    <section class="panel"><h3>Training history</h3><div class="loss-chart" role="img" aria-label="Fixed-parameter training and validation loss by epoch; best epoch 21">
-<svg viewBox="0 0 640 200">
-<path d="M42 35 V160 H592" fill="none" stroke="#625570"/>
-<polyline points="42.0,48.888888888888886 64.0,54.28356054694912 86.0,60.26113839863082 108.0,65.97136614580243 130.0,70.63790571746223 152.0,74.10187047445311 174.0,77.03428200064707 196.0,78.39195277615869 218.0,81.09724545353733 240.0,84.02554445137137 262.0,85.9554646078849 284.0,87.78890127296341 306.0,89.20482690672104 328.0,91.2277259652846 350.0,93.3227909562855 372.0,94.46900625186561 394.0,95.05566736268527 416.0,98.35824220238698 438.0,100.01784408174805 460.0,102.76140115343189 482.0,104.57895988292955 504.0,106.08764985204017 526.0,109.33697638976012 548.0,111.57812554032812 570.0,113.07776794704694 592.0,114.62676069408464" fill="none" stroke="#ad91ff" stroke-width="3"/>
-<polyline points="42.0,48.96531039415079 64.0,54.771091843736954 86.0,60.371246875327785 108.0,64.83466330712437 130.0,68.9936453569394 152.0,70.37262975769019 174.0,72.26432128101467 196.0,73.18409718898673 218.0,74.55989885039813 240.0,76.22382782481615 262.0,76.73689255855157 284.0,77.2028241411709 306.0,77.36464319185414 328.0,78.11805838738896 350.0,78.51275382659142 372.0,77.58042576684261 394.0,77.6543439939724 416.0,78.26267634119296 438.0,78.15478505369872 460.0,78.93412705845901 482.0,79.25951745451805 504.0,77.93560517267382 526.0,78.85309236921078 548.0,78.6023711837212 570.0,77.59816328046445 592.0,76.38521774210535" fill="none" stroke="#74dbc8" stroke-width="3"/>
-<path d="M482.0 35 V160" stroke="#edba61" stroke-dasharray="4 4"/>
-<circle cx="482.0" cy="79.25951745451805" r="5" fill="#edba61"><title>Best epoch 21: 2.257773</title></circle>
-<text x="42" y="22" fill="#ad91ff" font-size="13">Training</text>
-<text x="145" y="22" fill="#74dbc8" font-size="13">Validation</text>
-<text x="270" y="22" fill="#edba61" font-size="13">Selected epoch 21</text>
-<text x="42" y="185" fill="#aaa1bc" font-size="13">Epoch 1</text>
-<text x="592" y="185" text-anchor="end" fill="#aaa1bc" font-size="13">Epoch 26</text>
-</svg></div></section>
-    <section class="panel wide"><h3>Experiment 020 · recorded temperature comparison</h3><pre class="sample-content">Temperature 0.5
+</div></details><div class="detail-grid"><section class="panel"><h3>Neuron inspector</h3><p class="selection muted">Click a visible node to highlight its connections. Scroll to zoom; drag to pan.</p><p class="micro muted">Structural information only. Numerical weights require a snapshot.</p></section><section class="panel"><h3>Model metadata</h3><div class="metric-list"><div class="metric"><span>Architecture</span><strong>mlp ngram</strong></div><div class="metric"><span>Context</span><strong>8 tokens</strong></div><div class="metric"><span>Vocabulary</span><strong>65 chars</strong></div><div class="metric"><span>Embedding width</span><strong>32</strong></div><div class="metric"><span>Parameter count</span><strong>43361</strong></div><div class="metric"><span>Training pairs</span><strong>5732</strong></div><div class="metric"><span>Epochs</span><strong>26</strong></div><div class="metric"><span>Final training-corpus loss</span><strong>1.549757</strong></div><div class="metric"><span>Corpus</span><strong>Galactic evolution</strong></div><div class="metric"><span>Activation</span><strong>tanh</strong></div><div class="metric"><span>Batch size</span><strong>32</strong></div><div class="metric"><span>Selected epoch</span><strong>21</strong></div><div class="metric"><span>Validation examples</span><strong>1428</strong></div><div class="metric"><span>Selected validation loss</span><strong>2.2577732709609495</strong></div><div class="metric"><span>Validation perplexity</span><strong>9.561773964230463</strong></div><div class="metric"><span>Validation accuracy (%)</span><strong>39.78</strong></div></div></section><section class="panel"><h3>Parameter breakdown</h3><div class="breakdown-row"><span>Shared embedding table</span><b>2080</b></div><div class="breakdown-row"><span>Hidden layer 1 (weights + bias)</span><b>32896</b></div><div class="breakdown-row"><span>Output projection (weights + bias)</span><b>8385</b></div><div class="breakdown-row sum"><span>Total</span><b>43361</b></div></section><section class="panel"><h3>Training history</h3><div class="loss-chart" role="img" aria-label="Training and validation loss; selected epoch 21"><svg viewBox="0 0 640 200"><path d="M42 35 V160 H592" fill="none" stroke="#625570"/><polyline points="42.00,48.89 64.00,54.28 86.00,60.26 108.00,65.97 130.00,70.64 152.00,74.10 174.00,77.03 196.00,78.39 218.00,81.10 240.00,84.03 262.00,85.96 284.00,87.79 306.00,89.20 328.00,91.23 350.00,93.32 372.00,94.47 394.00,95.06 416.00,98.36 438.00,100.02 460.00,102.76 482.00,104.58 504.00,106.09 526.00,109.34 548.00,111.58 570.00,113.08 592.00,114.63" fill="none" stroke="#ad91ff" stroke-width="3"/><polyline points="42.00,48.97 64.00,54.77 86.00,60.37 108.00,64.83 130.00,68.99 152.00,70.37 174.00,72.26 196.00,73.18 218.00,74.56 240.00,76.22 262.00,76.74 284.00,77.20 306.00,77.36 328.00,78.12 350.00,78.51 372.00,77.58 394.00,77.65 416.00,78.26 438.00,78.15 460.00,78.93 482.00,79.26 504.00,77.94 526.00,78.85 548.00,78.60 570.00,77.60 592.00,76.39" fill="none" stroke="#74dbc8" stroke-width="3"/><path d="M482.0 35 V160" stroke="#edba61" stroke-dasharray="4 4"/><circle cx="482.0" cy="79.25951745451805" r="5" fill="#edba61"><title>Best epoch 21: 2.257773</title></circle><text x="42" y="22" fill="#ad91ff" font-size="13">Training</text><text x="145" y="22" fill="#74dbc8" font-size="13">Validation</text><text x="270" y="22" fill="#edba61" font-size="13">Selected epoch 21</text><text x="42" y="185" fill="#aaa1bc" font-size="13">Epoch 1</text><text x="592" y="185" text-anchor="end" fill="#aaa1bc" font-size="13">Epoch 26</text></svg></div></section><section class="panel wide"><h3>Experiment 020 · recorded temperature comparison</h3><pre class="sample-content">Temperature 0.5
 When peopens andend andere. This mhate a allictis deveras fhate a and in the tore gh ar erserre they bhe vente the commege as the romede chis cheseden a dever o morst ing of the conse of arge as deve anding o
 
 Temperature 0.8
 When peone, shdar gain the estre the girac formesiner month sedre, a galanticts af of thiould sfjenting molaul of the starcenshat ey mesimes theolder &amp; anes. Thathis, chese of dily cogeda tha Otabesich so gel
 
 Temperature 1.0
-When peomeas doder. (hetr asivhe the gulac ergats mate of o reltic ferderctigith is arserrte denthey EhecumHthat hhar that chrsedNey fhin thete of roc 2bint, de qorstardend oncas hede rel tin as ansian. mhat </pre></section>
-    <section class="panel wide"><h3>Research notes</h3><p class="muted">Dec 1, 2026. Experiment 020: five stale epochs, restored epoch 21; Experiment 018 reached epoch 100 with validation loss 3.83524707. Curves are fixed-parameter epoch evaluations, rounded as printed; no essay checkpoint supplied. Historical generations are not a controlled comparison.</p></section>
-  </div>
-</article></template>
+When peomeas doder. (hetr asivhe the gulac ergats mate of o reltic ferderctigith is arserrte denthey EhecumHthat hhar that chrsedNey fhin thete of roc 2bint, de qorstardend oncas hede rel tin as ansian. mhat </pre></section><section class="panel wide"><h3>Research notes</h3><p class="muted">Dec 1, 2026. Experiment 020: five stale epochs, restored epoch 21; Experiment 018 reached epoch 100 with validation loss 3.83524707. Curves are fixed-parameter epoch evaluations, rounded as printed; no essay checkpoint supplied. Historical generations are not a controlled comparison.</p></section></div></article></template>
 <template id="template-syntheris-0.2"><article class="model-profile" data-model-id="syntheris-0.2">
   <div class="profile-heading">
     <div><div class="eyebrow">ARCHITECTURE VIEW</div>
@@ -1678,18 +1625,30 @@ When peomeas doder. (hetr asivhe the gulac ergats mate of o reltic ferderctigith
 <text class="subheading" x="757" y="179">128 units · 12 shown</text>
 <text class="heading" x="1053" y="152" font-size="21">Output logits</text>
 <text class="subheading" x="1053" y="179">65 units · 12 shown</text>
-<line class="edge lookup" data-source="l1-u1" data-target="l2-u1" x1="186" y1="298.0" x2="440" y2="212.0"/>
-<line class="edge lookup" data-source="l1-u1" data-target="l2-u24" x1="186" y1="298.0" x2="440" y2="255.0"/>
-<line class="edge lookup" data-source="l1-u2" data-target="l2-u47" x1="186" y1="341.0" x2="440" y2="298.0"/>
-<line class="edge lookup" data-source="l1-u3" data-target="l2-u71" x1="186" y1="384.0" x2="440" y2="341.0"/>
-<line class="edge lookup" data-source="l1-u3" data-target="l2-u94" x1="186" y1="384.0" x2="440" y2="384.0"/>
-<line class="edge lookup" data-source="l1-u4" data-target="l2-u117" x1="186" y1="427.0" x2="440" y2="427.0"/>
-<line class="edge lookup" data-source="l1-u5" data-target="l2-u140" x1="186" y1="470.0" x2="440" y2="470.0"/>
-<line class="edge lookup" data-source="l1-u6" data-target="l2-u163" x1="186" y1="513.0" x2="440" y2="513.0"/>
-<line class="edge lookup" data-source="l1-u6" data-target="l2-u186" x1="186" y1="513.0" x2="440" y2="556.0"/>
-<line class="edge lookup" data-source="l1-u7" data-target="l2-u210" x1="186" y1="556.0" x2="440" y2="599.0"/>
-<line class="edge lookup" data-source="l1-u8" data-target="l2-u233" x1="186" y1="599.0" x2="440" y2="642.0"/>
-<line class="edge lookup" data-source="l1-u8" data-target="l2-u256" x1="186" y1="599.0" x2="440" y2="685.0"/>
+
+
+
+
+
+
+
+
+
+
+
+
+<line class="edge lookup" data-source="l1-u1" data-target="l2-u1" x1="186" y1="298" x2="440" y2="212"/>
+<line class="edge lookup" data-source="l1-u1" data-target="l2-u24" x1="186" y1="298" x2="440" y2="255"/>
+<line class="edge lookup" data-source="l1-u2" data-target="l2-u47" x1="186" y1="341" x2="440" y2="298"/>
+<line class="edge lookup" data-source="l1-u3" data-target="l2-u71" x1="186" y1="384" x2="440" y2="341"/>
+<line class="edge lookup" data-source="l1-u3" data-target="l2-u94" x1="186" y1="384" x2="440" y2="384"/>
+<line class="edge lookup" data-source="l1-u4" data-target="l2-u117" x1="186" y1="427" x2="440" y2="427"/>
+<line class="edge lookup" data-source="l1-u5" data-target="l2-u140" x1="186" y1="470" x2="440" y2="470"/>
+<line class="edge lookup" data-source="l1-u6" data-target="l2-u163" x1="186" y1="513" x2="440" y2="513"/>
+<line class="edge lookup" data-source="l1-u6" data-target="l2-u186" x1="186" y1="513" x2="440" y2="556"/>
+<line class="edge lookup" data-source="l1-u7" data-target="l2-u210" x1="186" y1="556" x2="440" y2="599"/>
+<line class="edge lookup" data-source="l1-u8" data-target="l2-u233" x1="186" y1="599" x2="440" y2="642"/>
+<line class="edge lookup" data-source="l1-u8" data-target="l2-u256" x1="186" y1="599" x2="440" y2="685"/>
 <line class="edge" data-source="l2-u1" data-target="l3-u1" x1="482" y1="212.0" x2="736" y2="212.0"/>
 <line class="edge" data-source="l2-u1" data-target="l3-u13" x1="482" y1="212.0" x2="736" y2="255.0"/>
 <line class="edge" data-source="l2-u1" data-target="l3-u24" x1="482" y1="212.0" x2="736" y2="298.0"/>
@@ -2158,49 +2117,7 @@ When peomeas doder. (hetr asivhe the gulac ergats mate of o reltic ferderctigith
   <text x="614.0" y="787" fill="#e4cdff" font-family="system-ui,sans-serif" text-anchor="middle" font-weight="700" font-size="22">43361 trainable neural parameters</text>
   <text x="614.0" y="815" fill="#aaa4bd" font-family="system-ui,sans-serif" text-anchor="middle" font-size="13">Gold lines: embedding lookup · Gray lines: dense projections · Only visible connections drawn</text>
 </svg>
-</div></details>
-  <div class="detail-grid">
-    <section class="panel"><h3>Neuron inspector</h3>
-      <p class="selection muted">Click a visible node to highlight its connections. Scroll to zoom; drag to pan.</p>
-      <p class="micro muted">Structural information only. Live weights, activations and gradients require checkpoint/snapshot data.</p>
-    </section>
-    <section class="panel"><h3>Model metadata</h3><div class="metric-list"><div class="metric"><span>Architecture</span><strong>mlp ngram</strong></div>
-<div class="metric"><span>Context</span><strong>8 token(s)</strong></div>
-<div class="metric"><span>Vocabulary</span><strong>65 chars</strong></div>
-<div class="metric"><span>Embedding width</span><strong>32</strong></div>
-<div class="metric"><span>Parameter count</span><strong>43361</strong></div>
-<div class="metric"><span>Training pairs</span><strong>892307</strong></div>
-<div class="metric"><span>Epochs</span><strong>30</strong></div>
-<div class="metric"><span>Final training-corpus loss</span><strong>1.52475</strong></div>
-<div class="metric"><span>Corpus</span><strong>Tiny Shakespeare</strong></div>
-<div class="metric"><span>Activation</span><strong>tanh</strong></div>
-<div class="metric"><span>Batch size</span><strong>256</strong></div>
-<div class="metric"><span>Selected epoch</span><strong>30</strong></div>
-<div class="metric"><span>Validation examples</span><strong>223071</strong></div>
-<div class="metric"><span>Selected validation loss</span><strong>1.785655</strong></div>
-<div class="metric"><span>Validation perplexity</span><strong>5.9635</strong></div>
-<div class="metric"><span>Validation accuracy (%)</span><strong>48.6</strong></div>
-<div class="metric"><span>Training examples/sec</span><strong>156119.24</strong></div>
-<div class="metric"><span>End-to-end examples/sec</span><strong>90775.59</strong></div>
-<div class="metric"><span>Checkpoint KiB</span><strong>171.121</strong></div>
-</div></section>
-    <section class="panel"><h3>Parameter breakdown</h3><div class="breakdown-row"><span>Shared embedding table</span><b>2080</b></div>
-<div class="breakdown-row"><span>Hidden layer 1 (weights + bias)</span><b>32896</b></div>
-<div class="breakdown-row"><span>Output projection (weights + bias)</span><b>8385</b></div><div class="breakdown-row sum"><span>Total</span><b>43361</b></div></section>
-    <section class="panel"><h3>Training history</h3><div class="loss-chart" role="img" aria-label="Fixed-parameter training and validation loss by epoch; best epoch 30">
-<svg viewBox="0 0 640 200">
-<path d="M42 35 V160 H592" fill="none" stroke="#625570"/>
-<polyline points="42.0,50.151841510891146 60.96551724137931,59.485530095560534 79.93103448275862,65.54063177677705 98.89655172413794,69.72933696432806 117.86206896551724,73.09635756482983 136.82758620689657,75.49496757288932 155.79310344827587,77.46510541855915 174.75862068965517,79.07141395434452 193.72413793103448,80.03451662927903 212.68965517241378,81.12069664142469 231.6551724137931,81.93550937098618 250.6206896551724,82.78434964314206 269.58620689655174,83.35675167580908 288.55172413793105,83.91394083776188 307.51724137931035,84.22843495009657 326.48275862068965,84.83325319325739 345.44827586206895,85.21670284107233 364.41379310344826,85.50024989865194 383.37931034482756,85.74024359739559 402.3448275862069,86.05355290671515 421.3103448275862,86.28558472919717 440.2758620689655,86.48434728301446 459.2413793103448,86.72481490296417 478.2068965517241,86.88523723121203 497.17241379310343,87.08153539475788 516.1379310344828,87.2698716820421 535.1034482758621,87.34645734893975 554.0689655172414,87.4344171247826 573.0344827586207,87.67099859084269 592.0,87.73905367603145" fill="none" stroke="#ad91ff" stroke-width="3"/>
-<polyline points="42.0,48.8888888888889 60.96551724137931,57.476388534632804 79.93103448275862,62.22683252771469 98.89655172413794,65.17215803907331 117.86206896551724,67.47148155446534 136.82758620689657,68.74642438298066 155.79310344827587,69.92648818604479 174.75862068965517,71.03811776695531 193.72413793103448,71.24270955160704 212.68965517241378,71.85236179106957 231.6551724137931,72.42428990253052 250.6206896551724,72.86086611754365 269.58620689655174,73.18175816616001 288.55172413793105,73.47246143395098 307.51724137931035,73.63719644517391 326.48275862068965,73.98069453531883 345.44827586206895,74.1819214794076 364.41379310344826,74.39897739177844 383.37931034482756,74.39291120034099 402.3448275862069,74.53627236517109 421.3103448275862,74.71565154166095 440.2758620689655,74.73925281772223 459.2413793103448,74.99071540965227 478.2068965517241,74.95792006219364 497.17241379310343,75.05787004454953 516.1379310344828,75.14346021436215 535.1034482758621,75.17303289761966 554.0689655172414,75.06630584201723 573.0344827586207,75.29563631362475 592.0,75.37402288110539" fill="none" stroke="#74dbc8" stroke-width="3"/>
-<path d="M592.0 35 V160" stroke="#edba61" stroke-dasharray="4 4"/>
-<circle cx="592.0" cy="75.37402288110539" r="5" fill="#edba61"><title>Best epoch 30: 1.785655</title></circle>
-<text x="42" y="22" fill="#ad91ff" font-size="13">Training</text>
-<text x="145" y="22" fill="#74dbc8" font-size="13">Validation</text>
-<text x="270" y="22" fill="#edba61" font-size="13">Selected epoch 30</text>
-<text x="42" y="185" fill="#aaa1bc" font-size="13">Epoch 1</text>
-<text x="592" y="185" text-anchor="end" fill="#aaa1bc" font-size="13">Epoch 30</text>
-</svg></div></section>
-    <section class="panel wide"><h3>Experiment 019 · temperature 0.8, recorded generation</h3><pre class="sample-content">First Citizen:
+</div></details><div class="detail-grid"><section class="panel"><h3>Neuron inspector</h3><p class="selection muted">Click a visible node to highlight its connections. Scroll to zoom; drag to pan.</p><p class="micro muted">Structural information only. Numerical weights require a snapshot.</p></section><section class="panel"><h3>Model metadata</h3><div class="metric-list"><div class="metric"><span>Architecture</span><strong>mlp ngram</strong></div><div class="metric"><span>Context</span><strong>8 tokens</strong></div><div class="metric"><span>Vocabulary</span><strong>65 chars</strong></div><div class="metric"><span>Embedding width</span><strong>32</strong></div><div class="metric"><span>Parameter count</span><strong>43361</strong></div><div class="metric"><span>Training pairs</span><strong>892307</strong></div><div class="metric"><span>Epochs</span><strong>30</strong></div><div class="metric"><span>Final training-corpus loss</span><strong>1.524746</strong></div><div class="metric"><span>Corpus</span><strong>Tiny Shakespeare</strong></div><div class="metric"><span>Activation</span><strong>tanh</strong></div><div class="metric"><span>Batch size</span><strong>256</strong></div><div class="metric"><span>Selected epoch</span><strong>30</strong></div><div class="metric"><span>Validation examples</span><strong>223071</strong></div><div class="metric"><span>Selected validation loss</span><strong>1.785655</strong></div><div class="metric"><span>Validation perplexity</span><strong>5.9635</strong></div><div class="metric"><span>Validation accuracy (%)</span><strong>48.6</strong></div><div class="metric"><span>Training examples/sec</span><strong>156119.24</strong></div><div class="metric"><span>End-to-end examples/sec</span><strong>90775.59</strong></div><div class="metric"><span>Checkpoint KiB</span><strong>171.121</strong></div></div></section><section class="panel"><h3>Parameter breakdown</h3><div class="breakdown-row"><span>Shared embedding table</span><b>2080</b></div><div class="breakdown-row"><span>Hidden layer 1 (weights + bias)</span><b>32896</b></div><div class="breakdown-row"><span>Output projection (weights + bias)</span><b>8385</b></div><div class="breakdown-row sum"><span>Total</span><b>43361</b></div></section><section class="panel"><h3>Training history</h3><div class="loss-chart" role="img" aria-label="Training and validation loss; selected epoch 30"><svg viewBox="0 0 640 200"><path d="M42 35 V160 H592" fill="none" stroke="#625570"/><polyline points="42.00,50.15 60.97,59.49 79.93,65.54 98.90,69.73 117.86,73.10 136.83,75.49 155.79,77.47 174.76,79.07 193.72,80.03 212.69,81.12 231.66,81.94 250.62,82.78 269.59,83.36 288.55,83.91 307.52,84.23 326.48,84.83 345.45,85.22 364.41,85.50 383.38,85.74 402.34,86.05 421.31,86.29 440.28,86.48 459.24,86.72 478.21,86.89 497.17,87.08 516.14,87.27 535.10,87.35 554.07,87.43 573.03,87.67 592.00,87.74" fill="none" stroke="#ad91ff" stroke-width="3"/><polyline points="42.00,48.89 60.97,57.48 79.93,62.23 98.90,65.17 117.86,67.47 136.83,68.75 155.79,69.93 174.76,71.04 193.72,71.24 212.69,71.85 231.66,72.42 250.62,72.86 269.59,73.18 288.55,73.47 307.52,73.64 326.48,73.98 345.45,74.18 364.41,74.40 383.38,74.39 402.34,74.54 421.31,74.72 440.28,74.74 459.24,74.99 478.21,74.96 497.17,75.06 516.14,75.14 535.10,75.17 554.07,75.07 573.03,75.30 592.00,75.37" fill="none" stroke="#74dbc8" stroke-width="3"/><path d="M592.0 35 V160" stroke="#edba61" stroke-dasharray="4 4"/><circle cx="592.0" cy="75.37402288110539" r="5" fill="#edba61"><title>Best epoch 30: 1.785655</title></circle><text x="42" y="22" fill="#ad91ff" font-size="13">Training</text><text x="145" y="22" fill="#74dbc8" font-size="13">Validation</text><text x="270" y="22" fill="#edba61" font-size="13">Selected epoch 30</text><text x="42" y="185" fill="#aaa1bc" font-size="13">Epoch 1</text><text x="592" y="185" text-anchor="end" fill="#aaa1bc" font-size="13">Epoch 30</text></svg></div></section><section class="panel wide"><h3>Experiment 019 · temperature 0.8, recorded generation</h3><pre class="sample-content">First Citizen:
 The aman, and all this speak:
 A his and the atter think all inly shoussive him,
 If there worself, sir,
@@ -2211,7 +2128,7 @@ To evise the complet.
 
 First Serving:
 In mine me repure;
-And in that&#39;s again
+And in that&#x27;s again
 To hase cause your greeve, at the and fly, and be speak.
 
 CLIFFORD:
@@ -2219,22 +2136,50 @@ They are.
 Poor, the dance.
 
 KING RICHARD III:
-Sir thick&#39;d bughts and shall
+Sir thick&#x27;d bughts and shall
 Will nor the even mine of all the good done all quil
-Tider ha</pre></section>
-    <section class="panel wide"><h3>Research notes</h3><p class="muted">Dec 1, 2026. Experiment 019: 104,580 updates, 26,769,210 examples processed, 171.4664 s training and 123.4279 s evaluation; 24/24 assertions. Checkpoint artifacts/models/syntheris_0_2_shakespeare.jls, verified generation parity by user. Experiment 016: 197/197 assertions, max sampled gradient error 7.6151e-11; 017: 28/28; 018: 34/34. Trained research candidate, not a formal release tag. No actual numerical weights embedded. Full-corpus vocabulary exposes validation character inventory.</p></section>
+Tider ha</pre></section><section class="panel wide"><h3>Research notes</h3><p class="muted">Dec 1, 2026. Experiment 019: 104,580 updates, 26,769,210 examples processed, 171.4664 s training and 123.4279 s evaluation; 24/24 assertions. Checkpoint artifacts/models/syntheris_0_2_shakespeare.jls, verified generation parity by user. Experiment 016: 197/197 assertions, max sampled gradient error 7.6151e-11; 017: 28/28; 018: 34/34. Trained research candidate, not a formal release tag. No actual numerical weights embedded. Full-corpus vocabulary exposes validation character inventory.</p></section></div></article></template>
+<template id="template-syntheris-0.3"><article class="model-profile" data-model-id="syntheris-0.3"><div class="profile-heading"><div><div class="eyebrow">ARCHITECTURE VIEW</div><h2>Syntheris-0.3 · Recurrent Ascension</h2><p>Byte-level tanh RNN with persistent autoregressive hidden state, analytically differentiated BPTT and a preallocated SGD engine. Trained on full WikiText-2.</p></div><span class="status-pill trained">TRAINED</span></div><section class="web-panel parameter-web" data-model-id="syntheris-0.3" data-arch="vanilla_rnn" data-total="61824" data-vocab="256" data-dim="32" data-context="1" data-hidden="128">
+  <div class="web-heading"><div><div class="eyebrow">NEURAL WEB · ALL PARAMETER CONNECTIONS</div>
+   <h3>Every strand of <span>Whinje's brain.</span></h3>
+   <p>61824 trainable parameter connections · 6 tensors · each trainable weight and bias is represented</p></div>
+   <div class="web-count">61824<small>weight + bias connections</small></div></div>
+  <div class="web-controls">
+    <label>Explore tensor <select class="web-group"><option value="all">Entire neural web</option></select></label>
+    <button class="action web-fit" type="button">Fit network</button>
+    <button class="action web-animate" type="button">Pause pulses</button>
+    <label>Zoom <input class="web-zoom" type="range" min="0" max="100" value="0" aria-label="Neural web zoom"></label>
+    <label>Parameter # <input class="web-jump" type="number" min="1" max="61824" value="1" aria-label="Global parameter index"></label>
+    <button class="action web-go" type="button">Inspect #</button>
+    <label class="web-upload-label">Load real weights <input type="file" class="web-upload" accept="application/json,.json"></label>
   </div>
-</article></template>
-<template id="template-syntheris-0.3"><article class="model-profile" data-model-id="syntheris-0.3">
+  <div class="web-stage"><canvas class="web-canvas" role="img" aria-label="Animated neural network with all 61824 parameter connections"></canvas>
+    <div class="web-hud"><div class="web-pill"><span class="live-dot"></span>FULL WEB · 61824 EDGES</div></div>
+    <div class="web-tip" hidden></div><div class="web-hint">Drag to pan · wheel to zoom · hover a connection · click to pin · inspect by global index</div>
+  </div>
+  <div class="web-footer"><span class="web-inspector">Every parameter has a unique connection. Hover or jump to inspect one.</span>
+    <span class="web-mode">Structural diagram · no numerical weight snapshot loaded</span></div>
+  <div class="web-legend"><span><i class="web-dot" style="background:#bba0ff"></i> Embedding connections</span><span><i class="web-dot" style="background:#6edbdb"></i> Dense weights</span><span><i class="web-dot" style="background:#fab37a"></i> Bias links</span></div>
+  <p class="web-note">All parameter connections are rendered, not a 16-node sample. Moving pulses are illustrative, not recorded activations; a learned weight value is shown only after importing its real Julia snapshot. Proposed architectures are structural previews, not trained models. Dashed context routing is non-parametric and is excluded from totals.</p>
+  <div class="web-tensor-data" hidden><span class="web-tensor-spec" data-name="Embedding table" data-shape="32,256" data-count="8192"></span><span class="web-tensor-spec" data-name="Input weights" data-shape="128,32" data-count="4096"></span><span class="web-tensor-spec" data-name="Recurrent weights" data-shape="128,128" data-count="16384"></span><span class="web-tensor-spec" data-name="Hidden bias" data-shape="128" data-count="128"></span><span class="web-tensor-spec" data-name="Output projection weights" data-shape="256,128" data-count="32768"></span><span class="web-tensor-spec" data-name="Output projection bias" data-shape="256" data-count="256"></span></div>
+</section><details class="architecture-details"><summary>Show simplified architecture (one timestep)</summary><div class="diagram-wrap"><svg xmlns="http://www.w3.org/2000/svg" class="network-svg" viewBox="0 0 1130 700" role="img" aria-label="Vanilla recurrent network schematic"><rect width="1130" height="700" fill="#100d1b"/><g font-family="system-ui,sans-serif" text-anchor="middle" fill="#eee6f7"><text x="565" y="65" font-size="33" font-weight="700">Syntheris-0.3 · Vanilla RNN</text><text x="565" y="105" font-size="16" fill="#b9a7d4">One recurrent timestep · shared parameters across time</text><g stroke="#8c71b6" stroke-width="2"><rect x="40" y="295" width="190" height="105" rx="14" fill="#30243d"/><rect x="300" y="295" width="190" height="105" rx="14" fill="#30243d"/><rect x="570" y="295" width="190" height="105" rx="14" fill="#173b39"/><rect x="850" y="295" width="230" height="105" rx="14" fill="#3e2746"/><rect x="570" y="145" width="190" height="90" rx="14" fill="#29283f"/></g><g font-size="19" font-weight="700"><text x="135" y="333">Input byte</text><text x="395" y="333">Embedding</text><text x="665" y="333">Current state</text><text x="965" y="333">Output logits</text><text x="665" y="180">Previous state</text></g><g font-size="15" fill="#c7b9dc"><text x="135" y="365">256 possible IDs</text><text x="395" y="365">32 dimensions</text><text x="665" y="365">128 tanh units</text><text x="965" y="365">256 byte scores</text><text x="665" y="209">128 units at t−1</text></g><g stroke="#c7a0ff" stroke-width="3" fill="none"><path d="M230 347 H300 l-9 -6 m9 6 l-9 6"/><path d="M490 347 H570 l-9 -6 m9 6 l-9 6"/><path d="M760 347 H850 l-9 -6 m9 6 l-9 6"/><path d="M665 235 V295 l-6 -9 m6 9 l6 -9"/><path d="M760 390 H805 V190 H760 l9 -6 m-9 6 l9 6" stroke-dasharray="5 5"/></g><g font-size="13" fill="#d5c6f1"><text x="265" y="278">E</text><text x="530" y="278">Wₓ</text><text x="805" y="278">Wᵧ</text><text x="628" y="265">Wₕ</text><text x="930" y="178">State carried to next step</text></g><text x="565" y="482" font-size="24">hₜ = tanh(Wₓ eₜ + Wₕ hₜ₋₁ + bₕ)</text><text x="565" y="522" font-size="21">zₜ = Wᵧ hₜ + bᵧ</text><text x="565" y="606" font-size="23" fill="#d5b8ff">61,824 trainable parameters · six tensors</text><text x="565" y="637" font-size="14" fill="#a9a2bc">Schematic only. Full neural web renders every parameter position; no learned values invented.</text></g></svg></div></details><div class="detail-grid"><section class="panel"><h3>Neuron inspector</h3><p class="selection muted">Structural view. Previous and current recurrent states are distinct timestep roles, not separate parameter sets.</p></section><section class="panel"><h3>Model metadata</h3><div class="metric-list"><div class="metric"><span>Architecture</span><strong>Vanilla tanh RNN</strong></div><div class="metric"><span>Context</span><strong>Recurrent state</strong></div><div class="metric"><span>Vocabulary</span><strong>256 bytes</strong></div><div class="metric"><span>Embedding width</span><strong>32</strong></div><div class="metric"><span>Hidden units</span><strong>128</strong></div><div class="metric"><span>Sequence length</span><strong>128</strong></div><div class="metric"><span>Precision</span><strong>FP32</strong></div><div class="metric"><span>Trainable parameters</span><strong>61,824</strong></div><div class="metric"><span>Corpus</span><strong>WikiText-2 raw</strong></div><div class="metric"><span>Epochs</span><strong>10</strong></div><div class="metric"><span>Selected epoch</span><strong>9</strong></div><div class="metric"><span>Training loss</span><strong>1.731465</strong></div><div class="metric"><span>Validation loss</span><strong>1.735102</strong></div><div class="metric"><span>Validation accuracy</span><strong>50.71%</strong></div><div class="metric"><span>Validation BPB</span><strong>2.503223</strong></div><div class="metric"><span>Test loss</span><strong>1.757045</strong></div><div class="metric"><span>Test perplexity</span><strong>5.795288</strong></div><div class="metric"><span>Test BPB</span><strong>2.534880</strong></div><div class="metric"><span>Test accuracy</span><strong>50.20%</strong></div><div class="metric"><span>Weight storage</span><strong>241.5 KiB</strong></div><div class="metric"><span>Numerical training storage</span><strong>965 KiB</strong></div><div class="metric"><span>Training throughput</span><strong>211,506 bytes/s</strong></div><div class="metric"><span>Clipped updates</span><strong>1,665 / 853,730</strong></div><div class="metric"><span>Maximum pre-clip norm</span><strong>3,308,355</strong></div><div class="metric"><span>CPU assertions</span><strong>10,806</strong></div></div></section><section class="panel"><h3>Parameter breakdown</h3><div class="breakdown-row"><span>Embedding table · 32 × 256</span><b>8,192</b></div><div class="breakdown-row"><span>Input weights · 128 × 32</span><b>4,096</b></div><div class="breakdown-row"><span>Recurrent weights · 128 × 128</span><b>16,384</b></div><div class="breakdown-row"><span>Hidden bias · 128</span><b>128</b></div><div class="breakdown-row"><span>Output projection weights · 256 × 128</span><b>32,768</b></div><div class="breakdown-row"><span>Output projection bias · 256</span><b>256</b></div><div class="breakdown-row sum"><span>Total</span><b>61,824</b></div></section><section class="panel"><h3>Training history</h3><div class="loss-chart"><svg viewBox="0 0 640 200" role="img" aria-label="Fixed losses, epoch zero to ten"><path d="M42 35 V160 H592" fill="none" stroke="#625570"/><polyline points="42.000,48.889 97.000,123.955 152.000,124.576 207.000,124.962 262.000,125.089 317.000,125.332 372.000,125.361 427.000,125.331 482.000,125.372 537.000,125.493 592.000,125.458" fill="none" stroke="#ad91ff" stroke-width="3"/><polyline points="42.000,48.889 97.000,123.992 152.000,124.555 207.000,124.897 262.000,125.024 317.000,125.259 372.000,125.291 427.000,125.272 482.000,125.314 537.000,125.421 592.000,125.412" fill="none" stroke="#74dbc8" stroke-width="3"/><path d="M537 35 V160" stroke="#edba61" stroke-dasharray="4 4"/><circle cx="537" cy="125.421" r="5" fill="#edba61"><title>Epoch 9: 1.7351020972737636</title></circle><text x="42" y="22" fill="#ad91ff" font-size="13">Training</text><text x="145" y="22" fill="#74dbc8" font-size="13">Validation</text><text x="270" y="22" fill="#edba61" font-size="13">Selected epoch 9</text><text x="42" y="185" fill="#aaa1bc" font-size="13">Epoch 0</text><text x="592" y="185" text-anchor="end" fill="#aaa1bc" font-size="13">Epoch 10</text></svg></div></section><section class="panel wide"><h3>Experiment 037 · selected epoch 9 · raw generation</h3><pre class="sample-content">Temperature 0.0 (seed 321)
+The history of the starling in the starling in the starling in the starling in the starling in the starling in the starling in the starling in the starling in the starling in the starling in the starling in the starling in the starling in the starling in the starling in
+
+Temperature 0.7 (seed 322)
+The history often starling of the any more season of the 1950s in 1952 . It was now there that the opens . It were been been the style of common the home . The starling the efforted the most occas to hope more to be torn of the knownst is sours , the something experient
+
+Temperature 1.0 (seed 323)
+The history of previon visitus is birds on Eartroingee primare of guile in 1858 Rond . The immet is kipled anay limate breuguiped in the kis treet show in 1812 lease who attemptember such must , rooring or rowan mayese of hunfille introdego me specked , the some weltide</pre></section><section class="panel wide"><h3>Research notes</h3><p class="muted">Experiment 037, Dec 7 local / Dec 8 UTC, 2026. Best validation checkpoint epoch-009.s03 restored; held-out test evaluated once. 853,730 SGD updates and 109,277,440 prediction pairs; 51 tail pairs omitted per training epoch, all evaluated. Independent zero-state chunks. 10,806 CPU assertions passed; CUDA unavailable. Reported source revision ba3d63740e48e3271c5e397f12ad64c5fecf3c08, dirty tree. Actual weights not embedded; load a verified local snapshot. Raw byte samples are not a controlled quality comparison to earlier character-tokenized models.</p><p><a href="../../performance/dashboard/recurrent.html">Open detailed recurrent performance and gradient history</a></p></section></div></article></template>
+<template id="template-syntheris-0.4"><article class="model-profile" data-model-id="syntheris-0.4">
   <div class="profile-heading">
     <div><div class="eyebrow">ARCHITECTURE VIEW</div>
-      <h2>Syntheris-0.3</h2>
-      <p>Optional recurrent-network learning milestone with a hidden state over time.</p></div>
+      <h2>Syntheris-0.4</h2>
+      <p>Next planned milestone: gated recurrence to investigate vanishing and exploding gradients against the vanilla RNN baseline.</p></div>
     <span class="status-pill concept">CONCEPT</span>
   </div>
-  <div class="diagram-wrap"><svg xmlns="http://www.w3.org/2000/svg" class="network-svg" viewBox="0 0 1130 700" role="img" aria-label="Syntheris-0.3 conceptual architecture">
+  <div class="diagram-wrap"><svg xmlns="http://www.w3.org/2000/svg" class="network-svg" viewBox="0 0 1130 700" role="img" aria-label="Syntheris-0.4 conceptual architecture">
 <rect width="1130" height="700" fill="#100d1b"/>
-<text x="565.0" y="78" fill="#dab5ff" font-family="system-ui,sans-serif" text-anchor="middle" font-size="34" font-weight="800">Syntheris-0.3</text>
+<text x="565.0" y="78" fill="#dab5ff" font-family="system-ui,sans-serif" text-anchor="middle" font-size="34" font-weight="800">Syntheris-0.4</text>
 <text x="565.0" y="120" fill="#a9a2bc" font-family="system-ui,sans-serif" text-anchor="middle" font-size="18">Concept only · dimensions not finalized · no trained checkpoint</text>
 <rect x="32.5" y="260" width="225" height="170" rx="20" fill="#4e3f67" stroke="#8c71b6"/>
 <text x="145.0" y="324" text-anchor="middle" fill="#f4eaff" font-family="system-ui" font-weight="700" font-size="17">Token sequence</text>
@@ -2270,68 +2215,14 @@ Tider ha</pre></section>
     <section class="panel"><h3>Parameter breakdown</h3><p class="muted">Not determined. No checkpoint or implemented parameter tensors yet.</p></section>
     <section class="panel"><h3>Training history</h3><p class="muted">No training-loss history recorded for this version.</p></section>
     <section class="panel wide"><h3>Generation history</h3><p class="muted">No text generated yet. This version is a proposal, not a trained model.</p></section>
-    <section class="panel wide"><h3>Research notes</h3><p class="muted">Concept only. Dimensions and parameter count have not been decided.</p></section>
+    <section class="panel wide"><h3>Research notes</h3><p class="muted">Concept only. Dimensions, parameter budget and measured results are not yet established. Transformer development remains a later roadmap milestone.</p></section>
   </div>
 </article></template>
-<template id="template-syntheris-0.4"><article class="model-profile" data-model-id="syntheris-0.4">
-  <div class="profile-heading">
-    <div><div class="eyebrow">ARCHITECTURE VIEW</div>
-      <h2>Syntheris-0.4</h2>
-      <p>Planned decoder-only Transformer with causal attention and feed-forward blocks.</p></div>
-    <span class="status-pill concept">CONCEPT</span>
-  </div>
-  <div class="diagram-wrap"><svg xmlns="http://www.w3.org/2000/svg" class="network-svg" viewBox="0 0 1130 700" role="img" aria-label="Syntheris-0.4 conceptual architecture">
-<rect width="1130" height="700" fill="#100d1b"/>
-<text x="565.0" y="78" fill="#dab5ff" font-family="system-ui,sans-serif" text-anchor="middle" font-size="34" font-weight="800">Syntheris-0.4</text>
-<text x="565.0" y="120" fill="#a9a2bc" font-family="system-ui,sans-serif" text-anchor="middle" font-size="18">Concept only · dimensions not finalized · no trained checkpoint</text>
-<rect x="30.0" y="260" width="190" height="170" rx="20" fill="#4e3f67" stroke="#8c71b6"/>
-<text x="125.0" y="324" text-anchor="middle" fill="#f4eaff" font-family="system-ui" font-weight="700" font-size="17">Token context</text>
-<text x="125.0" y="361" text-anchor="middle" fill="#c7b9dc" font-family="system-ui" font-size="13">causal sequence</text>
-<path d="M 223.0 345 h 21" stroke="#d7b3ff" stroke-width="3" fill="none"/>
-<path d="M 240.0 339 l 9 6 -9 6" stroke="#d7b3ff" stroke-width="2" fill="none"/>
-<rect x="250.0" y="260" width="190" height="170" rx="20" fill="#2b2741" stroke="#8c71b6"/>
-<text x="345.0" y="324" text-anchor="middle" fill="#f4eaff" font-family="system-ui" font-weight="700" font-size="17">Token + position</text>
-<text x="345.0" y="361" text-anchor="middle" fill="#c7b9dc" font-family="system-ui" font-size="13">vector representations</text>
-<path d="M 443.0 345 h 21" stroke="#d7b3ff" stroke-width="3" fill="none"/>
-<path d="M 460.0 339 l 9 6 -9 6" stroke="#d7b3ff" stroke-width="2" fill="none"/>
-<rect x="470.0" y="260" width="190" height="170" rx="20" fill="#2b2741" stroke="#8c71b6"/>
-<text x="565.0" y="324" text-anchor="middle" fill="#f4eaff" font-family="system-ui" font-weight="700" font-size="17">Causal attention</text>
-<text x="565.0" y="361" text-anchor="middle" fill="#c7b9dc" font-family="system-ui" font-size="13">look backward</text>
-<path d="M 663.0 345 h 21" stroke="#d7b3ff" stroke-width="3" fill="none"/>
-<path d="M 680.0 339 l 9 6 -9 6" stroke="#d7b3ff" stroke-width="2" fill="none"/>
-<rect x="690.0" y="260" width="190" height="170" rx="20" fill="#2b2741" stroke="#8c71b6"/>
-<text x="785.0" y="324" text-anchor="middle" fill="#f4eaff" font-family="system-ui" font-weight="700" font-size="17">Feed-forward + residual</text>
-<text x="785.0" y="361" text-anchor="middle" fill="#c7b9dc" font-family="system-ui" font-size="13">feature transformation</text>
-<path d="M 883.0 345 h 21" stroke="#d7b3ff" stroke-width="3" fill="none"/>
-<path d="M 900.0 339 l 9 6 -9 6" stroke="#d7b3ff" stroke-width="2" fill="none"/>
-<rect x="910.0" y="260" width="190" height="170" rx="20" fill="#673e68" stroke="#8c71b6"/>
-<text x="1005.0" y="324" text-anchor="middle" fill="#f4eaff" font-family="system-ui" font-weight="700" font-size="17">Output logits</text>
-<text x="1005.0" y="361" text-anchor="middle" fill="#c7b9dc" font-family="system-ui" font-size="13">next-token prediction</text>
-<text x="565.0" y="552" text-anchor="middle" fill="#c9b9e6" font-family="system-ui" font-size="20">Architecture blueprint, not an implemented network</text></svg>
-</div><section class="web-empty"><h3>Neural Web</h3><p>Concept architecture: tensor dimensions have not been finalized. No parameter connections are invented.</p></section>
-  <div class="detail-grid">
-    <section class="panel"><h3>Neuron inspector</h3>
-      <p class="selection muted">Click a visible node to highlight its connections. Scroll to zoom; drag to pan.</p>
-      <p class="micro muted">Structural information only. Live weights, activations and gradients require checkpoint/snapshot data.</p>
-    </section>
-    <section class="panel"><h3>Model metadata</h3><div class="metric-list"><div class="metric"><span>Architecture</span><strong>transformer</strong></div>
-<div class="metric"><span>Context</span><strong>Undecided</strong></div>
-<div class="metric"><span>Vocabulary</span><strong>Undecided</strong></div>
-<div class="metric"><span>Embedding width</span><strong>Undecided</strong></div>
-<div class="metric"><span>Parameter count</span><strong>Not specified</strong></div>
-</div></section>
-    <section class="panel"><h3>Parameter breakdown</h3><p class="muted">Not determined. No checkpoint or implemented parameter tensors yet.</p></section>
-    <section class="panel"><h3>Training history</h3><p class="muted">No training-loss history recorded for this version.</p></section>
-    <section class="panel wide"><h3>Generation history</h3><p class="muted">No text generated yet. This version is a proposal, not a trained model.</p></section>
-    <section class="panel wide"><h3>Research notes</h3><p class="muted">Concept only. Attention-head count, model width and parameter count are not specified.</p></section>
-  </div>
-</article></template>
-
   </div>
   <script>
   (() => {
     'use strict';
-    const defaultVersion = 'syntheris-0.2';
+    const defaultVersion = 'syntheris-0.3';
     const timeline = document.getElementById('timeline');
     const primary = document.getElementById('primary-pane');
     const secondary = document.getElementById('secondary-pane');
@@ -2495,21 +2386,25 @@ function makeGraph(panel){
  const layers=[];function layer(key,label,size,kind){layers.push({key,label,size,kind,x:0,nodes:[]})}
  layer('token','INPUT TOKENS',vocab,'input');layer('embedding','SHARED EMBEDDING',dim,'embed');
  if(arch==='mlp_ngram'){layer('features',`CONTEXT × ${context}`,dim*context,'feature');hidden.forEach((size,i)=>layer('hidden'+(i+1),`HIDDEN ${i+1}`,size,'hidden'))}
+ if(arch==='vanilla_rnn'){layer('previous','PREVIOUS STATE · t−1',hidden[0],'hidden');layer('current','CURRENT STATE · t',hidden[0],'hidden')}
  layer('output','OUTPUT LOGITS',vocab,'output');
  const by=Object.fromEntries(layers.map(l=>[l.key,l]));
  const width=1720,height=960;const minX=154,maxX=width-154;
  layers.forEach((l,li)=>{l.x=minX+(maxX-minX)*li/(layers.length-1);const y1=152,y2=808;
   for(let i=0;i<l.size;i++){let y=y1+((i+.5)/l.size)*(y2-y1), jitter= Math.sin(i*2.399 + li*3.77)*Math.min(8,18/(l.size*.11+1));l.nodes.push({x:l.x+Math.sin(i*1.731+li*4.39)*6,y:y+jitter})}
  });
- const biasNodes={};for(const g of groups){if(!g.name.toLowerCase().includes('bias'))continue;let dest=g.name.startsWith('Hidden ')?('hidden'+(Number(g.name.match(/^Hidden (\d+)/)?.[1])||1)):'output';let l=by[dest];biasNodes[g.name]={x:l.x-100,y:888,label:g.name}};
+ const biasNodes={};for(const g of groups){if(!g.name.toLowerCase().includes('bias'))continue;let dest=g.name==='Hidden bias'?'current':g.name.startsWith('Hidden ')?('hidden'+(Number(g.name.match(/^Hidden (\d+)/)?.[1])||1)):'output';let l=by[dest];biasNodes[g.name]={x:l.x-100,y:888,label:g.name}};
  const eXY=new Float32Array(total*4),eGroup=new Uint16Array(total),eIndex=new Uint32Array(total);
  let pos=0;const graphData=[];
  for(const [gi,g] of groups.entries()){
   let src,dst,kind;
-  if(g.name==='Embedding table'){src=by.token;dst=by.embedding;kind='embedding'}
+  if(g.name==='Embedding table'){src=by.token;dst=by.embedding;kind=arch==='vanilla_rnn'?'matrix':'embedding'}
+  else if(arch==='vanilla_rnn'&&g.name==='Input weights'){src=by.embedding;dst=by.current;kind='matrix'}
+  else if(arch==='vanilla_rnn'&&g.name==='Recurrent weights'){src=by.previous;dst=by.current;kind='matrix'}
+  else if(arch==='vanilla_rnn'&&g.name==='Hidden bias'){src=biasNodes[g.name];dst=by.current;kind='bias'}
   else if(/^Hidden \d+ weights$/.test(g.name)){const i=Number(g.name.match(/^Hidden (\d+)/)[1]);src=by[i===1?'features':'hidden'+(i-1)];dst=by['hidden'+i];kind='matrix'}
   else if(/^Hidden \d+ bias$/.test(g.name)){const i=Number(g.name.match(/^Hidden (\d+)/)[1]);src=biasNodes[g.name];dst=by['hidden'+i];kind='bias'}
-  else if(g.name==='Output projection weights'){src=by[arch==='mlp_ngram'?'hidden'+hidden.length:'embedding'];dst=by.output;kind='matrix'}
+  else if(g.name==='Output projection weights'){src=by[arch==='vanilla_rnn'?'current':arch==='mlp_ngram'?'hidden'+hidden.length:'embedding'];dst=by.output;kind='matrix'}
   else if(g.name==='Output projection bias'){src=biasNodes[g.name];dst=by.output;kind='bias'}
   else throw Error('Unsupported tensor '+g.name);
   if(!src||!dst)throw Error('Missing neural layer for '+g.name);
@@ -2609,7 +2504,7 @@ function initPanel(panel){
   if(obj.schema_version!==1||obj.model_id!==panel.dataset.modelId)throw Error('Snapshot model ID or schema mismatch');
   if(!Array.isArray(obj.tensors)||obj.tensors.length!==graph.groups.length)throw Error('Tensor inventory mismatch');
   for(const g of graph.groups){let ts=obj.tensors.filter(t=>t.name===g.name);if(ts.length!==1)throw Error('Missing or duplicate tensor '+g.name);let t=ts[0];if(!Array.isArray(t.shape)||t.shape.join(',')!==g.shape.join(',')||!Array.isArray(t.values)||t.values.length!==g.count)throw Error('Shape mismatch in '+g.name);if(!t.values.every(v=>typeof v==='number'&&Number.isFinite(v)))throw Error('Nonfinite values in '+g.name)}
-  for(const g of graph.groups)g.values=Float32Array.from(obj.tensors.find(t=>t.name===g.name).values);
+  for(const g of graph.groups)g.values=Float64Array.from(obj.tensors.find(t=>t.name===g.name).values);
   mode.textContent='Real tensor values loaded locally · sign colors: mint positive, rose negative';composeBase();draw();if(selected!==null)inspect(selected,true);
   // Recolor exact individual strands without changing their positions.
  }catch(err){mode.textContent='Snapshot rejected: '+err.message}finally{e.target.value=''}

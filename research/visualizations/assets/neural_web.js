@@ -20,21 +20,25 @@ function makeGraph(panel){
  const layers=[];function layer(key,label,size,kind){layers.push({key,label,size,kind,x:0,nodes:[]})}
  layer('token','INPUT TOKENS',vocab,'input');layer('embedding','SHARED EMBEDDING',dim,'embed');
  if(arch==='mlp_ngram'){layer('features',`CONTEXT × ${context}`,dim*context,'feature');hidden.forEach((size,i)=>layer('hidden'+(i+1),`HIDDEN ${i+1}`,size,'hidden'))}
+ if(arch==='vanilla_rnn'){layer('previous','PREVIOUS STATE · t−1',hidden[0],'hidden');layer('current','CURRENT STATE · t',hidden[0],'hidden')}
  layer('output','OUTPUT LOGITS',vocab,'output');
  const by=Object.fromEntries(layers.map(l=>[l.key,l]));
  const width=1720,height=960;const minX=154,maxX=width-154;
  layers.forEach((l,li)=>{l.x=minX+(maxX-minX)*li/(layers.length-1);const y1=152,y2=808;
   for(let i=0;i<l.size;i++){let y=y1+((i+.5)/l.size)*(y2-y1), jitter= Math.sin(i*2.399 + li*3.77)*Math.min(8,18/(l.size*.11+1));l.nodes.push({x:l.x+Math.sin(i*1.731+li*4.39)*6,y:y+jitter})}
  });
- const biasNodes={};for(const g of groups){if(!g.name.toLowerCase().includes('bias'))continue;let dest=g.name.startsWith('Hidden ')?('hidden'+(Number(g.name.match(/^Hidden (\d+)/)?.[1])||1)):'output';let l=by[dest];biasNodes[g.name]={x:l.x-100,y:888,label:g.name}};
+ const biasNodes={};for(const g of groups){if(!g.name.toLowerCase().includes('bias'))continue;let dest=g.name==='Hidden bias'?'current':g.name.startsWith('Hidden ')?('hidden'+(Number(g.name.match(/^Hidden (\d+)/)?.[1])||1)):'output';let l=by[dest];biasNodes[g.name]={x:l.x-100,y:888,label:g.name}};
  const eXY=new Float32Array(total*4),eGroup=new Uint16Array(total),eIndex=new Uint32Array(total);
  let pos=0;const graphData=[];
  for(const [gi,g] of groups.entries()){
   let src,dst,kind;
-  if(g.name==='Embedding table'){src=by.token;dst=by.embedding;kind='embedding'}
+  if(g.name==='Embedding table'){src=by.token;dst=by.embedding;kind=arch==='vanilla_rnn'?'matrix':'embedding'}
+  else if(arch==='vanilla_rnn'&&g.name==='Input weights'){src=by.embedding;dst=by.current;kind='matrix'}
+  else if(arch==='vanilla_rnn'&&g.name==='Recurrent weights'){src=by.previous;dst=by.current;kind='matrix'}
+  else if(arch==='vanilla_rnn'&&g.name==='Hidden bias'){src=biasNodes[g.name];dst=by.current;kind='bias'}
   else if(/^Hidden \d+ weights$/.test(g.name)){const i=Number(g.name.match(/^Hidden (\d+)/)[1]);src=by[i===1?'features':'hidden'+(i-1)];dst=by['hidden'+i];kind='matrix'}
   else if(/^Hidden \d+ bias$/.test(g.name)){const i=Number(g.name.match(/^Hidden (\d+)/)[1]);src=biasNodes[g.name];dst=by['hidden'+i];kind='bias'}
-  else if(g.name==='Output projection weights'){src=by[arch==='mlp_ngram'?'hidden'+hidden.length:'embedding'];dst=by.output;kind='matrix'}
+  else if(g.name==='Output projection weights'){src=by[arch==='vanilla_rnn'?'current':arch==='mlp_ngram'?'hidden'+hidden.length:'embedding'];dst=by.output;kind='matrix'}
   else if(g.name==='Output projection bias'){src=biasNodes[g.name];dst=by.output;kind='bias'}
   else throw Error('Unsupported tensor '+g.name);
   if(!src||!dst)throw Error('Missing neural layer for '+g.name);
@@ -134,7 +138,7 @@ function initPanel(panel){
   if(obj.schema_version!==1||obj.model_id!==panel.dataset.modelId)throw Error('Snapshot model ID or schema mismatch');
   if(!Array.isArray(obj.tensors)||obj.tensors.length!==graph.groups.length)throw Error('Tensor inventory mismatch');
   for(const g of graph.groups){let ts=obj.tensors.filter(t=>t.name===g.name);if(ts.length!==1)throw Error('Missing or duplicate tensor '+g.name);let t=ts[0];if(!Array.isArray(t.shape)||t.shape.join(',')!==g.shape.join(',')||!Array.isArray(t.values)||t.values.length!==g.count)throw Error('Shape mismatch in '+g.name);if(!t.values.every(v=>typeof v==='number'&&Number.isFinite(v)))throw Error('Nonfinite values in '+g.name)}
-  for(const g of graph.groups)g.values=Float32Array.from(obj.tensors.find(t=>t.name===g.name).values);
+  for(const g of graph.groups)g.values=Float64Array.from(obj.tensors.find(t=>t.name===g.name).values);
   mode.textContent='Real tensor values loaded locally · sign colors: mint positive, rose negative';composeBase();draw();if(selected!==null)inspect(selected,true);
   // Recolor exact individual strands without changing their positions.
  }catch(err){mode.textContent='Snapshot rejected: '+err.message}finally{e.target.value=''}

@@ -3,6 +3,25 @@
 version = 4
 
 [[package]]
+name = "impulse"
+version = "0.1.0"
+dependencies = [
+ "strong_force",
+]
+
+[[package]]
+name = "strong_force"
+version = "0.1.0"
+
+[[package]]
+name = "syntheris-cli"
+version = "0.1.0"
+dependencies = [
+ "impulse",
+ "strong_force",
+]
+
+[[package]]
 name = "syntheris-inference"
 version = "0.1.0"
 

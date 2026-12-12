@@ -1,0 +1,468 @@
+best_checkpoint = "epoch-009.s03"
+best_checkpoint_sha256 = "0be2beca9f8536d2d474056e46315f307fdd3b08694b1b9156f74958a4363b1e"
+best_epoch = 9
+best_validation_loss = 1.7351020972737636
+blas_config = "LBTConfig([ILP64] libopenblas64_.so)"
+blas_threads = 1
+completed_utc = "2026-12-08T03:05:14.792"
+cpu = "arrowlake-s"
+embedding_dim = 32
+evaluation_tail_policy = "include-all-pairs"
+experiment = "037"
+git_dirty = true
+git_revision = "ba3d63740e48e3271c5e397f12ad64c5fecf3c08"
+hidden_dim = 128
+hidden_state_policy = "reset-to-zero-per-chunk"
+julia_threads = 1
+julia_version = "1.13.4"
+learning_gate = true
+learning_rate = 0.1
+max_norm = 5.0
+model_version = "Syntheris-0.3"
+order = "sequential"
+parameter_count = 61824
+patience = 0
+precision = "Float32"
+requested_epochs = 10
+seed = 320
+selection = "strictly-lowest-validation-loss"
+sequence_length = 128
+smoke = false
+started_utc = "2026-12-08T02:50:45.523"
+status = "full-run-complete"
+test_seconds = 6.167195407
+training_tail_policy = "omit-incomplete-sequence"
+vocab_size = 256
+
+[[epochs]]
+epoch = 0
+generalization_gap = 3.369166669209278e-6
+new_best = true
+train_eval_seconds = 27.354876432
+validation_eval_seconds = 2.378270618
+
+    [epochs.fixed_train]
+    accuracy = 0.005472192697611915
+    bits_per_byte = 8.043381678826924
+    correct_predictions = 59799
+    mean_loss = 5.575247332846401
+    perplexity = 263.81479763318345
+    processed_pairs = 10927795
+    sequence_count = 85374
+
+    [epochs.fixed_validation]
+    accuracy = 0.005654945327381004
+    bits_per_byte = 8.043386539506969
+    correct_predictions = 6478
+    mean_loss = 5.57525070201307
+    perplexity = 263.8156864707038
+    processed_pairs = 1145546
+    sequence_count = 8950
+[[epochs]]
+epoch = 1
+generalization_gap = -0.0018565000424883848
+new_best = true
+tokens_per_second = 164784.61718830175
+train_eval_seconds = 34.845216552
+train_seconds = 66.315316238
+validation_eval_seconds = 3.200273323
+
+    [epochs.fixed_train]
+    accuracy = 0.4865137934963092
+    bits_per_byte = 2.609312917459358
+    correct_predictions = 5316523
+    mean_loss = 1.8086378919355992
+    perplexity = 6.102130008407073
+    processed_pairs = 10927795
+    sequence_count = 85374
+
+    [epochs.fixed_validation]
+    accuracy = 0.48896072265976226
+    bits_per_byte = 2.60663455405465
+    correct_predictions = 560127
+    mean_loss = 1.8067813918931108
+    perplexity = 6.090811913060181
+    processed_pairs = 1145546
+    sequence_count = 8950
+
+    [epochs.online_training]
+    clipped_steps = 4
+    maximum_gradient_norm = 5.82134816996723
+    mean_gradient_norm = 1.405298321343497
+    mean_loss = 1.7287152434828963
+    processed_pairs = 10927744
+    remaining_pairs = 51
+    sequence_count = 85373
+[[epochs]]
+epoch = 2
+generalization_gap = 0.0010584666325883507
+new_best = true
+tokens_per_second = 212016.72432609947
+train_eval_seconds = 26.730833807
+train_seconds = 51.54189621
+validation_eval_seconds = 2.746981266
+
+    [epochs.fixed_train]
+    accuracy = 0.49418359330496225
+    bits_per_byte = 2.5643777597147954
+    correct_predictions = 5400337
+    mean_loss = 1.7774912140369394
+    perplexity = 5.914998323728214
+    processed_pairs = 10927795
+    sequence_count = 85374
+
+    [epochs.fixed_validation]
+    accuracy = 0.49671684943249766
+    bits_per_byte = 2.565904804276577
+    correct_predictions = 569012
+    mean_loss = 1.7785496806695278
+    perplexity = 5.921262466694015
+    processed_pairs = 1145546
+    sequence_count = 8950
+
+    [epochs.online_training]
+    clipped_steps = 28
+    maximum_gradient_norm = 28.576582723616735
+    mean_gradient_norm = 1.4038478582165865
+    mean_loss = 1.5964586354290842
+    processed_pairs = 10927744
+    remaining_pairs = 51
+    sequence_count = 85373
+[[epochs]]
+epoch = 3
+generalization_gap = 0.0032498422202515975
+new_best = true
+tokens_per_second = 155633.89108970348
+train_eval_seconds = 29.039718682
+train_seconds = 70.214423886
+validation_eval_seconds = 2.740454808
+
+    [epochs.fixed_train]
+    accuracy = 0.5003392724698807
+    bits_per_byte = 2.536429156571086
+    correct_predictions = 5467605
+    mean_loss = 1.7581187185672882
+    perplexity = 5.801512843153445
+    processed_pairs = 10927795
+    sequence_count = 85374
+
+    [epochs.fixed_validation]
+    accuracy = 0.501354812464973
+    bits_per_byte = 2.5411176878259143
+    correct_predictions = 574325
+    mean_loss = 1.7613685607875398
+    perplexity = 5.820397514011964
+    processed_pairs = 1145546
+    sequence_count = 8950
+
+    [epochs.online_training]
+    clipped_steps = 194
+    maximum_gradient_norm = 351.53664975773916
+    mean_gradient_norm = 1.4134532015746437
+    mean_loss = 1.580400142782433
+    processed_pairs = 10927744
+    remaining_pairs = 51
+    sequence_count = 85373
+[[epochs]]
+epoch = 4
+generalization_gap = 0.0032807269132320016
+new_best = true
+tokens_per_second = 231086.03809951022
+train_eval_seconds = 26.861781458
+train_seconds = 47.288637989
+validation_eval_seconds = 2.778403325
+
+    [epochs.fixed_train]
+    accuracy = 0.502679543311345
+    bits_per_byte = 2.5271899407982774
+    correct_predictions = 5493179
+    mean_loss = 1.7517145822037812
+    perplexity = 5.764477878848114
+    processed_pairs = 10927795
+    sequence_count = 85374
+
+    [epochs.fixed_validation]
+    accuracy = 0.5041971252136536
+    bits_per_byte = 2.5319230292465082
+    correct_predictions = 577581
+    mean_loss = 1.7549953091170132
+    perplexity = 5.783420612543787
+    processed_pairs = 1145546
+    sequence_count = 8950
+
+    [epochs.online_training]
+    clipped_steps = 218
+    maximum_gradient_norm = 328.2840146219624
+    mean_gradient_norm = 1.4229085526541507
+    mean_loss = 1.5743759270710838
+    processed_pairs = 10927744
+    remaining_pairs = 51
+    sequence_count = 85373
+[[epochs]]
+epoch = 5
+generalization_gap = 0.003633992199702396
+new_best = true
+tokens_per_second = 228839.45562692318
+train_eval_seconds = 26.341553559
+train_seconds = 47.752884091
+validation_eval_seconds = 2.758707355
+
+    [epochs.fixed_train]
+    accuracy = 0.5032354651601718
+    bits_per_byte = 2.509648959100343
+    correct_predictions = 5499254
+    mean_loss = 1.7395561001956044
+    perplexity = 5.6948149342803625
+    processed_pairs = 10927795
+    sequence_count = 85374
+
+    [epochs.fixed_validation]
+    accuracy = 0.5052708490099918
+    bits_per_byte = 2.514891701625483
+    correct_predictions = 578811
+    mean_loss = 1.7431900923953068
+    perplexity = 5.715547495497153
+    processed_pairs = 1145546
+    sequence_count = 8950
+
+    [epochs.online_training]
+    clipped_steps = 197
+    maximum_gradient_norm = 620.7513225843469
+    mean_gradient_norm = 1.4187607049411228
+    mean_loss = 1.5694476678131302
+    processed_pairs = 10927744
+    remaining_pairs = 51
+    sequence_count = 85373
+[[epochs]]
+epoch = 6
+generalization_gap = 0.0035248466800077427
+new_best = true
+tokens_per_second = 234867.0731085271
+train_eval_seconds = 26.913067226
+train_seconds = 46.527356327
+validation_eval_seconds = 2.758637736
+
+    [epochs.fixed_train]
+    accuracy = 0.5033585457999532
+    bits_per_byte = 2.50751194557296
+    correct_predictions = 5500599
+    mean_loss = 1.73807483529428
+    perplexity = 5.686385649341894
+    processed_pairs = 10927795
+    sequence_count = 85374
+
+    [epochs.fixed_validation]
+    accuracy = 0.5056497076503257
+    bits_per_byte = 2.512597224398101
+    correct_predictions = 579245
+    mean_loss = 1.7415996819742878
+    perplexity = 5.706464653836016
+    processed_pairs = 1145546
+    sequence_count = 8950
+
+    [epochs.online_training]
+    clipped_steps = 158
+    maximum_gradient_norm = 466.70753071333434
+    mean_gradient_norm = 1.4001069811541427
+    mean_loss = 1.5698981232172602
+    processed_pairs = 10927744
+    remaining_pairs = 51
+    sequence_count = 85373
+[[epochs]]
+epoch = 7
+generalization_gap = 0.0029710704924903464
+new_best = false
+tokens_per_second = 234775.5487666321
+train_eval_seconds = 27.591914334
+train_seconds = 46.545494441
+validation_eval_seconds = 2.787244213
+
+    [epochs.fixed_train]
+    accuracy = 0.5028723543953744
+    bits_per_byte = 2.509681613982309
+    correct_predictions = 5495286
+    mean_loss = 1.7395787348349705
+    perplexity = 5.694943835821471
+    processed_pairs = 10927795
+    sequence_count = 85374
+
+    [epochs.fixed_validation]
+    accuracy = 0.5050351535425028
+    bits_per_byte = 2.5139679626479565
+    correct_predictions = 578541
+    mean_loss = 1.7425498053274608
+    perplexity = 5.711889075694557
+    processed_pairs = 1145546
+    sequence_count = 8950
+
+    [epochs.online_training]
+    clipped_steps = 196
+    maximum_gradient_norm = 5023.13015373696
+    mean_gradient_norm = 1.5094769231392355
+    mean_loss = 1.5692043061854364
+    processed_pairs = 10927744
+    remaining_pairs = 51
+    sequence_count = 85373
+[[epochs]]
+epoch = 8
+generalization_gap = 0.002886494468288925
+new_best = true
+tokens_per_second = 235150.15991775237
+train_eval_seconds = 27.911942209
+train_seconds = 46.471344114
+validation_eval_seconds = 2.787803947
+
+    [epochs.fixed_train]
+    accuracy = 0.5044870442756293
+    bits_per_byte = 2.5067455612325333
+    correct_predictions = 5512931
+    mean_loss = 1.737543618149488
+    perplexity = 5.683365745976301
+    processed_pairs = 10927795
+    sequence_count = 85374
+
+    [epochs.fixed_validation]
+    accuracy = 0.5060137262056696
+    bits_per_byte = 2.5109098924874873
+    correct_predictions = 579662
+    mean_loss = 1.740430112617777
+    perplexity = 5.699794449036788
+    processed_pairs = 1145546
+    sequence_count = 8950
+
+    [epochs.online_training]
+    clipped_steps = 204
+    maximum_gradient_norm = 56121.930317208586
+    mean_gradient_norm = 2.1306503661353133
+    mean_loss = 1.569870653770763
+    processed_pairs = 10927744
+    remaining_pairs = 51
+    sequence_count = 85373
+[[epochs]]
+epoch = 9
+generalization_gap = 0.0036366306333230902
+new_best = true
+tokens_per_second = 233703.27619280884
+train_eval_seconds = 27.784811965
+train_seconds = 46.759053523
+validation_eval_seconds = 2.775805789
+
+    [epochs.fixed_train]
+    accuracy = 0.5050102056270273
+    bits_per_byte = 2.4979766421926586
+    correct_predictions = 5518648
+    mean_loss = 1.7314654666404405
+    perplexity = 5.648926158434154
+    processed_pairs = 10927795
+    sequence_count = 85374
+
+    [epochs.fixed_validation]
+    accuracy = 0.5071171301719879
+    bits_per_byte = 2.5032231911728986
+    correct_predictions = 580926
+    mean_loss = 1.7351020972737636
+    perplexity = 5.669506615425953
+    processed_pairs = 1145546
+    sequence_count = 8950
+
+    [epochs.online_training]
+    clipped_steps = 231
+    maximum_gradient_norm = 1358.5669043013152
+    mean_gradient_norm = 1.4567380194345592
+    mean_loss = 1.5702456179215445
+    processed_pairs = 10927744
+    remaining_pairs = 51
+    sequence_count = 85373
+[[epochs]]
+epoch = 10
+generalization_gap = 0.002306072944076698
+new_best = false
+tokens_per_second = 231287.28825645652
+train_eval_seconds = 28.403011092
+train_seconds = 47.247490696
+validation_eval_seconds = 2.785597604
+
+    [epochs.fixed_train]
+    accuracy = 0.5046487420380781
+    bits_per_byte = 2.5005246505677867
+    correct_predictions = 5514698
+    mean_loss = 1.733231611461704
+    perplexity = 5.658911795559564
+    processed_pairs = 10927795
+    sequence_count = 85374
+
+    [epochs.fixed_validation]
+    accuracy = 0.5062468028346309
+    bits_per_byte = 2.5038516105681348
+    correct_predictions = 579929
+    mean_loss = 1.7355376844057806
+    perplexity = 5.671976717485798
+    processed_pairs = 1145546
+    sequence_count = 8950
+
+    [epochs.online_training]
+    clipped_steps = 235
+    maximum_gradient_norm = 3.3083545162628544e6
+    mean_gradient_norm = 48.60212576021986
+    mean_loss = 1.5714323364182867
+    processed_pairs = 10927744
+    remaining_pairs = 51
+    sequence_count = 85373
+
+[[generation_samples]]
+continuation_bytes = 256
+display_escaped = "\"The history of the starling in the starling in the starling in the starling in the starling in the starling in the starling in the starling in the starling in the starling in the starling in the starling in the starling in the starling in the starling in the starling in\""
+prompt = "The history of"
+raw_file = "sample-1.bin"
+seed = 321
+temperature = 0.0
+[[generation_samples]]
+continuation_bytes = 256
+display_escaped = "\"The history often starling of the any more season of the 1950s in 1952 . It was now there that the opens . It were been been the style of common the home . The starling the efforted the most occas to hope more to be torn of the knownst is sours , the something experient\""
+prompt = "The history of"
+raw_file = "sample-2.bin"
+seed = 322
+temperature = 0.7
+[[generation_samples]]
+continuation_bytes = 256
+display_escaped = "\"The history of previon visitus is birds on Eartroingee primare of guile in 1858 Rond . The immet is kipled anay limate breuguiped in the kis treet show in 1812 lease who attemptember such must , rooring or rowan mayese of hunfille introdego me specked , the some weltide\""
+prompt = "The history of"
+raw_file = "sample-3.bin"
+seed = 323
+temperature = 1.0
+
+[held_out_test]
+accuracy = 0.5019711090183862
+bits_per_byte = 2.5348803430104168
+correct_predictions = 647102
+mean_loss = 1.7570451628144974
+perplexity = 5.795287937655203
+processed_pairs = 1289122
+sequence_count = 10072
+
+[restored_validation]
+accuracy = 0.5071171301719879
+bits_per_byte = 2.5032231911728986
+correct_predictions = 580926
+mean_loss = 1.7351020972737636
+perplexity = 5.669506615425953
+processed_pairs = 1145546
+sequence_count = 8950
+
+[test]
+bytes = 1289123
+path = "datasets/raw/general/wikitext-2-raw-v1/test.txt"
+prefix_only = false
+sha256 = "7952b062817620ac99b47296dc945942b55068d0e85baf1f95f300c7ad1480ef"
+
+[train]
+bytes = 10927796
+path = "datasets/raw/general/wikitext-2-raw-v1/train.txt"
+prefix_only = false
+sha256 = "57f3eb280cfe78d8cebe3aa76d7416607845416e22464dd9709ccb487f8d7b92"
+
+[validation]
+bytes = 1145547
+path = "datasets/raw/general/wikitext-2-raw-v1/validation.txt"
+prefix_only = false
+sha256 = "fbf387067edf87fc0f11e8cc1708be8ff6c944f6eeb98c1e34140c8a95629a00"

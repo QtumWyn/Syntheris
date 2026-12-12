@@ -29,6 +29,10 @@ include("training/workspaces/context_workspace.jl")
 include("training/workspaces/context_training_workspace.jl")
 include("training/workspaces/rnn_backward_workspace.jl")
 include("training/workspaces/rnn_training_workspace.jl")
+include("training/workspaces/gru_cell_workspace.jl")
+include("training/workspaces/gru_packed_cell_workspace.jl")
+include("training/workspaces/gru_sequence_workspace.jl")
+include("training/workspaces/gru_cell_backward_workspace.jl")
 
 # Context-aware architectures
 include("models/context/context_embeddings.jl")
@@ -52,6 +56,16 @@ include("models/rnn/rnn_output_backward.jl")
 include("models/rnn/rnn_embedding_backward.jl")
 include("models/rnn/rnn_language_backward.jl")
 include("models/rnn/rnn_train_step.jl")
+
+# Gated recurrent unit architectures
+include("models/gru/gru_cell.jl")
+include("models/gru/gru_cell_inplace.jl")
+include("models/gru/gru_packed_parameters.jl")
+include("models/gru/gru_cell_packed.jl")
+include("models/gru/gru_sequence.jl")
+include("models/gru/gru_sequence_inplace.jl")
+include("models/gru/gru_cell_backward.jl")
+include("models/gru/gru_cell_backward_inplace.jl")
 
 # Backpropagation primitives
 include("models/context/context_hidden_gradients.jl")

@@ -2,6 +2,7 @@ using Test
 using SyntherisML
 using Random
 using TOML
+using CUDA
 
 # Run all tests:     julia --project=. test/runtests.jl
 # Run one group:     julia --project=. test/runtests.jl sparse
@@ -126,6 +127,13 @@ const TEST_GROUPS = [
         "models/rnn/rnn_train_step.jl",
         "models/rnn/rnn_release_03.jl",
     ],
+    "gru" => [
+        "models/gru/gru_cell.jl",
+        "models/gru/gru_cell_inplace.jl",
+        "models/gru/gru_cell_packed.jl",
+        "models/gru/gru_sequence.jl",
+        "models/gru/gru_cell_backward.jl",
+    ],
 ]
 
 for (group, files) in TEST_GROUPS
@@ -155,11 +163,18 @@ println("SyntherisML test groups: ", join([name for (name, _) in TEST_GROUPS if 
 @testset "SyntherisML" begin
     for (group, files) in TEST_GROUPS
         if group in requested
+
+            if group == "cuda" && !CUDA.functional()
+                println("Skipping CUDA tests: CUDA unavailable")
+                continue
+            end
+
             @testset "$group" begin
                 for file in files
                     include(joinpath(@__DIR__, file))
                 end
             end
+
         end
     end
 end

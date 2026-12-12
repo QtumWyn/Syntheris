@@ -1,0 +1,8 @@
+[package]
+name = "syntheris-cli"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+strong_force = { path = "../../gluons/strong_force" }
+impulse = { path = "../../gluons/impulse" }
