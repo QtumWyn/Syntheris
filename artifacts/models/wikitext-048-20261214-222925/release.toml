@@ -1,0 +1,69 @@
+architecture = "gru"
+best_epoch = 10
+best_validation_loss = 1.5740257778944533
+blas_threads = 1
+checkpoint = "syntheris-0.4.s04"
+checkpoint_bytes = 412734
+checkpoint_sha256 = "ba16eec721b2142c0911f6c49706064284d0e5b08c6090fd34d4524101c2e1d0"
+embedding_dim = 32
+experiment = "049"
+finished_utc = "2026-12-14T23:22:52.108"
+generation_workspace_bytes = 8192
+hidden_dim = 128
+inference_payload_bytes = 420352
+julia_threads = 1
+julia_version = "1.13.4"
+model_version = "Syntheris-0.4"
+parameter_bytes = 412160
+precision = "Float32"
+sequence_length = 128
+status = "release-complete"
+test_evaluation_seconds = 13.028449618
+test_sha256 = "7952b062817620ac99b47296dc945942b55068d0e85baf1f95f300c7ad1480ef"
+vocabulary_size = 256
+
+[[generation]]
+generated_bytes = 512
+output = "protothing in Naky the mamas of 10 km ( 300 mi ) , and their administ period . \" Marpets of the population , and share in the bird that has been east , and couldat of among the breakerse for 1804 the Siaçong Sea , and her are to the starling in a louded in 1876 . Lingers , with the removed , and may have been infections described on the hours . As in ability perions pete they hostes in set in a high starling of met weeked it carried when a head starlings . The heart of control described to be located singl"
+prompt = "The universe is "
+raw_file = "generation-1.bin"
+seed = 601
+sha256 = "ff07f89a6379600c2e4a16531d3b8e0ccf92a2d19798aa4bdbd0f8f5ee13b600"
+temperature = 0.8
+top_k = 20
+[[generation]]
+generated_bytes = 512
+output = """are preded up a starlidal list to hundreds authority of the spread , but a stopy and sing in the scraluages attracting and variation have been shown when to starling . \n The starling to run to birds and their species in authors of high many of poums created in their considered his per @-@ starlings and passeds , experienced to displayed on the speaker to head @-@ lions and miles ( per main his home , a species for the common starling , ob�t have been situation through there as the particular in the star in """
+prompt = "In the beginning "
+raw_file = "generation-2.bin"
+seed = 602
+sha256 = "015d18999dfce5951894309e8b744e26e8757114a4996755000a84a53f3baf11"
+temperature = 0.8
+top_k = 20
+[[generation]]
+generated_bytes = 512
+output = "him consumptive the common to cropping of the north at sentury , an in also interrow has have have been a time . His image . One common to be rephist such as her movement . They what a star @-@ marked include horosters . The population has been to grey have starlings , who les ( capitals had he detected populations . It is est were poems , in the starling have byee capabline . Appearing fumbetopic of material arms for the 1930s depend the paraboraboche . Publicia are language . In 1907 , they had so have in"
+prompt = "The history of "
+raw_file = "generation-3.bin"
+seed = 603
+sha256 = "f79da96a4683065c9a5ec35ccc9d49e0312da9b7af8b1101dd871d62c0e8c17f"
+temperature = 0.8
+top_k = 20
+[[generation]]
+generated_bytes = 512
+output = "the north of the subspecies photos , there he include the bank . She starling in his such is mas beatly have been economy , the orbit it it was not displayed lyriss , a months were birds . The setting rays even is for these stocking have such as home . In 1954 by seemed was the species it set in the him , they were a similar that is not a released in 2009 . The across them to concerthow to a new brown is great history . Early starlet , who had worldwikd higher much populative magnetic state crossests have b"
+prompt = "Scientists discovered that "
+raw_file = "generation-4.bin"
+seed = 604
+sha256 = "52998bb012a45b71e19c3751a181afce13d2918350139c762f3d3e90f11ad40b"
+temperature = 0.8
+top_k = 20
+
+[test_metrics]
+accuracy = 0.5421643568258085
+bits_per_byte = 2.302453676467367
+correct_predictions = 698916
+mean_loss = 1.5959392742132357
+perplexity = 4.9329602991865
+processed_pairs = 1289122
+sequence_count = 10072

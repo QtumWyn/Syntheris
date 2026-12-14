@@ -133,6 +133,14 @@ const TEST_GROUPS = [
         "models/gru/gru_cell_packed.jl",
         "models/gru/gru_sequence.jl",
         "models/gru/gru_cell_backward.jl",
+        "models/gru/gru_sequence_backward.jl",
+        "models/gru/gru_language_model_init.jl",
+        "models/gru/gru_language_forward.jl",
+        "models/gru/gru_language_backward.jl",
+        "models/gru/gru_train_step.jl",
+        "training/gru_corpus_training.jl",
+        "models/gru/gru_checkpoint.jl",
+        "models/gru/gru_generate.jl",
     ],
 ]
 

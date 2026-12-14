@@ -1,7 +1,7 @@
 module SyntherisML
 
 using LinearAlgebra
-using Random: AbstractRNG, randn
+using Random
 using CUDA
 
 # Tokenization
@@ -33,6 +33,10 @@ include("training/workspaces/gru_cell_workspace.jl")
 include("training/workspaces/gru_packed_cell_workspace.jl")
 include("training/workspaces/gru_sequence_workspace.jl")
 include("training/workspaces/gru_cell_backward_workspace.jl")
+include("training/workspaces/gru_sequence_backward_workspace.jl")
+include("training/workspaces/gru_language_forward_workspace.jl")
+include("training/workspaces/gru_language_backward_workspace.jl")
+include("training/workspaces/gru_training_workspace.jl")
 
 # Context-aware architectures
 include("models/context/context_embeddings.jl")
@@ -66,6 +70,12 @@ include("models/gru/gru_sequence.jl")
 include("models/gru/gru_sequence_inplace.jl")
 include("models/gru/gru_cell_backward.jl")
 include("models/gru/gru_cell_backward_inplace.jl")
+include("models/gru/gru_sequence_backward.jl")
+include("models/gru/gru_sequence_backward_inplace.jl")
+include("models/gru/gru_language_model_init.jl")
+include("models/gru/gru_language_forward.jl")
+include("models/gru/gru_language_backward.jl")
+include("models/gru/gru_train_step.jl")
 
 # Backpropagation primitives
 include("models/context/context_hidden_gradients.jl")
@@ -110,9 +120,18 @@ include("training/context_windows.jl")
 include("training/rnn_corpus.jl")
 include("training/rnn_train_epoch.jl")
 include("training/rnn_evaluate.jl")
+include("training/gru_train_epoch.jl")
+include("training/gru_evaluate.jl")
 
 # Syntheris-0.3 release components
 include("models/rnn/rnn_generate.jl")
 include("models/rnn/rnn_checkpoint.jl")
+
+# =============================================
+# SYNTHERIS-0.4 RELEASE COMPONENTS
+# =============================================
+
+include("models/gru/gru_checkpoint.jl")
+include("models/gru/gru_generate.jl")
 
 end # module SyntherisML

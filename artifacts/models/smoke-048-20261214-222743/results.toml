@@ -1,0 +1,129 @@
+best_epoch = 2
+best_parameter_sha256 = "aa48fd36949b2508d3eb654d27e1ba2523d880c60ad8a93111becfcd9ce4ca9e"
+best_validation_loss = 3.252174789759569
+blas_config = "LBTConfig([ILP64] libopenblas64_.so)"
+blas_threads = 1
+cpu = "arrowlake-s"
+embedding_dim = 32
+evaluation_tail_policy = "include-all-pairs"
+experiment = "048"
+finished_utc = "2026-12-14T22:27:44.631"
+hidden_dim = 128
+hidden_state_policy = "reset-to-zero-per-chunk"
+julia_threads = 1
+julia_version = "1.13.4"
+learning_rate = 0.1
+max_norm = 5.0
+model_version = "Syntheris-0.4"
+order = "sequential"
+parameter_bytes = 412160
+parameter_count = 103040
+parameter_format = "provisional-julia-serialization"
+precision = "Float32"
+seed = 320
+selection = "lowest-validation-loss"
+sequence_length = 128
+smoke = true
+status = "smoke-complete"
+train_bytes = 8193
+train_sha256 = "4b7a78f53c56b59009bcd860e15be9df773e32f1bdfa3d8d97db25cf9a8ee3e8"
+training_tail_policy = "omit-incomplete-sequence"
+training_workspace_bytes = 1302016
+validation_bytes = 8193
+validation_sha256 = "6cccb5d189bd460415cb7940203165a2d5a5a76ff069598647e62018b603fef3"
+vocabulary_size = 256
+
+[[epochs]]
+epoch = 0
+generalization_gap = -0.0033048732802880565
+new_best = true
+train_evaluation_seconds = 0.082191825
+validation_seconds = 0.081834119
+
+    [epochs.fixed_train]
+    accuracy = 0.0069580078125
+    bits_per_byte = 8.018378893879847
+    correct_predictions = 57
+    mean_loss = 5.557916722954189
+    perplexity = 259.28211680190697
+    processed_pairs = 8192
+    sequence_count = 64
+
+    [epochs.fixed_validation]
+    accuracy = 0.0059814453125
+    bits_per_byte = 8.013610969587608
+    correct_predictions = 49
+    mean_loss = 5.5546118496739005
+    perplexity = 258.4266366673937
+    processed_pairs = 8192
+    sequence_count = 64
+[[epochs]]
+epoch = 1
+generalization_gap = 0.0630850148876525
+new_best = true
+tokens_per_second = 50642.36395340331
+train_evaluation_seconds = 0.077369144
+training_seconds = 0.161761801
+validation_seconds = 0.147396821
+
+    [epochs.fixed_train]
+    accuracy = 0.1795654296875
+    bits_per_byte = 4.81206315637446
+    correct_predictions = 1471
+    mean_loss = 3.3354680095173483
+    perplexity = 28.09152724990629
+    processed_pairs = 8192
+    sequence_count = 64
+
+    [epochs.fixed_validation]
+    accuracy = 0.195556640625
+    bits_per_byte = 4.903075594507283
+    correct_predictions = 1602
+    mean_loss = 3.398553024405001
+    perplexity = 29.92077407927101
+    processed_pairs = 8192
+    sequence_count = 64
+
+    [epochs.online_training]
+    clipped_steps = 0
+    maximum_gradient_norm = 1.1294888036120982
+    mean_gradient_norm = 0.6581899826248788
+    mean_loss = 4.548058392383835
+    processed_pairs = 8192
+    remaining_pairs = 0
+    sequence_count = 64
+[[epochs]]
+epoch = 2
+generalization_gap = 0.07626321512824097
+new_best = true
+tokens_per_second = 52646.68077330365
+train_evaluation_seconds = 0.074989537
+training_seconds = 0.155603352
+validation_seconds = 0.075881181
+
+    [epochs.fixed_train]
+    accuracy = 0.1795654296875
+    bits_per_byte = 4.581871879022476
+    correct_predictions = 1471
+    mean_loss = 3.175911574631328
+    perplexity = 23.948640894611422
+    processed_pairs = 8192
+    sequence_count = 64
+
+    [epochs.fixed_validation]
+    accuracy = 0.195556640625
+    bits_per_byte = 4.691896441290237
+    correct_predictions = 1602
+    mean_loss = 3.252174789759569
+    perplexity = 25.846489518999338
+    processed_pairs = 8192
+    sequence_count = 64
+
+    [epochs.online_training]
+    clipped_steps = 0
+    maximum_gradient_norm = 1.1047517739448625
+    mean_gradient_norm = 0.6964304060233943
+    mean_loss = 3.2279607032079674
+    processed_pairs = 8192
+    remaining_pairs = 0
+    sequence_count = 64

@@ -214,40 +214,16 @@ function _gru_cell_backward_prevalidated!(
     #
     # Copy each preactivation delta into its
     # corresponding bias gradient buffer.
-    _gru_outer_product_prevalidated!(
-        grads.reset_input_weights,
-        reset_delta,
-        input
-    )
-    _gru_outer_product_prevalidated!(
-        grads.reset_recurrent_weights,
-        reset_delta,
-        previous_hidden
-    )
+    _gru_outer_product_prevalidated!(grads.reset_input_weights, reset_delta, input)
+    _gru_outer_product_prevalidated!(grads.reset_recurrent_weights, reset_delta, previous_hidden)
     copyto!(grads.reset_bias, reset_delta),
 
-    _gru_outer_product_prevalidated!(
-        grads.update_input_weights,
-        update_delta,
-        input
-    )
-    _gru_outer_product_prevalidated!(
-        grads.update_recurrent_weights,
-        update_delta,
-        previous_hidden
-    )
+    _gru_outer_product_prevalidated!(grads.update_input_weights, update_delta, input)
+    _gru_outer_product_prevalidated!(grads.update_recurrent_weights, update_delta, previous_hidden)
     copyto!(grads.update_bias, update_delta),
 
-    _gru_outer_product_prevalidated!(
-        grads.candidate_input_weights,
-        candidate_delta,
-        input
-    )
-    _gru_outer_product_prevalidated!(
-        grads.candidate_recurrent_weights,
-        candidate_delta,
-        reset_hidden
-    )
+    _gru_outer_product_prevalidated!(grads.candidate_input_weights, candidate_delta, input)
+    _gru_outer_product_prevalidated!(grads.candidate_recurrent_weights, candidate_delta, reset_hidden)
     copyto!(grads.candidate_bias, candidate_delta)
 
     # =============================================

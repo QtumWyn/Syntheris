@@ -200,10 +200,8 @@ function gru_sequence_forward_projected!(
         # =============================================
         # OUTPUT VALIDATION
         # =============================================
-        kernel_all_finite(reset_gate) &&
-        kernel_all_finite(update_gate) &&
-        kernel_all_finite(candidate_hidden) &&
-        kernel_all_finite(hidden) ||
+        kernel_all_finite(reset_gate) && kernel_all_finite(update_gate) &&
+        kernel_all_finite(candidate_hidden) && kernel_all_finite(hidden) ||
             throw(ArgumentError("Nonfinite GRU activation"))
         # Copy hidden into column t + 1 of hidden_state_history.
         hidden_state_history[:, t + 1] .= hidden

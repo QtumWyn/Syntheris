@@ -92,15 +92,7 @@ function rnn_sequence_backward!(
     size(workspace.input_weight_grads) == (H, D) || throw(DimensionMismatch("Invalid workspace input weight gradient dimensions"))
     size(workspace.recurrent_weight_grads) == (H, H) || throw(DimensionMismatch("Invalid workspace recurrent weight gradient dimensions"))
     length(workspace.hidden_bias_grads) == H || throw(DimensionMismatch("Invalid workspace bias gradient dimensions"))
-
-    arguments = (
-        inputs,
-        hidden_state_history,
-        input_weights,
-        recurrent_weights,
-        hidden_gradients
-    )
-
+    arguments = (inputs, hidden_state_history, input_weights, recurrent_weights, hidden_gradients)
     destinations = (
         workspace.delta_history,
         workspace.input_grads,
@@ -135,19 +127,10 @@ function rnn_sequence_backward!(
     # =============================================
 
     # Calculate temporal gradients using our preallocated temporal recurrence function.
-    rnn_sequence_hidden_gradients!(
-        workspace,
-        hidden_state_history,
-        recurrent_weights,
-        hidden_gradients
-    )
+    rnn_sequence_hidden_gradients!(workspace, hidden_state_history, recurrent_weights, hidden_gradients)
 
     # Calculate shared parameter gradients using our preallocated parameter gradient function.
-    rnn_sequence_parameter_gradients!(
-        workspace,
-        inputs,
-        hidden_state_history
-    )
+    rnn_sequence_parameter_gradients!(workspace, inputs, hidden_state_history)
 
     # Calculate input gradients directly into workspace.input_grads using mul!.
     mul!(workspace.input_grads, input_weights', workspace.delta_history)
